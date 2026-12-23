@@ -14,27 +14,37 @@
 //  - Blockiert die Sitzung nie durch eigene Fehler: Im Zweifel endet der Hook still mit 0.
 // ========================================================================================
 
-import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { isAbsolute, join, relative, resolve } from 'node:path';
-import { eslintStatus, lintKind } from './eslint-status.mjs';
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { relative, resolve } from "node:path";
+import {
+  context,
+  firstTimeThisSession,
+  isInside,
+  print,
+} from "../lib/hook-output.mjs";
+import { eslintStatus, lintKind } from "./eslint-status.mjs";
+
+const HINT_PREFIX = "claude-lint-hint";
 
 const LINT_TIMEOUT_MS = 25_000;
 
 try {
-  const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+  const input = JSON.parse(readFileSync(0, "utf8") || "{}");
+  const projectDir =
+    process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
   const filePath = input.tool_input?.file_path;
   const kind = lintKind(filePath);
-  const target = filePath ? resolve(projectDir, filePath) : '';
+  const target = filePath ? resolve(projectDir, filePath) : "";
 
   if (kind && isInside(projectDir, target)) {
     const status = eslintStatus(projectDir, kind);
     if (status.ok) {
-      const shownPath = relative(projectDir, target).replace(/\\/g, '/');
+      const shownPath = relative(projectDir, target).replace(/\\/g, "/");
       reportLint(runEslint(status.bin, projectDir, target), shownPath);
-    } else if (firstTimeThisSession(input.session_id, status.reason)) {
+    } else if (
+      firstTimeThisSession(HINT_PREFIX, input.session_id, status.reason)
+    ) {
       reportProblem(status);
     }
   }
@@ -44,24 +54,29 @@ try {
 process.exit(0);
 
 function runEslint(bin, projectDir, target) {
-  return spawnSync(process.execPath, [bin, '--no-warn-ignored', target], {
+  return spawnSync(process.execPath, [bin, "--no-warn-ignored", target], {
     cwd: projectDir,
-    encoding: 'utf8',
+    encoding: "utf8",
     timeout: LINT_TIMEOUT_MS,
   });
 }
 
 // ESLint-Exitcodes: 0 = keine Fehler (evtl. Warnungen), 1 = Lint-Fehler, 2 = Konfig/Absturz.
 function reportLint(result, shownPath) {
-  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`.trim();
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
   if (result.status === 1) {
-    print({ decision: 'block', reason: `ESLint meldet Fehler in ${shownPath}:\n${output}` });
+    print({
+      decision: "block",
+      reason: `ESLint meldet Fehler in ${shownPath}:\n${output}`,
+    });
   } else if (result.status === 0 && output) {
     print(context(`ESLint-Warnungen in ${shownPath}:\n${output}`));
   } else if (result.status !== 0) {
     print({
       systemMessage: `Lint-Hook: ESLint konnte ${shownPath} nicht prüfen.`,
-      ...context(`ESLint ist abgebrochen (Exitcode ${result.status ?? 'Timeout'}):\n${output}`),
+      ...context(
+        `ESLint ist abgebrochen (Exitcode ${result.status ?? "Timeout"}):\n${output}`,
+      ),
     });
   }
 }
@@ -74,28 +89,4 @@ function reportProblem({ message, hint }) {
         `Weise den Nutzer in deiner Antwort darauf hin und schlage vor: ${hint}`,
     ),
   });
-}
-
-function context(text) {
-  return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } };
-}
-
-function print(payload) {
-  process.stdout.write(JSON.stringify(payload));
-}
-
-// Merker in tmp: Datei anlegen gelingt nur beim ersten Mal ('wx').
-function firstTimeThisSession(sessionId, reason) {
-  const safeId = String(sessionId ?? 'unknown').replace(/[^\w-]/g, '');
-  try {
-    writeFileSync(join(tmpdir(), `claude-lint-hint-${safeId}-${reason}`), '', { flag: 'wx' });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function isInside(dir, path) {
-  const rel = relative(dir, path);
-  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
 }

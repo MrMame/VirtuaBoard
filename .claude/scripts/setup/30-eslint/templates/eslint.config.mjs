@@ -15,11 +15,11 @@ export default [
         ...globals.browser,
       },
     },
-     rules: {
+    rules: {
       // Erzwingt 'function name() {}' statt 'const name = () => {}'
-      'func-style': ['error', 'declaration', { allowArrowFunctions: false }],
+      "func-style": ["error", "declaration", { allowArrowFunctions: false }],
       // Verbietet verschachtelte Funktionsdeklarationen in Blöcken
-      'no-inner-declarations': ['error', 'both'],
+      "no-inner-declarations": ["error", "both"],
     },
   },
   {
