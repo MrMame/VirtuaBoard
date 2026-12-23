@@ -1,7 +1,8 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Loggt die Aktivität der Claude-Sitzung in .claude/logs/activity.log.
+//  - Loggt die Aktivität der Claude-Sitzung in ~/.claude/logs/<Projektordner>/activity.log.
+//  Das Log liegt bewusst außerhalb des Projekts, damit es nie in ein Repo gelangt.
 //
 //  - Kostet keine Tokens und blockiert nie. Siehe ./line-format.mjs.
 //
@@ -14,7 +15,8 @@
 // ======================================================================================== 
 
 import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { homedir } from 'node:os';
+import { basename, join, relative } from 'node:path';
 import { isFailedCheck, outputText } from './check-output.mjs';
 import { formatLine } from './line-format.mjs';
 
@@ -35,7 +37,7 @@ try {
       kind,
       detail,
     });
-    const logDir = join(projectDir, '.claude', 'logs');
+    const logDir = join(homedir(), '.claude', 'logs', basename(projectDir));
     const logFile = join(logDir, 'activity.log');
     mkdirSync(logDir, { recursive: true });
     if (input.hook_event_name === 'UserPromptSubmit') {

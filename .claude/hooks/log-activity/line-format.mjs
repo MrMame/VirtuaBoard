@@ -1,4 +1,4 @@
-// Einzige Quelle des Zeilenformats von .claude/logs/activity.log: geschrieben vom Hook
+// Einzige Quelle des Zeilenformats von ~/.claude/logs/<Projektordner>/activity.log: geschrieben vom Hook
 // log-activity.mjs; LINE liest eine Zeile wieder ein.
 // Format: `<Zeit>  <Sitzung, 8 Zeichen>  [sub] <Art, auf 8 Zeichen aufgefüllt> <Detail>`
 
