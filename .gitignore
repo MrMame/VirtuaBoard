@@ -1,2 +1,10 @@
 # Claude Code: persönliche Einstellungen
 .claude/settings.local.json
+.claude/logs/
+
+# Node
+node_modules/
+npm-debug.log*
+coverage/
+dist/
+
