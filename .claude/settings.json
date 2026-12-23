@@ -29,6 +29,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/linter/lint-file.mjs\"",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [

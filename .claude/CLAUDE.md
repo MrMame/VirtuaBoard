@@ -1,8 +1,8 @@
 ## Projekt-Logs
 
-- Claudes eigene Logs liegen außerhalb des Projekts unter `~/.claude/logs/<Projektordner>/`
-  (hier `~/.claude/logs/VirtuaBoard/activity.log`) und enthalten lokale Rohdaten des Hooks
-  `log-activity`.
+- Claudes eigene Logs liegen außerhalb des Projekts unter
+  `~/.claude/logs/<Projektordner>/activity.log` (`<Projektordner>` = Name des Projektordners)
+  und enthalten lokale Rohdaten des Hooks `log-activity`.
 
 ## Skripte
 
