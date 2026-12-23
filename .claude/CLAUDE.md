@@ -29,3 +29,4 @@
   die JavaScript-Stilregeln (`func-style`, `no-inner-declarations`); `npm run lint:fix`
   behebt automatisch korrigierbare Fehler.
 - `npm run test:hooks` nach jeder Änderung unter `.claude/hooks/`.
+- `npm run test:setup` nach jeder Änderung unter `.claude/scripts/`.
