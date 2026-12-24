@@ -11,8 +11,6 @@
     "lint:fix": "eslint . --fix",
     "test:hooks": "node --test .claude/hooks",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "setup:claude": "node .claude/scripts/setup/setup.mjs",
-    "test:setup": "node --test .claude/scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
