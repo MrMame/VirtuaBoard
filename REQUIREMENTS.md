@@ -8,6 +8,14 @@ Es handelt sich bei der App um eine Unterstützungs-App für Testspiele bei der 
 
 Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sind Teil des Softwareentwicklungsprozesses. Es kann daher sein, dass einzelne Systemmodule wieder entfernt werden. Von daher muss von Beginn an bei der Entwicklung auf ein modulares Softwaresystem geachtet werden, das leicht angepasst werden kann.
 
+
+## Spielbeschreibung
+
+- Die Spielbeschreibung kann unter 'docs/game_description.md' gefunden werden.
+
+
+
+
 ## Echtzeit
 
 - Änderungen werden sofort live an alle betroffenen Teilnehmer gesendet und dort angezeigt.
