@@ -1,0 +1,39 @@
+VirtuaBoard ist eine App, die den Teilnehmern einer Tabletop-Runde Zugriff auf die wichtigen Spieldaten der Spielrunde gibt. Ein Dungeonmaster übernimmt die Rolle des Spielleiters.
+
+- Die Mitspieler können über Tablets/Handys auf das Frontend zugreifen, um ihren Charakter und die der anderen Spieler einzusehen.
+- Der Dungeonmaster besitzt ein erweitertes Frontend, um die gesamte Spielsession zu leiten.
+
+Das genaue System (Charakterwerte, Regeln etc.) ist aktuell noch unbekannt.
+Es handelt sich bei der App um eine Unterstützungs-App für Testspiele bei der Entwicklung eines eigenen Tabletop-Systems mit eigenen Regeln.
+
+Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sind Teil des Softwareentwicklungsprozesses. Es kann daher sein, dass einzelne Systemmodule wieder entfernt werden. Von daher muss von Beginn an bei der Entwicklung auf ein modulares Softwaresystem geachtet werden, das leicht angepasst werden kann.
+
+## Echtzeit
+
+- Änderungen werden sofort live an alle betroffenen Teilnehmer gesendet und dort angezeigt.
+
+## Sessions
+
+- Es gibt genau eine Session.
+- Laden und Speichern von Sessiondaten kann später hinzukommen (unbestätigt).
+
+## Inhalte des Dungeonmasters
+
+- Werden im Laufe der Systementwicklung festgelegt.
+
+## Modulkonzept
+
+- Spieldaten (z. B. Charakterwerte) werden über konfigurierbare Felder in PocketBase abgebildet.
+- Die genauen Eigenschaften sind noch unbekannt.
+
+## Rechte
+
+- Spieler können alle Charaktereigenschaften, Werte und Gegenstände der anderen Spieler sehen.
+- Bearbeitungsrechte hat nur der Dungeonmaster. Er weist den Spielern auch Schaden, Eigenschaften usw. zu.
+- Was die Spieler genau sehen können, wird später festgelegt.
+
+## Anmeldung
+
+- Spieler müssen sich nicht authentifizieren. Jeder Spieler kann den Viewer in seinem Browser öffnen.
+- Nur der Dungeonmaster meldet sich an, über PocketBase-Auth.
+- Es gibt keine Zuordnung von Spieler zu Charakter: Im Viewer sieht jeder alle Charaktere.
