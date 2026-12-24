@@ -8,3 +8,12 @@ npm-debug.log*
 coverage/
 dist/
 
+# Angular
+.angular/
+
+# PocketBase: Binary (npm run setup:pb), Datenbank/Uploads, Frontend-Build
+backend/pocketbase
+backend/pocketbase.exe
+backend/pb_data/
+backend/pb_public/
+

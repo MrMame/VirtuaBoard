@@ -6,7 +6,16 @@
   "directories": {
     "doc": "docs"
   },
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
+    "setup:pb": "node scripts/setup-pocketbase.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm run start -w frontend",
+    "dev:backend": "node scripts/dev.mjs --backend-only",
+    "build": "npm run build -w frontend",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test:hooks": "node --test .claude/hooks",
@@ -29,6 +38,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
+    "fflate": "^0.8.4",
     "globals": "^17.15.1",
     "prettier": "^3.10.3"
   }

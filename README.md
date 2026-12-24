@@ -1,0 +1,85 @@
+# VirtuaBoard
+
+Angular-Frontend (`frontend/`) mit PocketBase als Backend (`backend/`) in einem Repository.
+PocketBase stellt Datenbank (SQLite), REST-API, Realtime-Updates, Login und Admin-Oberfläche
+bereit; das Frontend greift über das `pocketbase`-JS-SDK direkt darauf zu.
+
+## Voraussetzungen
+
+- **Node.js** 22.22.3+, 24.15.0+ oder 26+ (Vorgabe von Angular 22), mit npm
+- **Git**
+- Internetzugang beim Setup (PocketBase wird von GitHub heruntergeladen)
+
+Unterstützt werden Windows, Linux und macOS (x64 und arm64).
+
+## Installation nach `git clone`
+
+```sh
+git clone https://github.com/MrMame/VirtuaBoard.git
+cd VirtuaBoard
+npm install          # installiert Abhängigkeiten für Projekt und Frontend (npm Workspaces)
+npm run setup:pb     # lädt die PocketBase-Binary nach backend/ (einmalig pro Rechner)
+npm run dev          # startet PocketBase und Angular zusammen
+```
+
+Danach laufen:
+
+| Dienst           | Adresse                    |
+| ---------------- | -------------------------- |
+| Angular-App      | http://localhost:4200      |
+| PocketBase-API   | http://127.0.0.1:8090/api/ |
+| PocketBase-Admin | http://127.0.0.1:8090/\_/  |
+
+### Erster Start: Admin-Konto anlegen
+
+Die Datenbank (`backend/pb_data/`) ist nicht im Git. Beim ersten Start legt PocketBase sie leer
+an, spielt die Migrationen aus `backend/pb_migrations/` ein und gibt im Terminal einen
+Einrichtungslink für das erste Admin-Konto (Superuser) aus. Link im Browser öffnen und Konto
+anlegen, oder direkt per Befehl:
+
+```sh
+# Windows
+backend\pocketbase.exe superuser upsert admin@example.com <passwort>
+# Linux / macOS
+./backend/pocketbase superuser upsert admin@example.com <passwort>
+```
+
+## npm-Skripte
+
+| Befehl                 | Zweck                                                       |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run setup:pb`     | PocketBase laden (`-- --force` lädt neu, z. B. nach Update) |
+| `npm run dev`          | PocketBase + Angular-Dev-Server starten                     |
+| `npm run dev:backend`  | nur PocketBase starten                                      |
+| `npm run dev:frontend` | nur Angular-Dev-Server starten                              |
+| `npm run build`        | Frontend bauen (`frontend/dist/frontend/`)                  |
+| `npm run lint`         | ESLint für die `.mjs`/`.js`-Dateien                         |
+| `npm run format:check` | Formatierung mit Prettier prüfen (`npm run format` behebt)  |
+| `npm run test:hooks`   | Tests der Claude-Code-Hooks                                 |
+
+## Projektstruktur
+
+```
+frontend/            Angular-App
+  src/app/core/      PocketBaseService (zentrale SDK-Instanz)
+  src/environments/  PocketBase-Adresse für Entwicklung und Produktion
+backend/
+  pb_migrations/     Datenbankschema als Migrationen (im Git)
+  pb_hooks/          serverseitige JS-Hooks (im Git)
+  pb_data/           Datenbank und Uploads (nicht im Git)
+  pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
+scripts/             Node-Skripte für Setup und Start
+```
+
+## Datenbankschema ändern
+
+Collections in der Admin-Oberfläche anlegen oder ändern. PocketBase schreibt jede Änderung
+automatisch als Migrationsdatei nach `backend/pb_migrations/`. Diese Dateien committen; auf
+anderen Rechnern werden sie beim nächsten Start von PocketBase eingespielt.
+
+## Fehlerbehebung
+
+- **`PocketBase fehlt: …`** beim Start: `npm run setup:pb` ausführen.
+- **Port 8090 oder 4200 belegt:** laufende Instanz beenden (z. B. ein vorheriges `npm run dev`).
+- **npm meldet blockierte `install-scripts`** (`esbuild`, `lmdb`, `msgpackr-extract`): Build und
+  Dev-Server laufen trotzdem. Bei Problemen mit `npm install-scripts approve <paket>` freigeben.

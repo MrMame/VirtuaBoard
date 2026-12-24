@@ -3,7 +3,15 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/", "dist/", "coverage/"],
+    // frontend/ ist TypeScript und wird über die Angular-CLI geprüft.
+    ignores: [
+      "node_modules/",
+      "dist/",
+      "coverage/",
+      "frontend/",
+      "backend/pb_data/",
+      "backend/pb_public/",
+    ],
   },
   js.configs.recommended,
   {
@@ -25,5 +33,16 @@ export default [
   {
     files: ["**/*.js", "**/*.cjs"],
     languageOptions: { sourceType: "commonjs" },
+  },
+  {
+    // PocketBase-Hooks und -Migrationen laufen in der eingebetteten JS-Engine von
+    // PocketBase (goja), nicht in Node. Deren Globals ($app, migrate, routerAdd, on…)
+    // beschreibt backend/pb_data/types.d.ts; ESLint kennt sie nicht.
+    files: ["backend/pb_hooks/**/*.js", "backend/pb_migrations/**/*.js"],
+    languageOptions: {
+      sourceType: "script",
+      globals: { ...globals.es2021 },
+    },
+    rules: { "no-undef": "off" },
   },
 ];
