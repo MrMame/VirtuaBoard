@@ -8,13 +8,9 @@ Es handelt sich bei der App um eine Unterstützungs-App für Testspiele bei der 
 
 Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sind Teil des Softwareentwicklungsprozesses. Es kann daher sein, dass einzelne Systemmodule wieder entfernt werden. Von daher muss von Beginn an bei der Entwicklung auf ein modulares Softwaresystem geachtet werden, das leicht angepasst werden kann.
 
-
 ## Spielbeschreibung
 
-- Die Spielbeschreibung kann unter 'docs/game_description.md' gefunden werden.
-
-
-
+- Die Spielbeschreibung kann unter 'docs/game_descriptions/game_description.md' gefunden werden.
 
 ## Echtzeit
 
@@ -38,10 +34,10 @@ Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sin
 
 - Spieler können alle Charaktereigenschaften, Werte und Gegenstände der anderen Spieler sehen.
 - Bearbeitungsrechte hat nur der Dungeonmaster. Er weist den Spielern auch Schaden, Eigenschaften usw. zu.
-- Was die Spieler genau sehen können, wird später festgelegt.
+- Spieler sehen nur Charaktere, die der Dungeonmaster freigegeben hat und die keine Vorlagen sind, sowie deren angelegte Karten. Den übrigen Kartenkatalog sieht nur der Dungeonmaster.
 
 ## Anmeldung
 
 - Spieler müssen sich nicht authentifizieren. Jeder Spieler kann den Viewer in seinem Browser öffnen.
 - Nur der Dungeonmaster meldet sich an, über PocketBase-Auth.
-- Es gibt keine Zuordnung von Spieler zu Charakter: Im Viewer sieht jeder alle Charaktere.
+- Es gibt keine Zuordnung von Spieler zu Charakter: Im Viewer sieht jeder alle vom Dungeonmaster freigegebenen Charaktere.
