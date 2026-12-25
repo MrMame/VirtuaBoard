@@ -1,2 +1,8 @@
 # node_modules/ und Einträge aus .gitignore ignoriert Prettier von selbst.
 package-lock.json
+
+# docs human only verzeichnis
+docs/human-only/**/*
+
+# claude configs
+SKILL.md
