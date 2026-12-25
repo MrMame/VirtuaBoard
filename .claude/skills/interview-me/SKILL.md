@@ -15,7 +15,7 @@ Argumente: `$ARGUMENTS` — Thema des Interviews.
 - Alle relevanten Informationen bereitstellen, damit der Nutzer die Anfrage ohne zusätzliche Nachfragen beantworten kann.
 - Annahmen dokumentieren, damit sie im Plan und in der Verifikation nachvollziehbar sind.
 - Ein Interview führt niemals zu Änderungen am Code oder an der Architektur. Es dient ausschließlich dazu, Informationen zu sammeln und zu klären.
-- Am Ende des Interviews eine Zusammenfassung der wichtigsten Punkte erstellen und dem Nutzer zur Bestätigung vorlegen. Wenn bestätigt, Erstelle eine Interview Ergebnisdatei.
+- Am Ende des Interviews eine Zusammenfassung der wichtigsten Punkte erstellen und dem Nutzer zur Bestätigung vorlegen. Wenn bestätigt, Frage nach, ob nur eine Interview Ergebnisdatei angelegt werden soll oder ob daraus direkt ein Feature Request angelegt werden soll.
 
 ## Interview Ergebnisdatei
 - Schreibe das Ergebnis nach `docs/interviews` und fasse die wichtigsten Punkte zusammen.
