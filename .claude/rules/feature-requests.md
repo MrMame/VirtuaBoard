@@ -2,7 +2,7 @@
 
 ## Ablageort
 
-- Feature Requests gehören ausschließlich nach `docs/feature-requests/<name>.md`.
+- Feature Requests gehören ausschließlich nach `docs/feature-requests/FR-<id>-<name>.md`.
 - Niemals im Root-Verzeichnis oder in `src/` ablegen.
 - Dateiname: Kurzer Kebab-Case-Slug, der das Feature beschreibt (z.B. `shared-session-state.md`).
 
