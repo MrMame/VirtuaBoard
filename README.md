@@ -44,17 +44,33 @@ backend\pocketbase.exe superuser upsert admin@example.com <passwort>
 ./backend/pocketbase superuser upsert admin@example.com <passwort>
 ```
 
+## Spielrunde starten
+
+```sh
+npm run build        # baut das Frontend, nach jeder Änderung am Frontend wiederholen
+npm start            # startet Webserver und PocketBase zusammen
+```
+
+Alle Geräte im Heimnetz öffnen die Adresse, die `npm start` im Terminal ausgibt, z. B.
+`http://192.168.0.10:8080`. Der Port lässt sich über die Umgebungsvariable `PORT` ändern. Fragt die
+Firewall nach, den Zugriff von Node.js auf private Netzwerke erlauben.
+
+PocketBase selbst ist nur auf dem Rechner erreichbar, auf dem es läuft. Dort liegt auch die
+Admin-Oberfläche (http://127.0.0.1:8090/\_/). Über den Webserver ist die Superuser-Anmeldung gesperrt.
+
 ## npm-Skripte
 
 | Befehl                 | Zweck                                                       |
 | ---------------------- | ----------------------------------------------------------- |
 | `npm run setup:pb`     | PocketBase laden (`-- --force` lädt neu, z. B. nach Update) |
+| `npm start`            | Webserver + PocketBase für die Spielrunde starten           |
 | `npm run dev`          | PocketBase + Angular-Dev-Server starten                     |
 | `npm run dev:backend`  | nur PocketBase starten                                      |
 | `npm run dev:frontend` | nur Angular-Dev-Server starten                              |
 | `npm run build`        | Frontend bauen (`frontend/dist/frontend/`)                  |
 | `npm run lint`         | ESLint für die `.mjs`/`.js`-Dateien                         |
 | `npm run format:check` | Formatierung mit Prettier prüfen (`npm run format` behebt)  |
+| `npm run test:server`  | Tests des Webservers                                        |
 | `npm run test:hooks`   | Tests der Claude-Code-Hooks                                 |
 
 ## Projektstruktur
@@ -68,7 +84,7 @@ backend/
   pb_hooks/          serverseitige JS-Hooks (im Git)
   pb_data/           Datenbank und Uploads (nicht im Git)
   pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
-scripts/             Node-Skripte für Setup und Start
+scripts/             Node-Skripte für Setup, Start und Webserver
 ```
 
 ## Datenbankschema ändern
@@ -80,6 +96,7 @@ anderen Rechnern werden sie beim nächsten Start von PocketBase eingespielt.
 ## Fehlerbehebung
 
 - **`PocketBase fehlt: …`** beim Start: `npm run setup:pb` ausführen.
-- **Port 8090 oder 4200 belegt:** laufende Instanz beenden (z. B. ein vorheriges `npm run dev`).
+- **Port 8090, 8080 oder 4200 belegt:** laufende Instanz beenden (z. B. ein vorheriges `npm run dev`).
+- **`Gebautes Frontend fehlt: …`** bei `npm start`: `npm run build` ausführen.
 - **npm meldet blockierte `install-scripts`** (`esbuild`, `lmdb`, `msgpackr-extract`): Build und
   Dev-Server laufen trotzdem. Bei Problemen mit `npm install-scripts approve <paket>` freigeben.

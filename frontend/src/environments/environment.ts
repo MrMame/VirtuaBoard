@@ -1,8 +1,8 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Produktionskonfiguration. Das Frontend wird von PocketBase selbst ausgeliefert
-//    (backend/pb_public), deshalb liegt die API unter derselben Adresse.
+//  - Produktionskonfiguration. Der Webserver (scripts/web-server.mjs) liefert das
+//    Frontend aus und leitet /api/ an PocketBase weiter, deshalb dieselbe Adresse.
 //========================================================================================
 
 export const environment = {

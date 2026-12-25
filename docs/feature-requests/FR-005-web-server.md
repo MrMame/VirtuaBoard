@@ -1,9 +1,9 @@
 # Eigener Webserver für Viewer und Dashboard
 
-- **Status:** offen
+- **Status:** teilweise umgesetzt, Grundgerüst done (2026-12-25 01:57)
 - **Priorität:** hoch
-- **Reihenfolge:** 1 (Grundgerüst), Abschluss nach FR-001: Live-Aktualisierung, Bilder, Uploads und
-  Superuser-Sperre werden mit echten Karten geprüft
+- **Reihenfolge:** 1 (Grundgerüst), Abschluss nach FR-001: Live-Aktualisierung, Bilder und Uploads
+  werden mit echten Karten geprüft
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
 - **Quelle:** Entscheidung vom 2026-12-25, festgehalten in `REQUIREMENTS.md` unter „Auslieferung“
@@ -26,8 +26,9 @@ Webserver (Node.js, Express)
 ## Technische Entscheidung
 
 - Der Webserver wird mit **Express** umgesetzt (Entscheidung vom 2026-12-25).
+- Der Webserver läuft auf Port 8080, änderbar über die Umgebungsvariable `PORT`.
 - `express.static` liefert das gebaute Frontend aus `frontend/dist/frontend/browser/` aus.
-- Vorschlag für die Weiterleitung von `/api/`: das Paket `http-proxy-middleware`, da Express selbst
+- Die Weiterleitung von `/api/` übernimmt das Paket `http-proxy-middleware`, da Express selbst
   keinen Proxy enthält.
 
 ## Anforderungen
@@ -66,21 +67,20 @@ Webserver (Node.js, Express)
 
 ## Akzeptanzkriterien
 
-- [ ] Ein anderes Gerät im Heimnetz öffnet den Viewer ohne Anmeldung über die Adresse des
-      Webservers.
-- [ ] Der Dungeonmaster kann sich über den Webserver mit einem Konto aus `users` anmelden.
-- [ ] Port 8090 ist von einem anderen Gerät aus nicht erreichbar.
-- [ ] `/_/` liefert über den Webserver nicht die Admin-Oberfläche.
-- [ ] Eine Superuser-Anmeldung über den Webserver schlägt auch mit richtigen Zugangsdaten fehl,
-      auch bei kodiertem Pfad oder wenn statt des Namens die ID der Collection verwendet wird.
+- [x] Ein anderes Gerät im Heimnetz öffnet den Viewer ohne Anmeldung über die Adresse des
+      Webservers. (done 2026-12-25 02:02)
+- [x] Der Dungeonmaster kann sich über den Webserver mit einem Konto aus `users` anmelden. (done 2026-12-25 01:57)
+- [x] Port 8090 ist von einem anderen Gerät aus nicht erreichbar. (done 2026-12-25 01:57)
+- [x] `/_/` liefert über den Webserver nicht die Admin-Oberfläche. (done 2026-12-25 01:57)
+- [x] Eine Superuser-Anmeldung über den Webserver schlägt auch mit richtigen Zugangsdaten fehl,
+      auch bei kodiertem Pfad oder wenn statt des Namens die ID der Collection verwendet wird. (done 2026-12-25 01:57)
 - [ ] Eine Datenänderung erscheint ohne Neuladen auf einem verbundenen Gerät, auch nach mehreren
       Minuten ohne Aktivität.
-- [ ] Pfade wie `/../` geben keine Dateien außerhalb des Frontend-Ordners preis.
+- [x] Pfade wie `/../` geben keine Dateien außerhalb des Frontend-Ordners preis. (done 2026-12-25 01:57)
 - [ ] Der Start funktioniert unter Windows und Linux.
 
 ## Offene Punkte
 
-- **Port:** Vorschlag 8080, über eine Umgebungsvariable änderbar.
 - **Verschlüsselung:** Über `http` wird das Passwort des Dungeonmasters unverschlüsselt im Heimnetz
   übertragen. Zu klären ist, ob das genügt. Für einen Betrieb im Internet wäre HTTPS nötig.
 

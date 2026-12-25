@@ -1,3 +1,10 @@
-import { Routes } from '@angular/router';
+// ========================================================================================
+//  Beschreibung:
+//
+//  - Routen der App.
+//========================================================================================
 
-export const routes: Routes = [];
+import { Routes } from '@angular/router';
+import { ConnectionStatus } from './pages/connection-status/connection-status';
+
+export const routes: Routes = [{ path: '', component: ConnectionStatus }];
