@@ -16,10 +16,17 @@ erreichen. PocketBase ist nur noch die Datenbank dahinter.
 Handy / Tablet / DM-Browser
         │  eine Adresse
         ▼
-Webserver (Node.js)
+Webserver (Node.js, Express)
    ├─ /        → Viewer und Dashboard (gebautes Angular-Frontend)
    └─ /api/    → Weiterleitung an PocketBase (127.0.0.1:8090)
 ```
+
+## Technische Entscheidung
+
+- Der Webserver wird mit **Express** umgesetzt (Entscheidung vom 2026-12-25).
+- `express.static` liefert das gebaute Frontend aus `frontend/dist/frontend/browser/` aus.
+- Vorschlag für die Weiterleitung von `/api/`: das Paket `http-proxy-middleware`, da Express selbst
+  keinen Proxy enthält.
 
 ## Anforderungen
 
@@ -45,6 +52,16 @@ Webserver (Node.js)
 - `frontend/src/environments/environment.ts`: Kommentar korrigieren, die Adresse `/` bleibt.
 - `README.md`: Start für die Spielrunde und den neuen Befehl beschreiben.
 
+## Hinweise zur Umsetzung
+
+- Vor der Weiterleitung keinen Body-Parser (`express.json()`) einsetzen, sonst kommen Anfragen und
+  Uploads nicht unverändert bei PocketBase an.
+- Für `/api/realtime` keine Komprimierung und kein Leerlauf-Timeout verwenden.
+- Vorschlag für die Superuser-Sperre: Der Webserver markiert weitergeleitete Anfragen mit einem
+  Header und überschreibt dabei vom Client gesendete Werte. Ein Hook in `backend/pb_hooks/` lehnt die
+  Superuser-Anmeldung für markierte Anfragen ab. Ein reiner Pfadfilter ließe sich über kodierte
+  Pfade oder die ID der Collection umgehen.
+
 ## Akzeptanzkriterien
 
 - [ ] Ein anderes Gerät im Heimnetz öffnet den Viewer ohne Anmeldung über die Adresse des
@@ -62,8 +79,6 @@ Webserver (Node.js)
 ## Offene Punkte
 
 - **Port:** Vorschlag 8080, über eine Umgebungsvariable änderbar.
-- **Bausteine:** Zu klären ist, ob die Module von Node.js genügen oder eine Bibliothek für die
-  Weiterleitung eingesetzt wird.
 - **Verschlüsselung:** Über `http` wird das Passwort des Dungeonmasters unverschlüsselt im Heimnetz
   übertragen. Zu klären ist, ob das genügt. Für einen Betrieb im Internet wäre HTTPS nötig.
 
