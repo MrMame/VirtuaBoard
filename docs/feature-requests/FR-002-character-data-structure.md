@@ -3,7 +3,7 @@
 - **Status:** offen
 - **Priorität:** hoch
 - **Erstellt:** 2026-12-25
-- **Abhängig von:** [card-data-structure.md](card-data-structure.md)
+- **Abhängig von:** [FR-001-card-data-structure.md](FR-001-card-data-structure.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md),
   [Karten-Interview](../interviews/karten-datenstruktur-2026-12-25-0049.md)
 
@@ -54,7 +54,7 @@ unterschieden.
 ### Sichtbarkeit
 
 - Schreiben darf nur der Dungeonmaster. Er sieht alles. Sein Konto liegt in `users`, siehe
-  [card-data-structure.md](card-data-structure.md#konto-des-dungeonmasters).
+  [FR-001-card-data-structure.md](FR-001-card-data-structure.md#konto-des-dungeonmasters).
 - Spieler sehen ohne Anmeldung nur Charaktere mit `is_visible = true` und `is_template = false`.
 - Spieler sehen nur die Kartenzuordnungen dieser Charaktere und nur die Karten in `cards`, die an
   mindestens einem von ihnen liegen.
@@ -83,8 +83,8 @@ unterschieden.
 
 ## Nicht Teil dieses Requests
 
-- Berechnung der Endwerte: [attribute-calculation.md](attribute-calculation.md)
-- Kopieren von Vorlagen: [character-templates.md](character-templates.md)
+- Berechnung der Endwerte: [FR-003-attribute-calculation.md](FR-003-attribute-calculation.md)
+- Kopieren von Vorlagen: [FR-004-character-templates.md](FR-004-character-templates.md)
 - Oberflächen für Spieler und Dungeonmaster
 - Im Interview verworfen: Grundwerte oder Schaden am Charakter, Freigabe einzelner Attribute,
   Sortierposition am Charakter, Aktiv-Schalter, Notiz und manuelle Sortierung an der angelegten

@@ -4,7 +4,7 @@
 
 - Feature Requests gehören ausschließlich nach `docs/feature-requests/FR-<id>-<name>.md`.
 - Niemals im Root-Verzeichnis oder in `src/` ablegen.
-- Dateiname: Kurzer Kebab-Case-Slug, der das Feature beschreibt (z.B. `shared-session-state.md`).
+- Dateiname: Fortlaufende dreistellige ID und kurzer Kebab-Case-Slug, der das Feature beschreibt (z.B. `FR-001-shared-session-state.md`).
 
 ## Offene Arbeiten prüfen
 

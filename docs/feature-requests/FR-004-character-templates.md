@@ -3,7 +3,7 @@
 - **Status:** offen
 - **Priorität:** mittel
 - **Erstellt:** 2026-12-25
-- **Abhängig von:** [character-data-structure.md](character-data-structure.md)
+- **Abhängig von:** [FR-002-character-data-structure.md](FR-002-character-data-structure.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md)
 
 ## Ziel
