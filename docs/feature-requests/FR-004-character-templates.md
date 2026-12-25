@@ -2,6 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** mittel
+- **Reihenfolge:** 5
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-002-character-data-structure.md](FR-002-character-data-structure.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md)

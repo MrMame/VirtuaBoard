@@ -1,7 +1,9 @@
 # Eigener Webserver für Viewer und Dashboard
 
 - **Status:** offen
-- **Priorität:** mittel
+- **Priorität:** hoch
+- **Reihenfolge:** 1 (Grundgerüst), Abschluss nach FR-001: Live-Aktualisierung, Bilder, Uploads und
+  Superuser-Sperre werden mit echten Karten geprüft
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
 - **Quelle:** Entscheidung vom 2026-12-25, festgehalten in `REQUIREMENTS.md` unter „Auslieferung“

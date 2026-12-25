@@ -2,6 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** hoch
+- **Reihenfolge:** 3
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-001-card-data-structure.md](FR-001-card-data-structure.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md),

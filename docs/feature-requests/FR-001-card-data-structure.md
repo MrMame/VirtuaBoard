@@ -2,6 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** hoch
+- **Reihenfolge:** 2
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
 - **Quelle:** [Karten-Interview](../interviews/karten-datenstruktur-2026-12-25-0049.md)

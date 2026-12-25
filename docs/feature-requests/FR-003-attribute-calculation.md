@@ -2,6 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** hoch
+- **Reihenfolge:** 4
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-001-card-data-structure.md](FR-001-card-data-structure.md),
   [FR-002-character-data-structure.md](FR-002-character-data-structure.md)
