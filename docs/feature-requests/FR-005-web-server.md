@@ -1,10 +1,10 @@
 # Eigene Webserver für Frontend und Backend
 
 - **Status:** teilweise umgesetzt. Grundgerüst mit einem gemeinsamen Port done (2026-12-25 01:57),
-  Trennung in zwei Ports offen
+  Trennung in zwei Ports und Umzug nach `frontend/server/` offen
 - **Priorität:** hoch
-- **Reihenfolge:** 1 (Grundgerüst und Trennung), Abschluss nach FR-001: Live-Aktualisierung, Bilder
-  und Uploads werden mit echten Karten geprüft
+- **Reihenfolge:** 1 (Grundgerüst, Trennung und Umzug), Abschluss nach FR-001: Live-Aktualisierung,
+  Bilder und Uploads werden mit echten Karten geprüft
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
 - **Quelle:** Entscheidungen vom 2026-12-25. `REQUIREMENTS.md` beschreibt unter „Auslieferung“ noch
@@ -39,11 +39,17 @@ Alle vom 2026-12-25:
   Als Schutz genügt das Passwort des Superusers.
 - **Express** bleibt der Webserver des Frontends. `express.static` liefert das gebaute Frontend aus
   `frontend/dist/frontend/browser/` aus.
+- **Webserver im Frontend-Ordner:** Startskript, Express-Konfiguration und Test liegen in
+  `frontend/server/`, `express` steht in `frontend/package.json`. So ist sichtbar, dass der Webserver
+  nur das Frontend ausliefert. `scripts/start.mjs` und `scripts/lib/processes.mjs` bleiben in
+  `scripts/`, weil sie beide Server betreffen.
 
 ## Anforderungen
 
 - `npm start` startet beide Webserver zusammen. Endet einer der beiden Prozesse, wird auch der andere
   beendet.
+- `npm run start:frontend` startet nur den Webserver des Frontends (Skript `serve` in
+  `frontend/package.json`). `start` in `frontend/` bleibt der Angular-Dev-Server.
 - Beide Webserver sind in der Spielrunde im Heimnetz erreichbar.
 - Der Webserver des Frontends liefert nur Dateien aus und leitet nichts weiter. Unbekannte Pfade ohne
   Dateiendung liefern `index.html`, damit Angular-Routen nach dem Neuladen funktionieren.
@@ -55,29 +61,43 @@ Alle vom 2026-12-25:
 - Die Zugriffsregeln der Collections bleiben der eigentliche Schutz der Daten.
 - In der Entwicklung (`npm run dev`) bleibt PocketBase an `127.0.0.1` gebunden.
 
-## Offene Arbeiten für die Trennung
+## Offene Arbeiten für die Trennung und den Umzug
 
+- [ ] `scripts/web-server.mjs`, `scripts/lib/web-app.mjs` und `scripts/lib/web-app.test.mjs` per
+      `git mv` nach `frontend/server/` verschieben. `web-server.mjs` ermittelt den Build-Ordner
+      relativ zur eigenen Datei und importiert nichts mehr aus `scripts/`.
 - [ ] `scripts/lib/processes.mjs`: Host von PocketBase als Parameter von `startPocketBase()`,
       Standard `127.0.0.1`. Port 8090 bleibt fest.
-- [ ] `scripts/start.mjs`: PocketBase mit `0.0.0.0` starten. `scripts/dev.mjs` bleibt unverändert.
-- [ ] `scripts/lib/web-app.mjs` und `scripts/web-server.mjs`: Weiterleitung von `/api/` samt
-      Markierungs-Header entfernen.
-- [ ] `package.json`: `http-proxy-middleware` deinstallieren.
+- [ ] `scripts/start.mjs`: PocketBase mit `0.0.0.0` starten und den neuen Pfad des Webservers
+      verwenden. `scripts/dev.mjs` bleibt unverändert.
+- [ ] `frontend/server/web-app.mjs` und `frontend/server/web-server.mjs`: Weiterleitung von `/api/`
+      samt Markierungs-Header entfernen.
+- [ ] `package.json`: `http-proxy-middleware` deinstallieren und `express` nach
+      `frontend/package.json` verschieben.
+- [ ] Skripte: `serve` und `test:server` in `frontend/package.json` anlegen. Im Hauptordner
+      `start:frontend` ergänzen; `start:frontend` und `test:server` rufen sie per `-w frontend` auf.
+- [ ] `eslint.config.mjs`: `frontend/server/` prüfen, der Rest von `frontend/` bleibt ausgenommen
+      (`frontend/*` und `!frontend/server/` statt `frontend/`).
+- [ ] `.claude/rules/coding-styles/code-style-comments.md`: `frontend/server/` bei den Verzeichnissen
+      mit Header-Kommentar ergänzen.
 - [ ] `backend/pb_hooks/superuser-login.pb.js` löschen.
 - [ ] `frontend/src/environments/environment.ts`: Adresse aus `window.location.hostname` und Port 8090
-      bilden.
+      bilden, Header-Kommentar anpassen (verweist noch auf `scripts/web-server.mjs`).
 - [ ] `frontend/src/app/pages/connection-status/connection-status.ts`: Header-Kommentar anpassen, da
       PocketBase nicht mehr über den Webserver erreicht wird.
-- [ ] `scripts/lib/web-app.test.mjs`: Tests zu Weiterleitung, Markierungs-Header und Live-Daten
+- [ ] `frontend/server/web-app.test.mjs`: Tests zu Weiterleitung, Markierungs-Header und Live-Daten
       entfernen, die übrigen behalten.
 - [ ] `README.md`: Ports, Freigabe von Node.js und PocketBase in der Firewall sowie den Wegfall der
-      Superuser-Sperre beschreiben, sicheres Superuser-Passwort empfehlen.
+      Superuser-Sperre beschreiben, sicheres Superuser-Passwort empfehlen. `npm run start:frontend` und
+      `frontend/server/` in Skripttabelle und Projektstruktur ergänzen.
 - [ ] `REQUIREMENTS.md`: Abschnitt „Auslieferung“ an die neue Aufteilung anpassen.
 
 ## Hinweise zur Umsetzung
 
 - Für den Browser sind zwei Ports verschiedene Herkünfte (CORS). PocketBase erlaubt standardmäßig alle
   Herkünfte, eine eigene Konfiguration ist nicht nötig.
+- In `frontend/` gilt `frontend/.prettierrc` (einfache Anführungszeichen, 100 Zeichen). Die
+  verschobenen Dateien werden dadurch umformatiert.
 
 ## Akzeptanzkriterien
 
@@ -91,6 +111,9 @@ Kriterien, die von der Trennung betroffen sind, werden nach der Umsetzung neu ge
 - [ ] Eine Datenänderung erscheint ohne Neuladen auf einem verbundenen Gerät, auch nach mehreren
       Minuten ohne Aktivität.
 - [x] Pfade wie `/../` geben keine Dateien außerhalb des Frontend-Ordners preis. (done 2026-12-25 01:57)
+- [ ] `npm run start:frontend` liefert das gebaute Frontend ohne laufendes PocketBase aus.
+- [ ] `npm run lint` prüft die Dateien in `frontend/server/`.
+- [ ] `scripts/` enthält keinen Code des Webservers mehr außer dessen Start in `start.mjs`.
 - [ ] Der Start funktioniert unter Windows und Linux.
 
 ## Offene Punkte
