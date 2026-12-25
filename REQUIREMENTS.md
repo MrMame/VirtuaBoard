@@ -16,6 +16,12 @@ Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sin
 
 - Änderungen werden sofort live an alle betroffenen Teilnehmer gesendet und dort angezeigt.
 
+## Auslieferung
+
+- Ein eigener Webserver liefert den Viewer der Spieler und das Dashboard des Dungeonmasters aus, nicht PocketBase.
+- PocketBase ist nur die Datenbank dahinter und aus dem Netzwerk nicht direkt erreichbar. Der Webserver leitet API-Anfragen an PocketBase weiter.
+- Kein Teilnehmer benutzt im Spiel die PocketBase-Seite. Der Dungeonmaster meldet sich im Dashboard an, die Admin-Oberfläche dient nur der Wartung.
+
 ## Sessions
 
 - Es gibt genau eine Session.
