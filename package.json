@@ -19,11 +19,12 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test:hooks": "node --test .claude/hooks",
-    "test": "npm run test -w frontend -- --watch=false && npm run test:server && npm run test:hooks",
+    "test": "npm run test -w frontend -- --watch=false && npm run test:server && npm run test:backend && npm run test:hooks",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "start": "node scripts/start.mjs",
     "test:server": "npm run test:server -w frontend",
+    "test:backend": "node --test backend/tests/card-format.test.mjs backend/tests/card-catalogue-api.test.mjs",
     "test:pocketbase:login": "node scripts/testing/test-pocketbase-login.mjs",
     "prepare": "husky",
     "start:frontend": "npm run serve -w frontend"

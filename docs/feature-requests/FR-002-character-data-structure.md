@@ -4,7 +4,7 @@
 - **Priorität:** hoch
 - **Reihenfolge:** 3
 - **Erstellt:** 2026-12-25
-- **Abhängig von:** [FR-001-card-data-structure.md](FR-001-card-data-structure.md)
+- **Abhängig von:** [FR-001-card-data-structure.md](done/FR-001-card-data-structure.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md),
   [Karten-Interview](../interviews/karten-datenstruktur-2026-12-25-0049.md)
 
@@ -55,17 +55,18 @@ unterschieden.
 ### Sichtbarkeit
 
 - Schreiben darf nur der Dungeonmaster. Er sieht alles. Sein Konto liegt in `users`, siehe
-  [FR-001-card-data-structure.md](FR-001-card-data-structure.md#konto-des-dungeonmasters).
+  [FR-001-card-data-structure.md](done/FR-001-card-data-structure.md), Abschnitt „Konto des Dungeonmasters“.
 - Spieler sehen ohne Anmeldung nur Charaktere mit `is_visible = true` und `is_template = false`.
 - Spieler sehen nur die Kartenzuordnungen dieser Charaktere und nur die Karten in `card_catalogue`, die an
   mindestens einem von ihnen liegen.
 - Spieler dürfen alle Kartentypen in `card_types` lesen, damit sie den Typ einer sichtbaren Karte
   sehen.
+- Spieler dürfen in `card_pictures` nur Bilder lesen, auf die eine für sie sichtbare Karte verweist.
 
 ## Akzeptanzkriterien
 
 - [ ] Migrationen in `backend/pb_migrations/` legen beide Collections an und ergänzen die
-      Leseregeln von `card_catalogue` und `card_types`.
+      Leseregeln von `card_catalogue`, `card_types` und `card_pictures`.
 - [ ] Ein zweiter Datensatz für dieselbe Kombination aus Charakter und Karte wird abgelehnt.
 - [ ] Zweimaliges Anlegen ergibt einen Datensatz mit `quantity` 2 und unverändertem `created`.
 - [ ] Ablegen des letzten Exemplars löscht den Datensatz.
@@ -74,6 +75,7 @@ unterschieden.
 - [ ] Eine Karte, die nur an einer freigegebenen Vorlage und an einem verborgenen Charakter liegt,
       ist für Spieler nicht abrufbar. Beide Bedingungen müssen am selben Charakter erfüllt sein.
 - [ ] Ohne Anmeldung ist der Kartentyp einer sichtbaren Karte abrufbar.
+- [ ] Ohne Anmeldung sind die Bilder einer sichtbaren Karte abrufbar, Datensätze anderer Bilder nicht.
 - [ ] Ohne Anmeldung ist kein Schreibzugriff möglich.
 - [ ] Mit einem Konto aus `users` sind alle Datensätze lesbar und schreibbar.
 

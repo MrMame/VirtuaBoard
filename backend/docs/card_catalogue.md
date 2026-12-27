@@ -3,8 +3,7 @@
 Katalog aller Karten. Jeder Datensatz ist eine wiederverwendbare Vorlage. Welche Karten ein Charakter
 angelegt hat, steht in `character_cards`.
 
-**Stand:** Die Collection ist noch nicht umgesetzt. Die vollständige Feldliste und die Zugriffsregeln
-stehen in [FR-001](../../docs/feature-requests/FR-001-card-data-structure.md).
+Die vollständige Feldliste und die Zugriffsregeln stehen in [FR-001](../../docs/feature-requests/done/FR-001-card-data-structure.md).
 
 Diese Datei beschreibt, was PocketBase nicht selbst festhält: die Bedeutung einzelner Felder und den
 Aufbau der JSON-Felder.
@@ -17,6 +16,9 @@ Aufbau der JSON-Felder.
   wird der Eintrag ignoriert.
 - `card_type` verweist auf einen Eintrag in `card_types`, z. B. Item, Klasse oder Fähigkeit. Das Feld
   dient nur der Einordnung und beeinflusst die Berechnung nicht.
+- `small_picture`, `card_front_picture` und `card_back_picture` verweisen auf ein Bild in
+  `card_pictures`. Mehrere Karten können dasselbe Bild verwenden. Erlaubt sind PNG, JPEG, WebP und GIF
+  bis 10 MB.
 - `sets_base_attributes` kennzeichnet Grundkarten wie Rasse oder Klasse. Ihre `attributes` wirken vor
   denen aller anderen Karten. Auf `attributes_modifiers` hat das Feld keinen Einfluss.
 
@@ -39,6 +41,9 @@ Liste von Objekten:
   { "name": "Resistenzen", "value": ["Feuer", "Gift"] }
 ]
 ```
+
+Eine Liste in `value` darf Zahlen, Texte und Ja/Nein enthalten, auch gemischt. Verschachtelte Listen,
+Objekte und `null` sind nicht erlaubt.
 
 ## Format von `attributes_modifiers`
 
@@ -67,6 +72,10 @@ Das Feld `op` hält die Struktur für weitere Rechenarten offen.
 
 ## Prüfung
 
-PocketBase prüft den Aufbau der JSON-Felder nicht von selbst. Laut FR-001 soll ein Hook in
-`backend/pb_hooks/` Karten mit fehlerhaften Einträgen beim Speichern ablehnen. Leere Felder und leere
-Listen sind erlaubt.
+PocketBase prüft den Aufbau der JSON-Felder nicht von selbst. Das übernimmt der Hook
+`backend/pb_hooks/card_catalogue.pb.js` beim Anlegen und Ändern einer Karte. Fehlerhafte Karten werden
+nicht gespeichert, die Meldung nennt das Feld und den Eintrag.
+
+- Leere Felder und leere Listen sind erlaubt.
+- Unbekannte Schlüssel in einem Eintrag sind erlaubt und werden nicht gemeldet.
+- `tags` wird nicht geprüft.

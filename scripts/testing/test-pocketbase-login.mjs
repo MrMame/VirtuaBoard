@@ -3,7 +3,7 @@
 //
 //  - Prüft die Anmeldung des Dungeonmasters und optional des Superusers an einem laufenden
 //    PocketBase. Die Zugangsdaten kommen aus .env (Vorlage: env.example). Legt keine Konten
-//    an und ändert keine Daten. Aufruf: npm run test:login
+//    an und ändert keine Daten. Aufruf: npm run test:pocketbase:login
 //========================================================================================
 
 import { existsSync } from "node:fs";
