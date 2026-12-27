@@ -3,7 +3,8 @@
 Katalog aller Karten. Jeder Datensatz ist eine wiederverwendbare Vorlage. Welche Karten ein Charakter
 angelegt hat, steht in `character_cards`.
 
-Die vollständige Feldliste und die Zugriffsregeln stehen in [FR-001](../../docs/feature-requests/done/FR-001-card-data-structure.md).
+Die vollständige Feldliste und die Zugriffsregeln stehen in [FR-001](../../docs/feature-requests/done/FR-001-card-data-structure.md),
+die Leserechte der Spieler in [character_cards.md](character_cards.md).
 
 Diese Datei beschreibt, was PocketBase nicht selbst festhält: die Bedeutung einzelner Felder und den
 Aufbau der JSON-Felder.

@@ -19,3 +19,13 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Hin- und Rückweg der Migrationen in einer
   Wegwerf-Datenbank geprüft. Feature vom Nutzer bestätigt.
 - **Offen:** nichts
+
+## 2026-12-27 13:09 – FR-002: Charaktere, Porträts und Kartenzuordnungen
+
+- **Umgesetzt:** alle 5 Punkte unter „Anforderungen“, `character_pictures` kam bei der Planung dazu
+- **Entscheidungen:** An- und Ablegen läuft über Backend-Routen in einer Transaktion, mit optionaler
+  Anzahl. Charaktere verweisen auf gemeinsame Porträts, damit kein Bild doppelt hochgeladen wird.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Hin- und Rückweg der Migrationen in einer
+  Wegwerf-Datenbank geprüft.
+- **Offen:** Live-Aktualisierung beim Freigeben und Verbergen, jetzt FR-006. Dass sich Namen
+  verborgener Charaktere über API-Filter erraten lassen, ist akzeptiert (siehe REQUIREMENTS.md).

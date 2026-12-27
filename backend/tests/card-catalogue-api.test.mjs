@@ -9,9 +9,17 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import {
+  createUser,
+  downloadPicture,
+  GIF,
+  loginTestAccounts,
+  pictureForm,
+  PNG,
+  sendRecord,
+} from "./api-test-client.mjs";
+import {
   isPocketBaseInstalled,
   startTestServer,
-  SUPERUSER,
 } from "./pocketbase-test-server.mjs";
 
 const CARDS = "card_catalogue";
@@ -22,20 +30,6 @@ const PICTURE_FIELDS = [
   "card_front_picture",
   "card_back_picture",
 ];
-const DUNGEON_MASTER = {
-  identity: "dm@example.com",
-  password: "test-dungeonmaster-123",
-};
-// Je 1x1 Pixel
-const PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-  "base64",
-);
-
-const GIF = Buffer.from(
-  "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-  "base64",
-);
 
 const skip = isPocketBaseInstalled()
   ? false
@@ -48,10 +42,7 @@ describe("Kartenkatalog über die API", { skip }, () => {
 
   before(async () => {
     server = await startTestServer();
-    superuser = await login("_superusers", SUPERUSER);
-    const { status } = await createUser(superuser, DUNGEON_MASTER.identity);
-    assert.equal(status, 200);
-    dm = await login("users", DUNGEON_MASTER);
+    ({ superuser, dm } = await loginTestAccounts(server.url));
   });
 
   after(() => server?.stop());
@@ -203,7 +194,7 @@ describe("Kartenkatalog über die API", { skip }, () => {
     }
   });
 
-  test("sperrt Karten, Kartentypen und Bilder ohne Anmeldung", async () => {
+  test("sperrt Karten und Bilder ohne Anmeldung, Kartentypen nur zum Schreiben", async () => {
     for (const collection of [CARDS, TYPES, PICTURES]) {
       const name = `Geschützt ${collection}`;
       const { body } = await send("POST", collection, {
@@ -214,9 +205,13 @@ describe("Kartenkatalog über die API", { skip }, () => {
       const hacked = createData(collection, "Fremd");
 
       // Listen beantwortet PocketBase bei fehlenden Rechten mit 200 und ohne Einträge.
+      const isReadable = collection === TYPES;
       const list = await send("GET", collection);
-      assert.deepEqual(list.body.items, []);
-      assert.equal((await send("GET", collection, { id })).status, 404);
+      const listedIds = list.body.items.map((item) => item.id);
+      assert.equal(listedIds.includes(id), isReadable);
+      if (!isReadable) assert.deepEqual(listedIds, []);
+      const view = await send("GET", collection, { id });
+      assert.equal(view.status, isReadable ? 200 : 404);
       const create = await send("POST", collection, { data: hacked });
       assert.equal(create.status, 400);
       const update = await send("PATCH", collection, { id, data: hacked });
@@ -231,7 +226,11 @@ describe("Kartenkatalog über die API", { skip }, () => {
 
   test("erlaubt nur Superusern das Anlegen von Konten", async () => {
     for (const token of [undefined, dm]) {
-      const { status } = await createUser(token, "fremd@example.com");
+      const { status } = await createUser(
+        server.url,
+        token,
+        "fremd@example.com",
+      );
       assert.equal(status, 403);
     }
     const { body } = await send("GET", "users", { token: superuser });
@@ -253,7 +252,7 @@ describe("Kartenkatalog über die API", { skip }, () => {
         assert.equal(expand[field].picture, picture.picture);
       }
     }
-    assert.deepEqual(await downloadPicture(picture), PNG);
+    assert.deepEqual(await downloadPicture(server.url, PICTURES, picture), PNG);
 
     const replaced = await send("PATCH", PICTURES, {
       token: dm,
@@ -264,7 +263,10 @@ describe("Kartenkatalog über die API", { skip }, () => {
     for (const { id } of cards) {
       const { expand } = await getCardWithPictures(id);
       for (const field of PICTURE_FIELDS) {
-        assert.deepEqual(await downloadPicture(expand[field]), GIF);
+        assert.deepEqual(
+          await downloadPicture(server.url, PICTURES, expand[field]),
+          GIF,
+        );
       }
     }
   });
@@ -333,26 +335,10 @@ describe("Kartenkatalog über die API", { skip }, () => {
     return body;
   }
 
-  async function downloadPicture({ id, picture }) {
-    const response = await fetch(
-      `${server.url}/api/files/${PICTURES}/${id}/${picture}`,
-    );
-    assert.equal(response.status, 200);
-    return Buffer.from(await response.arrayBuffer());
-  }
-
   async function createCard(data) {
     const { status, body } = await send("POST", CARDS, { token: dm, data });
     assert.equal(status, 200, JSON.stringify(body));
     return body;
-  }
-
-  function createUser(token, email) {
-    const { password } = DUNGEON_MASTER;
-    return send("POST", "users", {
-      token,
-      data: { email, password, passwordConfirm: password },
-    });
   }
 
   async function listNames(collection) {
@@ -363,35 +349,8 @@ describe("Kartenkatalog über die API", { skip }, () => {
     return body.items.map((item) => item.name);
   }
 
-  async function login(collection, credentials) {
-    const response = await fetch(
-      `${server.url}/api/collections/${collection}/auth-with-password`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(credentials),
-      },
-    );
-    const { token } = await response.json();
-    assert.ok(token, `Anmeldung an ${collection} fehlgeschlagen`);
-    return token;
-  }
-
-  async function send(
-    method,
-    collection,
-    { token, id, data, query = "" } = {},
-  ) {
-    const path = id ? `records/${id}${query}` : `records${query}`;
-    const headers = token ? { Authorization: token } : {};
-    const isForm = data instanceof FormData;
-    if (data && !isForm) headers["Content-Type"] = "application/json";
-    const response = await fetch(
-      `${server.url}/api/collections/${collection}/${path}`,
-      { method, headers, body: isForm ? data : data && JSON.stringify(data) },
-    );
-    const text = await response.text();
-    return { status: response.status, body: text ? JSON.parse(text) : null };
+  function send(method, collection, options) {
+    return sendRecord(server.url, method, collection, options);
   }
 });
 
@@ -400,11 +359,4 @@ function createData(collection, name) {
   return collection === PICTURES
     ? pictureForm({ name, content: PNG })
     : { name };
-}
-
-function pictureForm({ name, content }) {
-  const form = new FormData();
-  if (name) form.set("name", name);
-  if (content) form.set("picture", new Blob([content]), "bild.png");
-  return form;
 }

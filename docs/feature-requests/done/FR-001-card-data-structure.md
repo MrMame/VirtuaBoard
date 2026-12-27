@@ -95,7 +95,7 @@ Entschieden am 2026-12-25:
 - Jedes Konto in `users` hat die Rechte des Dungeonmasters. Spieler erhalten kein Konto.
 
 Die Leserechte der Spieler hängen von den Charakteren ab und folgen in
-[FR-002-character-data-structure.md](../FR-002-character-data-structure.md). Bis dahin haben Spieler keinen Zugriff.
+[FR-002-character-data-structure.md](FR-002-character-data-structure.md). Bis dahin haben Spieler keinen Zugriff.
 
 ## Akzeptanzkriterien
 

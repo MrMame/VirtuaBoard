@@ -43,6 +43,12 @@ Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sin
 - Bearbeitungsrechte hat nur der Dungeonmaster. Er weist den Spielern auch Schaden, Eigenschaften usw. zu.
 - Spieler sehen nur Charaktere, die der Dungeonmaster freigegeben hat und die keine Vorlagen sind, sowie deren angelegte Karten. Den übrigen Kartenkatalog sieht nur der Dungeonmaster.
 
+## Sicherheitsniveau
+
+- VirtuaBoard wird nur in einer privaten Runde im lokalen Netzwerk verwendet. Die Teilnehmer sind IT-Laien.
+- Die Sicherheitsanforderungen sind deshalb niedrig. Die Rechte müssen bei normaler Benutzung der App gelten, gezielte Angriffe mit selbst gebauten API-Anfragen müssen nicht abgewehrt werden.
+- Bekannt und akzeptiert: Über API-Filter lassen sich Namen verborgener Charaktere erraten, wenn sie eine Karte oder ein Porträt mit einem sichtbaren Charakter teilen.
+
 ## Anmeldung
 
 - Spieler müssen sich nicht authentifizieren. Jeder Spieler kann den Viewer in seinem Browser öffnen.
