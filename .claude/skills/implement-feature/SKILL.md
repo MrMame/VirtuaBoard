@@ -24,6 +24,15 @@ Nicht umgesetzt wird, was unter „Offene Punkte“ oder „Nicht Teil dieses Re
 
 Die Schritte **in dieser Reihenfolge** abarbeiten. Ist einer nicht anwendbar, das im Abschlussbericht begründen.
 
+## Startbranch prüfen
+
+Allererster Schritt, noch vor dem Lesen des Requests. Der Skill startet immer von `development`, auch wenn es zum Request schon einen Branch gibt.
+
+- [ ] Mit `git branch --show-current` den aktuellen Branch prüfen.
+- [ ] **Ist es nicht `development`:** den Nutzer deutlich warnen und anhalten. Den aktuellen Branch nennen, dazu nicht committete Änderungen und Commits, die in `development` fehlen (`git log development..HEAD --oneline`). Fragen, ob nach `development` gewechselt oder abgebrochen werden soll. Nie stillschweigend wechseln oder auf dem anderen Branch weitermachen.
+- [ ] Bei nicht committeten Änderungen erst klären, was mit ihnen geschieht, dann wechseln.
+- [ ] Im Plan-Modus nur warnen und fragen; gewechselt wird nach der Freigabe, vor der Umsetzung. Bis dahin Dateien, die von `development` abweichen, mit `git show development:<datei>` lesen.
+
 ## 1. Kontext laden
 
 - [ ] Den Request vollständig lesen. Liegt er in `done/` oder ist ein unter `**Abhängig von:**` genannter Request nicht umgesetzt, den Nutzer fragen, bevor es weitergeht.
@@ -47,7 +56,7 @@ Je Punkt im Code prüfen und mit Beleg (Datei:Zeile, Testausgabe) festhalten: **
 ## 4. Umsetzung
 
 - [ ] `git status` prüfen. Bei fremden, nicht committeten Änderungen den Nutzer fragen, wie damit umgegangen wird.
-- [ ] Von `development` einen Branch `_dev_FR-<id>-<name>` anlegen oder den vorhandenen weiterverwenden. Alle Änderungen nur dort.
+- [ ] Von `development` einen Branch `_dev_FR-<id>-<name>` anlegen. Gibt es ihn schon, nur weiterverwenden, wenn er noch nicht nach `development` gemergt wurde (gemergt: `Branch: <branch>` steht in einem Commit von `development`); sonst einen neuen Branch nach `.claude/rules/git-workflow.md` anlegen. Alle Änderungen nur dort.
 
 Je nach Bereich:
 
@@ -80,4 +89,4 @@ Nach `.claude/rules/feature-requests.md`, zusätzlich gilt:
 - [ ] Committext auf Deutsch vorbereiten: `FR-<id>: <was umgesetzt wurde>`, umgesetzte Punkte im Body.
 - [ ] Eintrag für `docs/project-logs/ai-implementations-log.md` vorbereiten (Datei bei Bedarf anlegen): Datum und Uhrzeit, Request, umgesetzte Punkte, wichtige Entscheidungen, Prüfergebnis.
 - [ ] Dem Nutzer beides zeigen und fragen, ob der Eintrag hinzugefügt und der Commit ausgeführt werden soll. Der Eintrag gehört in denselben Commit.
-- [ ] Push und Merge nach `development` nur auf ausdrücklichen Wunsch.
+- [ ] Push und Merge nach `development` nur auf ausdrücklichen Wunsch, Merge als Squash nach `.claude/rules/git-workflow.md`.

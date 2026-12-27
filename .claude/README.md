@@ -85,6 +85,8 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
      anderer Ordnerstruktur anpassen.
    - `rules/testing.md` nennt Bereiche, Testwerkzeuge und Befehle dieses Projekts. An das
      Zielprojekt anpassen.
+   - `rules/git-workflow.md` und `skills/implement-feature/SKILL.md` nennen den Zielbranch
+     `development` und das Namensschema `_dev_FR-<id>-<name>`. Bei anderen Branchnamen anpassen.
 
 Kontrolle: `npm run test:claude:hooks`, `npm run lint` und `npm run format:check` müssen fehlerfrei
 durchlaufen.
