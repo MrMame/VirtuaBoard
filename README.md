@@ -70,8 +70,20 @@ Admin-Oberfläche (http://127.0.0.1:8090/\_/). Über den Webserver ist die Super
 | `npm run build`        | Frontend bauen (`frontend/dist/frontend/`)                  |
 | `npm run lint`         | ESLint für die `.mjs`/`.js`-Dateien                         |
 | `npm run format:check` | Formatierung mit Prettier prüfen (`npm run format` behebt)  |
+| `npm run test`         | alle Tests (Frontend, Webserver, Claude-Code-Hooks)         |
 | `npm run test:server`  | Tests des Webservers                                        |
 | `npm run test:hooks`   | Tests der Claude-Code-Hooks                                 |
+
+## Git-Hooks
+
+`npm install` aktiviert die Git-Hooks über [Husky](https://typicode.github.io/husky/). Schlägt eine
+Prüfung fehl, bricht Git den Vorgang ab.
+
+- **Vor jedem Commit:** Prettier-Prüfung der gestagten Dateien und `npm run lint`.
+- **Vor jedem Push:** `npm run test` und `npm run build`, je Schritt höchstens 600 Sekunden
+  (änderbar über die Umgebungsvariable `VIRTUABOARD_PRE_PUSH_TIMEOUT_S`).
+
+Die Einstiegsdateien liegen in `.husky/`, die Logik in `scripts/git-hooks/`.
 
 ## Projektstruktur
 
@@ -84,7 +96,7 @@ backend/
   pb_hooks/          serverseitige JS-Hooks (im Git)
   pb_data/           Datenbank und Uploads (nicht im Git)
   pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
-scripts/             Node-Skripte für Setup, Start und Webserver
+scripts/             Node-Skripte für Setup, Start, Webserver und Git-Hooks
 ```
 
 ## Datenbankschema ändern
