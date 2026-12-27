@@ -19,8 +19,9 @@ Die einzelnen Aspekte des Systems werden zusammen mit der App entwickelt und sin
 ## Auslieferung
 
 - Ein eigener Webserver liefert den Viewer der Spieler und das Dashboard des Dungeonmasters aus, nicht PocketBase.
-- PocketBase ist nur die Datenbank dahinter und aus dem Netzwerk nicht direkt erreichbar. Der Webserver leitet API-Anfragen an PocketBase weiter.
-- Kein Teilnehmer benutzt im Spiel die PocketBase-Seite. Der Dungeonmaster meldet sich im Dashboard an, die Admin-Oberfläche dient nur der Wartung.
+- Frontend und Backend haben je einen eigenen Port: der Webserver des Frontends 8080 (änderbar), PocketBase 8090. Der Webserver liefert nur Dateien aus und leitet nichts weiter.
+- PocketBase ist im Heimnetz direkt erreichbar, auch die Admin-Oberfläche. Das Frontend spricht PocketBase selbst an. Schutz bieten die Zugriffsregeln der Collections und das Passwort des Superusers.
+- Die Teilnehmer öffnen nur die Adresse des Frontends. Kein Teilnehmer benutzt im Spiel die PocketBase-Seite. Der Dungeonmaster meldet sich im Dashboard an, die Admin-Oberfläche dient nur der Wartung.
 
 ## Sessions
 

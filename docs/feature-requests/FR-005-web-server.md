@@ -1,14 +1,15 @@
 # Eigene Webserver für Frontend und Backend
 
-- **Status:** teilweise umgesetzt. Grundgerüst mit einem gemeinsamen Port done (2026-12-25 01:57),
-  Trennung in zwei Ports und Umzug nach `frontend/server/` offen
+- **Status:** teilweise umgesetzt. Grundgerüst done (2026-12-25 01:57), Trennung in zwei Ports und
+  Umzug nach `frontend/server/` done (2026-12-27 01:27). Offen: Prüfung mit einem zweiten Gerät und
+  unter Linux, Live-Aktualisierung nach FR-001
 - **Priorität:** hoch
 - **Reihenfolge:** 1 (Grundgerüst, Trennung und Umzug), Abschluss nach FR-001: Live-Aktualisierung,
   Bilder und Uploads werden mit echten Karten geprüft
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
-- **Quelle:** Entscheidungen vom 2026-12-25. `REQUIREMENTS.md` beschreibt unter „Auslieferung“ noch
-  die frühere Lösung mit einer Adresse und wird mit der Umsetzung angepasst.
+- **Quelle:** Entscheidungen vom 2026-12-25. `REQUIREMENTS.md` ist unter „Auslieferung“
+  angepasst.
 
 ## Ziel
 
@@ -63,34 +64,34 @@ Alle vom 2026-12-25:
 
 ## Offene Arbeiten für die Trennung und den Umzug
 
-- [ ] `scripts/web-server.mjs`, `scripts/lib/web-app.mjs` und `scripts/lib/web-app.test.mjs` per
+- [x] `scripts/web-server.mjs`, `scripts/lib/web-app.mjs` und `scripts/lib/web-app.test.mjs` per
       `git mv` nach `frontend/server/` verschieben. `web-server.mjs` ermittelt den Build-Ordner
-      relativ zur eigenen Datei und importiert nichts mehr aus `scripts/`.
-- [ ] `scripts/lib/processes.mjs`: Host von PocketBase als Parameter von `startPocketBase()`,
-      Standard `127.0.0.1`. Port 8090 bleibt fest.
-- [ ] `scripts/start.mjs`: PocketBase mit `0.0.0.0` starten und den neuen Pfad des Webservers
-      verwenden. `scripts/dev.mjs` bleibt unverändert.
-- [ ] `frontend/server/web-app.mjs` und `frontend/server/web-server.mjs`: Weiterleitung von `/api/`
-      samt Markierungs-Header entfernen.
-- [ ] `package.json`: `http-proxy-middleware` deinstallieren und `express` nach
-      `frontend/package.json` verschieben.
-- [ ] Skripte: `serve` und `test:server` in `frontend/package.json` anlegen. Im Hauptordner
-      `start:frontend` ergänzen; `start:frontend` und `test:server` rufen sie per `-w frontend` auf.
-- [ ] `eslint.config.mjs`: `frontend/server/` prüfen, der Rest von `frontend/` bleibt ausgenommen
-      (`frontend/*` und `!frontend/server/` statt `frontend/`).
-- [ ] `.claude/rules/coding-styles/code-style-comments.md`: `frontend/server/` bei den Verzeichnissen
-      mit Header-Kommentar ergänzen.
-- [ ] `backend/pb_hooks/superuser-login.pb.js` löschen.
-- [ ] `frontend/src/environments/environment.ts`: Adresse aus `window.location.hostname` und Port 8090
-      bilden, Header-Kommentar anpassen (verweist noch auf `scripts/web-server.mjs`).
-- [ ] `frontend/src/app/pages/connection-status/connection-status.ts`: Header-Kommentar anpassen, da
-      PocketBase nicht mehr über den Webserver erreicht wird.
-- [ ] `frontend/server/web-app.test.mjs`: Tests zu Weiterleitung, Markierungs-Header und Live-Daten
-      entfernen, die übrigen behalten.
-- [ ] `README.md`: Ports, Freigabe von Node.js und PocketBase in der Firewall sowie den Wegfall der
+      relativ zur eigenen Datei und importiert nichts mehr aus `scripts/`. (done 2026-12-27 01:27)
+- [x] `scripts/lib/processes.mjs`: Host von PocketBase als Parameter von `startPocketBase()`,
+      Standard `127.0.0.1`. Port 8090 bleibt fest. (done 2026-12-27 01:27)
+- [x] `scripts/start.mjs`: PocketBase mit `0.0.0.0` starten und den neuen Pfad des Webservers
+      verwenden. `scripts/dev.mjs` bleibt unverändert. (done 2026-12-27 01:27)
+- [x] `frontend/server/web-app.mjs` und `frontend/server/web-server.mjs`: Weiterleitung von `/api/`
+      samt Markierungs-Header entfernen. (done 2026-12-27 01:27)
+- [x] `package.json`: `http-proxy-middleware` deinstallieren und `express` nach
+      `frontend/package.json` verschieben. (done 2026-12-27 01:27)
+- [x] Skripte: `serve` und `test:server` in `frontend/package.json` anlegen. Im Hauptordner
+      `start:frontend` ergänzen; `start:frontend` und `test:server` rufen sie per `-w frontend` auf. (done 2026-12-27 01:27)
+- [x] `eslint.config.mjs`: `frontend/server/` prüfen, der Rest von `frontend/` bleibt ausgenommen
+      (`frontend/*` und `!frontend/server/` statt `frontend/`). (done 2026-12-27 01:27)
+- [x] `.claude/rules/coding-styles/code-style-comments.md`: `frontend/server/` bei den Verzeichnissen
+      mit Header-Kommentar ergänzen. (done 2026-12-27 01:27)
+- [x] `backend/pb_hooks/superuser-login.pb.js` löschen. (done 2026-12-27 01:27)
+- [x] `frontend/src/environments/environment.ts`: Adresse aus `window.location.hostname` und Port 8090
+      bilden, Header-Kommentar anpassen (verweist noch auf `scripts/web-server.mjs`). (done 2026-12-27 01:27)
+- [x] `frontend/src/app/pages/connection-status/connection-status.ts`: Header-Kommentar anpassen, da
+      PocketBase nicht mehr über den Webserver erreicht wird. (done 2026-12-27 01:27)
+- [x] `frontend/server/web-app.test.mjs`: Tests zu Weiterleitung, Markierungs-Header und Live-Daten
+      entfernen, die übrigen behalten. (done 2026-12-27 01:27)
+- [x] `README.md`: Ports, Freigabe von Node.js und PocketBase in der Firewall sowie den Wegfall der
       Superuser-Sperre beschreiben, sicheres Superuser-Passwort empfehlen. `npm run start:frontend` und
-      `frontend/server/` in Skripttabelle und Projektstruktur ergänzen.
-- [ ] `REQUIREMENTS.md`: Abschnitt „Auslieferung“ an die neue Aufteilung anpassen.
+      `frontend/server/` in Skripttabelle und Projektstruktur ergänzen. (done 2026-12-27 01:27)
+- [x] `REQUIREMENTS.md`: Abschnitt „Auslieferung“ an die neue Aufteilung anpassen. (done 2026-12-27 01:27)
 
 ## Hinweise zur Umsetzung
 
@@ -106,14 +107,14 @@ Kriterien, die von der Trennung betroffen sind, werden nach der Umsetzung neu ge
 - [ ] Ein anderes Gerät im Heimnetz öffnet den Viewer ohne Anmeldung über Port 8080, und das Frontend
       erreicht PocketBase über Port 8090.
 - [ ] Der Dungeonmaster kann sich über das Netzwerk mit einem Konto aus `users` anmelden.
-- [ ] Der Webserver des Frontends leitet keine Anfragen an PocketBase weiter.
+- [x] Der Webserver des Frontends leitet keine Anfragen an PocketBase weiter. (done 2026-12-27 01:27)
 - [ ] Bei `npm run dev` ist Port 8090 von einem anderen Gerät aus nicht erreichbar.
 - [ ] Eine Datenänderung erscheint ohne Neuladen auf einem verbundenen Gerät, auch nach mehreren
       Minuten ohne Aktivität.
 - [x] Pfade wie `/../` geben keine Dateien außerhalb des Frontend-Ordners preis. (done 2026-12-25 01:57)
-- [ ] `npm run start:frontend` liefert das gebaute Frontend ohne laufendes PocketBase aus.
-- [ ] `npm run lint` prüft die Dateien in `frontend/server/`.
-- [ ] `scripts/` enthält keinen Code des Webservers mehr außer dessen Start in `start.mjs`.
+- [x] `npm run start:frontend` liefert das gebaute Frontend ohne laufendes PocketBase aus. (done 2026-12-27 01:27)
+- [x] `npm run lint` prüft die Dateien in `frontend/server/`. (done 2026-12-27 01:27)
+- [x] `scripts/` enthält keinen Code des Webservers mehr außer dessen Start in `start.mjs`. (done 2026-12-27 01:27)
 - [ ] Der Start funktioniert unter Windows und Linux.
 
 ## Offene Punkte

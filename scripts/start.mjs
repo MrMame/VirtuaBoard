@@ -1,9 +1,10 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Startet die Spielrunde: PocketBase und den Webserver für alle Geräte im Heimnetz. Endet
-//    einer der beiden Prozesse, wird auch der andere beendet.
-//    Aufruf: npm start (vorher npm run build). Port über die Umgebungsvariable PORT änderbar.
+//  - Startet die Spielrunde: PocketBase und den Webserver des Frontends, beide erreichbar
+//    für alle Geräte im Heimnetz. Endet einer der beiden Prozesse, wird auch der andere
+//    beendet. Aufruf: npm start (vorher npm run build). Port des Frontends über die
+//    Umgebungsvariable PORT änderbar.
 //========================================================================================
 
 import { join } from "node:path";
@@ -17,9 +18,9 @@ import {
 main();
 
 function main() {
-  startPocketBase();
+  startPocketBase("0.0.0.0");
   startProcess("webserver", process.execPath, [
-    join(PROJECT_ROOT, "scripts", "web-server.mjs"),
+    join(PROJECT_ROOT, "frontend", "server", "web-server.mjs"),
   ]);
   stopAllOnSignal();
 }

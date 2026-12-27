@@ -23,8 +23,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "start": "node scripts/start.mjs",
-    "test:server": "node --test scripts/lib/web-app.test.mjs",
-    "prepare": "husky"
+    "test:server": "npm run test:server -w frontend",
+    "prepare": "husky",
+    "start:frontend": "npm run serve -w frontend"
   },
   "repository": {
     "type": "git",
@@ -45,9 +46,5 @@
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "prettier": "^3.10.3"
-  },
-  "dependencies": {
-    "express": "^5.3.0",
-    "http-proxy-middleware": "^4.2.2"
   }
 }

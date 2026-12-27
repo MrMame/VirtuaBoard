@@ -48,31 +48,42 @@ backend\pocketbase.exe superuser upsert admin@example.com <passwort>
 
 ```sh
 npm run build        # baut das Frontend, nach jeder Änderung am Frontend wiederholen
-npm start            # startet Webserver und PocketBase zusammen
+npm start            # startet den Webserver des Frontends und PocketBase zusammen
 ```
 
 Alle Geräte im Heimnetz öffnen die Adresse, die `npm start` im Terminal ausgibt, z. B.
-`http://192.168.0.10:8080`. Der Port lässt sich über die Umgebungsvariable `PORT` ändern. Fragt die
-Firewall nach, den Zugriff von Node.js auf private Netzwerke erlauben.
+`http://192.168.0.10:8080`. Die Verbindung zu PocketBase stellt das Frontend selbst her.
 
-PocketBase selbst ist nur auf dem Rechner erreichbar, auf dem es läuft. Dort liegt auch die
-Admin-Oberfläche (http://127.0.0.1:8090/\_/). Über den Webserver ist die Superuser-Anmeldung gesperrt.
+| Dienst                  | Port | Änderbar                      |
+| ----------------------- | ---- | ----------------------------- |
+| Webserver des Frontends | 8080 | über Umgebungsvariable `PORT` |
+| PocketBase              | 8090 | nein                          |
+
+Beide Ports müssen im Heimnetz erreichbar sein. Fragt die Firewall nach, den Zugriff auf private
+Netzwerke für **Node.js und PocketBase** erlauben.
+
+Während der Spielrunde ist auch die Admin-Oberfläche (Port 8090, Pfad `/_/`) für alle Geräte im
+Heimnetz erreichbar. Ihr einziger Schutz ist das Passwort des Superusers: ein langes, nur hier
+verwendetes Passwort wählen und das Konto vor der ersten Spielrunde anlegen. Die Verbindung ist
+unverschlüsselt (`http`), deshalb nur in einem vertrauenswürdigen Netzwerk spielen. Bei
+`npm run dev` ist PocketBase nur auf dem eigenen Rechner erreichbar.
 
 ## npm-Skripte
 
-| Befehl                 | Zweck                                                       |
-| ---------------------- | ----------------------------------------------------------- |
-| `npm run setup:pb`     | PocketBase laden (`-- --force` lädt neu, z. B. nach Update) |
-| `npm start`            | Webserver + PocketBase für die Spielrunde starten           |
-| `npm run dev`          | PocketBase + Angular-Dev-Server starten                     |
-| `npm run dev:backend`  | nur PocketBase starten                                      |
-| `npm run dev:frontend` | nur Angular-Dev-Server starten                              |
-| `npm run build`        | Frontend bauen (`frontend/dist/frontend/`)                  |
-| `npm run lint`         | ESLint für die `.mjs`/`.js`-Dateien                         |
-| `npm run format:check` | Formatierung mit Prettier prüfen (`npm run format` behebt)  |
-| `npm run test`         | alle Tests (Frontend, Webserver, Claude-Code-Hooks)         |
-| `npm run test:server`  | Tests des Webservers                                        |
-| `npm run test:hooks`   | Tests der Claude-Code-Hooks                                 |
+| Befehl                   | Zweck                                                       |
+| ------------------------ | ----------------------------------------------------------- |
+| `npm run setup:pb`       | PocketBase laden (`-- --force` lädt neu, z. B. nach Update) |
+| `npm start`              | Webserver + PocketBase für die Spielrunde starten           |
+| `npm run start:frontend` | nur den Webserver des Frontends starten                     |
+| `npm run dev`            | PocketBase + Angular-Dev-Server starten                     |
+| `npm run dev:backend`    | nur PocketBase starten                                      |
+| `npm run dev:frontend`   | nur Angular-Dev-Server starten                              |
+| `npm run build`          | Frontend bauen (`frontend/dist/frontend/`)                  |
+| `npm run lint`           | ESLint für die `.mjs`/`.js`-Dateien                         |
+| `npm run format:check`   | Formatierung mit Prettier prüfen (`npm run format` behebt)  |
+| `npm run test`           | alle Tests (Frontend, Webserver, Claude-Code-Hooks)         |
+| `npm run test:server`    | Tests des Webservers (`frontend/server/`)                   |
+| `npm run test:hooks`     | Tests der Claude-Code-Hooks                                 |
 
 ## Git-Hooks
 
@@ -91,12 +102,13 @@ Die Einstiegsdateien liegen in `.husky/`, die Logik in `scripts/git-hooks/`.
 frontend/            Angular-App
   src/app/core/      PocketBaseService (zentrale SDK-Instanz)
   src/environments/  PocketBase-Adresse für Entwicklung und Produktion
+  server/            Webserver, liefert das gebaute Frontend aus (Express)
 backend/
   pb_migrations/     Datenbankschema als Migrationen (im Git)
   pb_hooks/          serverseitige JS-Hooks (im Git)
   pb_data/           Datenbank und Uploads (nicht im Git)
   pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
-scripts/             Node-Skripte für Setup, Start, Webserver und Git-Hooks
+scripts/             Node-Skripte für Setup, Start beider Server und Git-Hooks
 ```
 
 ## Datenbankschema ändern

@@ -3,12 +3,14 @@ import globals from "globals";
 
 export default [
   {
-    // frontend/ ist TypeScript und wird über die Angular-CLI geprüft.
+    // frontend/ ist TypeScript und wird über die Angular-CLI geprüft. Ausnahme ist der
+    // Webserver in frontend/server/.
     ignores: [
       "node_modules/",
       "dist/",
       "coverage/",
-      "frontend/",
+      "frontend/*",
+      "!frontend/server/",
       "backend/pb_data/",
       "backend/pb_public/",
     ],

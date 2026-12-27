@@ -1,8 +1,8 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Vorläufige Startseite: zeigt, ob das Gerät PocketBase über den Webserver erreicht. Wird
-//    mit FR-001 durch die Kartenliste ersetzt.
+//  - Vorläufige Startseite: zeigt, ob das Gerät PocketBase erreicht. Wird mit FR-001
+//    durch die Kartenliste ersetzt.
 //========================================================================================
 
 import { Component, inject, signal } from '@angular/core';

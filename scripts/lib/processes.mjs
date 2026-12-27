@@ -15,16 +15,18 @@ export const PROJECT_ROOT = resolve(
   "..",
   "..",
 );
-export const POCKETBASE_ADDRESS = "127.0.0.1:8090";
 
+// Fest, weil das Frontend den Port kennt (frontend/src/environments/).
+const POCKETBASE_PORT = 8090;
 const BACKEND_DIR = join(PROJECT_ROOT, "backend");
 
 const children = [];
 
-export function startPocketBase() {
+// Ohne Angabe von host ist PocketBase nur auf diesem Rechner erreichbar.
+export function startPocketBase(host = "127.0.0.1") {
   startProcess("backend", getPocketBasePath(), [
     "serve",
-    `--http=${POCKETBASE_ADDRESS}`,
+    `--http=${host}:${POCKETBASE_PORT}`,
     `--dir=${join(BACKEND_DIR, "pb_data")}`,
     `--migrationsDir=${join(BACKEND_DIR, "pb_migrations")}`,
     `--hooksDir=${join(BACKEND_DIR, "pb_hooks")}`,
