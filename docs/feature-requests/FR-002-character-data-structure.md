@@ -1,4 +1,4 @@
-# Charakter-Datenstruktur (`characters`, `character_cards`)
+# Character Catalogue: Charakter-Datenstruktur (`character_catalogue`, `character_cards`)
 
 - **Status:** offen
 - **Priorität:** hoch
@@ -16,7 +16,9 @@ unterschieden.
 
 ## Anforderungen
 
-### Collection `characters`
+### Collection `character_catalogue`
+
+Am 2026-12-27 gegenüber dem Interview geändert: `characters` heißt jetzt `character_catalogue`.
 
 | Feld          | Typ         | Inhalt                                         |
 | ------------- | ----------- | ---------------------------------------------- |
@@ -30,12 +32,12 @@ unterschieden.
 
 ### Collection `character_cards`
 
-| Feld        | Typ                          | Inhalt                         |
-| ----------- | ---------------------------- | ------------------------------ |
-| `character` | Verweis auf `characters`     | Träger der Karte               |
-| `card`      | Verweis auf `card_catalogue` | angelegte Karte                |
-| `quantity`  | Zahl                         | wie oft die Karte angelegt ist |
-| `created`   | automatisch                  | Anlegezeitpunkt                |
+| Feld        | Typ                               | Inhalt                         |
+| ----------- | --------------------------------- | ------------------------------ |
+| `character` | Verweis auf `character_catalogue` | Träger der Karte               |
+| `card`      | Verweis auf `card_catalogue`      | angelegte Karte                |
+| `quantity`  | Zahl                              | wie oft die Karte angelegt ist |
+| `created`   | automatisch                       | Anlegezeitpunkt                |
 
 ### Karten anlegen und ablegen
 
