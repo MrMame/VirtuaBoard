@@ -1,10 +1,17 @@
 # Feature Requests
 
+## Template
+
+- Verwende die Vorlage `.claude/templates/feature-requests.template.md` für neue Feature Requests.
+- Neue Requests haben immer den Status `offen` und keine erledigten Punkte.
+- Alle Platzhalter in `<…>` ersetzen. Die Anforderungen bleiben nummeriert, damit sich einzelne Punkte ansprechen lassen (`/implement-feature FR-005 #2`).
+
 ## Ablageort
 
 - Feature Requests gehören ausschließlich nach `docs/feature-requests/FR-<id>-<name>.md`.
 - Niemals im Root-Verzeichnis oder in `src/` ablegen.
 - Dateiname: Fortlaufende dreistellige ID und kurzer Kebab-Case-Slug, der das Feature beschreibt (z.B. `FR-001-shared-session-state.md`).
+- Die nächste ID ist die höchste vergebene plus eins. Dabei auch `docs/feature-requests/done/` berücksichtigen; IDs werden nie wiederverwendet.
 
 ## Offene Arbeiten prüfen
 
