@@ -24,6 +24,7 @@
     "format:check": "prettier --check .",
     "start": "node scripts/start.mjs",
     "test:server": "npm run test:server -w frontend",
+    "test:pocketbase:login": "node scripts/testing/test-pocketbase-login.mjs",
     "prepare": "husky",
     "start:frontend": "npm run serve -w frontend"
   },

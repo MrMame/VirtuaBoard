@@ -2,6 +2,10 @@
 .claude/settings.local.json
 .claude/logs/
 
+# Zugangsdaten (Vorlage: env.example)
+.env
+.env.*
+
 # Node
 node_modules/
 npm-debug.log*

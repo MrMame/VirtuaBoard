@@ -44,6 +44,15 @@ backend\pocketbase.exe superuser upsert admin@example.com <passwort>
 ./backend/pocketbase superuser upsert admin@example.com <passwort>
 ```
 
+### Anmeldung des Dungeonmasters testen
+
+1. `env.example` nach `.env` kopieren und die Zugangsdaten eintragen. `.env` ist nicht im Git.
+2. `npm run dev:backend` starten und in der Admin-Oberfläche in der Collection `users` ein Konto mit
+   derselben E-Mail und demselben Passwort anlegen.
+3. In einem zweiten Terminal `npm run test:login` ausführen.
+
+Die Anmeldung des Superusers wird nur geprüft, wenn sein Passwort in `.env` steht.
+
 ## Spielrunde starten
 
 ```sh
@@ -75,7 +84,7 @@ unverschlüsselt (`http`), deshalb nur in einem vertrauenswürdigen Netzwerk spi
 | `npm run setup:pb`       | PocketBase laden (`-- --force` lädt neu, z. B. nach Update) |
 | `npm start`              | Webserver + PocketBase für die Spielrunde starten           |
 | `npm run start:frontend` | nur den Webserver des Frontends starten                     |
-| `npm run dev`            | PocketBase + Angular-Dev-Server starten                     |
+| `npm run dev`            | PocketBase + Angular-Dev-Server starten (127.0.0.1)         |
 | `npm run dev:backend`    | nur PocketBase starten                                      |
 | `npm run dev:frontend`   | nur Angular-Dev-Server starten                              |
 | `npm run build`          | Frontend bauen (`frontend/dist/frontend/`)                  |
@@ -84,6 +93,7 @@ unverschlüsselt (`http`), deshalb nur in einem vertrauenswürdigen Netzwerk spi
 | `npm run test`           | alle Tests (Frontend, Webserver, Claude-Code-Hooks)         |
 | `npm run test:server`    | Tests des Webservers (`frontend/server/`)                   |
 | `npm run test:hooks`     | Tests der Claude-Code-Hooks                                 |
+| `npm run test:login`     | Anmeldung an PocketBase mit den Daten aus `.env` prüfen     |
 
 ## Git-Hooks
 
