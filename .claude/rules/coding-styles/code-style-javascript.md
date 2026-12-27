@@ -1,3 +1,8 @@
+---
+paths:
+  - "**/*.{js,mjs}"
+---
+
 # JavaScript / Node.js Stilregeln
 
 - **Top-Level-Funktionen:** Schreibe benannte Hilfsfunktionen immer als `function`-Deklaration (`function doSomething() {}`) auf der obersten Dateiebene, niemals als `const doSomething = () => {}`.
