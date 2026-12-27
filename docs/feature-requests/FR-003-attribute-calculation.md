@@ -19,9 +19,9 @@ rückgängig, und Änderungen an einer Karte wirken bei allen Trägern.
 
 ### Reihenfolge der Wirkung
 
-1. `attributes` der Grundkarten (`is_base = true`)
+1. `attributes` der Grundkarten (`sets_base_attributes = true`)
 2. `attributes` der übrigen Karten
-3. `modifiers` aller Karten, jeweils mal `quantity`
+3. `attributes_modifiers` aller Karten, jeweils mal `quantity`
 
 Setzen zwei Karten derselben Stufe dasselbe Attribut, gilt die zuletzt angelegte (`created`).
 

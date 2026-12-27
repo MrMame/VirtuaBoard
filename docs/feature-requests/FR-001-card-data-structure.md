@@ -1,4 +1,4 @@
-# Karten-Datenstruktur (`cards`)
+# Card Catalogue: Karten-Datenstruktur (`card_catalogue`, `card_types`)
 
 - **Status:** offen
 - **Priorität:** hoch
@@ -10,49 +10,64 @@
 ## Ziel
 
 Karten sind das Kernelement des Spiels: Alle Werte eines Charakters stammen aus angelegten Karten.
-Dafür braucht die Datenbank einen Katalog, in dem jede Karte eine wiederverwendbare Vorlage ist.
+Dafür braucht die Datenbank einen Katalog (Card Catalogue), in dem jede Karte eine wiederverwendbare
+Vorlage ist.
 
 ## Anforderungen
 
-### Collection `cards`
+### Collection `card_catalogue`
 
-| Feld            | Typ         | Inhalt                                         |
-| --------------- | ----------- | ---------------------------------------------- |
-| `id`            | automatisch | eindeutige Kennung                             |
-| `name`          | Text        | Name der Karte (Pflicht, nicht eindeutig)      |
-| `description`   | Text        | lesbare Beschreibung                           |
-| `small_picture` | Datei       | kleines Symbol der Karte                       |
-| `big_picture`   | Datei       | Bild, das die gesamte Karte bedeckt            |
-| `tags`          | JSON        | freie Schlagwörter                             |
-| `is_base`       | Ja/Nein     | Grundkarte wie Rasse oder Klasse, wirkt zuerst |
-| `modifiers`     | JSON        | Liste, verändert vorhandene Attribute          |
-| `attributes`    | JSON        | Liste, setzt Attribute oder legt sie neu an    |
+Am 2026-12-27 gegenüber dem Interview geändert: `cards` heißt jetzt `card_catalogue`, `big_picture`
+heißt `card_front_picture`, `is_base` heißt `sets_base_attributes`, `modifiers` heißt
+`attributes_modifiers`. Neu sind `card_back_picture` und `card_type`.
 
-Format von `modifiers`:
+| Feld                   | Typ                      | Inhalt                                                            |
+| ---------------------- | ------------------------ | ----------------------------------------------------------------- |
+| `id`                   | automatisch              | eindeutige Kennung                                                |
+| `name`                 | Text                     | Name der Karte (Pflicht, nicht eindeutig)                         |
+| `description`          | Text                     | lesbare Beschreibung                                              |
+| `small_picture`        | Datei                    | kleines Symbol der Karte                                          |
+| `card_front_picture`   | Datei                    | Vorderseite, Bild bedeckt die gesamte Karte                       |
+| `card_back_picture`    | Datei                    | Rückseite, Bild bedeckt die gesamte Karte                         |
+| `card_type`            | Verweis auf `card_types` | Art der Karte, höchstens eine, z. B. Item (optional)              |
+| `tags`                 | JSON                     | freie Schlagwörter                                                |
+| `sets_base_attributes` | Ja/Nein                  | Grundkarte wie Rasse oder Klasse, ihre `attributes` wirken zuerst |
+| `attributes_modifiers` | JSON                     | Liste, verändert vorhandene Attribute                             |
+| `attributes`           | JSON                     | Liste, setzt Attribute oder legt sie neu an                       |
 
-```json
-[
-  { "name": "Stärke", "op": "add", "value": 3 },
-  { "name": "Geschwindigkeit", "op": "add", "value": -2 }
-]
-```
+Den Aufbau von `attributes` und `attributes_modifiers`, die erlaubten Werttypen und Rechenarten sowie
+die Regeln für Attributnamen beschreibt
+[card_catalogue.md](../../backend/docs/card_catalogue.md).
 
-Format von `attributes`:
+### Collection `card_types`
 
-```json
-[
-  { "name": "Fliegen", "value": true },
-  { "name": "Resistenzen", "value": ["Feuer", "Gift"] }
-]
-```
+Liste der verfügbaren Kartentypen. Die Migration legt als Anfangsbestand Item, Klasse, Rasse,
+Fähigkeit und Zustand (z. B. „Wunde“) an. Der Dungeonmaster kann die Liste danach frei ändern.
+
+| Feld   | Typ         | Inhalt                                   |
+| ------ | ----------- | ---------------------------------------- |
+| `id`   | automatisch | eindeutige Kennung                       |
+| `name` | Text        | Name des Kartentyps (Pflicht, eindeutig) |
 
 ### Regeln
 
-- Attributnamen sind freier Text, es gibt keine zentrale Attributliste.
-- Werttypen in `attributes` sind Zahl, Text, Ja/Nein und Liste.
-- Einzige Rechenart ist vorerst `add`. Das Feld `op` hält die Struktur erweiterbar.
 - Nur der Dungeonmaster darf Karten anlegen, ändern und löschen, und nur er sieht den ganzen Katalog.
+- Für `card_types` gelten dieselben Zugriffsrechte wie für `card_catalogue`.
+- `card_type` dient nur der Einordnung und beeinflusst die Berechnung nicht. Ob eine Karte
+  Grundwerte setzt, bestimmt allein `sets_base_attributes`.
+- Wird ein Kartentyp gelöscht, bleiben seine Karten erhalten und haben danach keinen Typ.
 - Bilder sind über ihre direkte Adresse ohne Anmeldung abrufbar.
+
+### Prüfung der JSON-Felder
+
+PocketBase prüft den Aufbau von `attributes` und `attributes_modifiers` nicht von selbst. Das
+übernimmt ein PocketBase-Hook in `backend/pb_hooks/`, beim Anlegen und beim Ändern einer Karte. Er
+greift bei Änderungen über das Frontend, die API und die Admin-Oberfläche.
+
+- Maßgeblich ist das Format in [card_catalogue.md](../../backend/docs/card_catalogue.md).
+- Leere Felder und leere Listen sind erlaubt.
+- Bei einem Fehler wird die Karte nicht gespeichert. Die Meldung nennt das Feld und den fehlerhaften
+  Eintrag.
 
 ### Konto des Dungeonmasters
 
@@ -69,22 +84,31 @@ Die Leserechte der Spieler hängen von den Charakteren ab und folgen in
 
 ## Akzeptanzkriterien
 
-- [ ] Eine Migration in `backend/pb_migrations/` legt `cards` in einer leeren Datenbank an.
+- [ ] Eine Migration in `backend/pb_migrations/` legt `card_catalogue` und `card_types` in einer leeren
+      Datenbank an.
+- [ ] Nach der Migration enthält `card_types` genau die Typen Item, Klasse, Rasse, Fähigkeit und Zustand.
 - [ ] Eine Karte nur mit `name` lässt sich speichern, eine ohne `name` wird abgelehnt.
+- [ ] Eine Karte mit gültigen Einträgen in `attributes` und `attributes_modifiers` lässt sich speichern.
+- [ ] Abgelehnt wird eine Karte, wenn eines der beiden Felder keine Liste ist, ein Eintrag keinen
+      `name` oder keinen `value` hat oder `value` einen nicht erlaubten Typ hat.
+- [ ] Abgelehnt wird ein Eintrag in `attributes_modifiers`, wenn `op` fehlt oder nicht `add` ist.
+- [ ] Die Prüfung greift beim Anlegen und beim Ändern, auch in der Admin-Oberfläche.
 - [ ] Zwei Karten dürfen denselben Namen haben.
-- [ ] Ohne Anmeldung lassen sich Karten über die API weder lesen noch schreiben.
+- [ ] Ein Kartentyp ohne `name` oder mit einem bereits vergebenen Namen wird abgelehnt.
+- [ ] Nach dem Löschen eines Kartentyps sind seine Karten noch vorhanden, `card_type` ist leer.
+- [ ] Ohne Anmeldung lassen sich Karten und Kartentypen über die API weder lesen noch schreiben.
 - [ ] Eine Migration sperrt die Selbstregistrierung: Ohne Superuser-Anmeldung lässt sich über die
       API kein Konto in `users` anlegen.
-- [ ] Mit einem Konto aus `users` lassen sich Karten lesen, anlegen, ändern und löschen.
+- [ ] Mit einem Konto aus `users` lassen sich Karten und Kartentypen lesen, anlegen, ändern und löschen.
 - [ ] Ein Kartenbild lässt sich ohne Anmeldung über seine direkte Adresse abrufen.
 
 ## Offene Punkte
 
-- **Prüfung der JSON-Felder:** PocketBase prüft den Aufbau von `modifiers` und `attributes` nicht
-  von selbst. Zu klären ist, ob ein Hook in `backend/pb_hooks/` fehlerhafte Einträge ablehnen soll.
+- keine
 
 ## Nicht Teil dieses Requests
 
 - Oberfläche zum Verwalten der Karten
 - Im Interview verworfen: zentrale Collection für Attributnamen, eigene Collection für
-  Karteneffekte, Felder für Kategorie und DM-Notiz
+  Karteneffekte, Feld für DM-Notiz. Das dort ebenfalls verworfene Feld für die Kategorie kommt
+  seit 2026-12-27 als `card_type` doch.

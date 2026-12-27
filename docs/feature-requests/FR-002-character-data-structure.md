@@ -30,12 +30,12 @@ unterschieden.
 
 ### Collection `character_cards`
 
-| Feld        | Typ                      | Inhalt                         |
-| ----------- | ------------------------ | ------------------------------ |
-| `character` | Verweis auf `characters` | Träger der Karte               |
-| `card`      | Verweis auf `cards`      | angelegte Karte                |
-| `quantity`  | Zahl                     | wie oft die Karte angelegt ist |
-| `created`   | automatisch              | Anlegezeitpunkt                |
+| Feld        | Typ                          | Inhalt                         |
+| ----------- | ---------------------------- | ------------------------------ |
+| `character` | Verweis auf `characters`     | Träger der Karte               |
+| `card`      | Verweis auf `card_catalogue` | angelegte Karte                |
+| `quantity`  | Zahl                         | wie oft die Karte angelegt ist |
+| `created`   | automatisch                  | Anlegezeitpunkt                |
 
 ### Karten anlegen und ablegen
 
@@ -57,13 +57,15 @@ unterschieden.
 - Schreiben darf nur der Dungeonmaster. Er sieht alles. Sein Konto liegt in `users`, siehe
   [FR-001-card-data-structure.md](FR-001-card-data-structure.md#konto-des-dungeonmasters).
 - Spieler sehen ohne Anmeldung nur Charaktere mit `is_visible = true` und `is_template = false`.
-- Spieler sehen nur die Kartenzuordnungen dieser Charaktere und nur die Karten in `cards`, die an
+- Spieler sehen nur die Kartenzuordnungen dieser Charaktere und nur die Karten in `card_catalogue`, die an
   mindestens einem von ihnen liegen.
+- Spieler dürfen alle Kartentypen in `card_types` lesen, damit sie den Typ einer sichtbaren Karte
+  sehen.
 
 ## Akzeptanzkriterien
 
 - [ ] Migrationen in `backend/pb_migrations/` legen beide Collections an und ergänzen die
-      Leseregel von `cards`.
+      Leseregeln von `card_catalogue` und `card_types`.
 - [ ] Ein zweiter Datensatz für dieselbe Kombination aus Charakter und Karte wird abgelehnt.
 - [ ] Zweimaliges Anlegen ergibt einen Datensatz mit `quantity` 2 und unverändertem `created`.
 - [ ] Ablegen des letzten Exemplars löscht den Datensatz.
@@ -71,6 +73,7 @@ unterschieden.
 - [ ] Ohne Anmeldung sind verborgene Charaktere und Vorlagen samt ihren Zuordnungen nicht abrufbar.
 - [ ] Eine Karte, die nur an einer freigegebenen Vorlage und an einem verborgenen Charakter liegt,
       ist für Spieler nicht abrufbar. Beide Bedingungen müssen am selben Charakter erfüllt sein.
+- [ ] Ohne Anmeldung ist der Kartentyp einer sichtbaren Karte abrufbar.
 - [ ] Ohne Anmeldung ist kein Schreibzugriff möglich.
 - [ ] Mit einem Konto aus `users` sind alle Datensätze lesbar und schreibbar.
 

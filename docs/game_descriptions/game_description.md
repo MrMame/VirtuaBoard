@@ -12,10 +12,12 @@ Eine Karte besteht aus folgenden EIngeschaften:
 
 - Name (Name der Karte)
 - Small_Picture (Kleines Symbol der Karte)
-- Big_Picture (Bild das die gesamte Karte bedeckt)
+- Card_Front_Picture (Vorderseite, Bild bedeckt die gesamte Karte)
+- Card_Back_Picture (Rückseite, Bild bedeckt die gesamte Karte)
 - Beschreibung (Lesbarer Beschreibungstext für Menschen)
 - Modifikator (Verändert existierendes Attribute eines Characters. Nicht existierende Attribute ignoriert der Modifikator)
 - Attribute (Ersetzt existierende Attribut eines Characters vollständig durch den Kartenwert. Sollte der Charakter das Attribut nicht besitzen, erhält er es durch diese Karte)
+- Kartentyp (Art der Karte, z.B. Item, Klasse oder Fähigkeit)
 - Schlagwörter (Freie Begriffe zum Suchen und Gruppieren)
 - Grundkarte (Ja/Nein. Kennzeichnet Karten wie Rasse oder Klasse, die die Grundwerte eines Charakters setzen)
 
