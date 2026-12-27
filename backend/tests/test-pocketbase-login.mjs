@@ -3,12 +3,12 @@
 //
 //  - Prüft die Anmeldung des Dungeonmasters und optional des Superusers an einem laufenden
 //    PocketBase. Die Zugangsdaten kommen aus .env (Vorlage: env.example). Legt keine Konten
-//    an und ändert keine Daten. Aufruf: npm run test:pocketbase:login
+//    an und ändert keine Daten. Aufruf: npm run test:backend:login
 //========================================================================================
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { PROJECT_ROOT } from "../lib/processes.mjs";
+import { PROJECT_ROOT } from "../../scripts/lib/processes.mjs";
 
 const ENV_FILE = join(PROJECT_ROOT, ".env");
 const DEFAULT_URL = "http://127.0.0.1:8090";

@@ -20,7 +20,7 @@ Nicht umgesetzt wird, was unter „Offene Punkte“ oder „Nicht Teil dieses Re
 - **Mit `#punkt`:** Nur diesen Punkt umsetzen. Im Plan seinen Wortlaut nennen, damit eine falsche Zählung auffällt.
 - **Ohne `#punkt`:** Alle offenen Punkte in der Reihenfolge der Datei; erledigte (`[x]` oder `done`) überspringen.
 - **Ein Aufruf = ein Plan, eine Freigabe, ein Commit, ein Log-Eintrag.**
-- Nach jedem Punkt Lint und die betroffenen Tests ausführen; Punkte, die nur gemeinsam lauffähig sind, zusammen prüfen. Lässt sich ein Fehler nicht im Rahmen des Plans beheben: anhalten und melden.
+- Nach jedem Punkt Lint und die betroffenen Tests nach `.claude/rules/testing.md` ausführen; Punkte, die nur gemeinsam lauffähig sind, zusammen prüfen. Lässt sich ein Fehler nicht im Rahmen des Plans beheben: anhalten und melden.
 
 Die Schritte **in dieser Reihenfolge** abarbeiten. Ist einer nicht anwendbar, das im Abschlussbericht begründen.
 
@@ -54,16 +54,15 @@ Je nach Bereich:
 - **`frontend/`:** Neue Komponenten und Services mit der Angular-CLI anlegen, im Ordner `frontend/` (`npx ng g c …`). PocketBase nur über `PocketBaseService` ansprechen.
 - **`backend/pb_migrations/`:** Schemaänderungen nur als Migration mit Hin- und Rückweg. Zugriffsregeln jeder Collection ausdrücklich setzen, sie sind der eigentliche Schutz der Daten. Committete Migrationen nicht ändern, sondern eine neue anlegen.
 - **`backend/pb_hooks/`:** Läuft in der JS-Engine von PocketBase, nicht in Node; keine Node-Module verwenden.
-- **`scripts/`:** Neue Logik mit `node --test` testen (`*.test.mjs` neben der Datei). Neue Testdateien in ein `test:…`-Skript aufnehmen, das `npm run test` aufruft.
+
+Tests für alle Bereiche nach `.claude/rules/testing.md`.
 
 ## 5. Verifikation
 
-- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. ESLint prüft `frontend/` größtenteils nicht; Typfehler dort zeigt der Build. Tests einzeln: `npm run test -w frontend -- --watch=false`, `npm run test:server`, `npm run test:hooks`.
-- [ ] Jede neue Logik hat Tests. Eine Coverage-Messung gibt es nicht: neue und geänderte Dateien selbst durchgehen und ungetestete Stellen begründen.
-- [ ] **Bei Migrationen, PocketBase-Hooks oder UI-Änderungen** zuerst `verifikation-sonderfaelle.md` in diesem Ordner lesen und befolgen. Migrationen und Hooks nie mit `backend/pb_data/` testen.
+- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. ESLint prüft `frontend/` größtenteils nicht; Typfehler dort zeigt der Build. Tests einzeln: siehe `.claude/rules/testing.md`.
+- [ ] Testabdeckung nach `.claude/rules/testing.md` prüfen.
+- [ ] **Bei Migrationen, PocketBase-Hooks oder UI-Änderungen** zuerst `verifikation-sonderfaelle.md` in diesem Ordner lesen und befolgen.
 - [ ] Jedes Akzeptanzkriterium im Umfang prüfen und das Ergebnis mit Beleg festhalten.
-
-Die Git-Hooks nicht mit `--no-verify` umgehen.
 
 ## 6. Feature Request abschließen
 

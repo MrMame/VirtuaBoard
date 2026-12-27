@@ -41,13 +41,14 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
 
 1. `.claude` ins Zielprojekt kopieren (ohne `settings.local.json`).
 2. Falls noch keine `package.json` existiert: `npm init -y`.
-3. **Scripts in `package.json`** ergänzen (von `CLAUDE.md` als Prüfbefehle verlangt):
+3. **Scripts in `package.json`** ergänzen (von `CLAUDE.md` und
+   `rules/testing.md` als Prüfbefehle verlangt):
 
    ```json
    "scripts": {
      "lint": "eslint .",
      "lint:fix": "eslint . --fix",
-     "test:hooks": "node --test .claude/hooks",
+     "test:claude:hooks": "node --test .claude/hooks",
      "format": "prettier --write .",
      "format:check": "prettier --check ."
    }
@@ -82,6 +83,8 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
      Angular-Projekte sinnvoll.
    - `rules/coding-styles/code-style-comments.md` nennt die Ordner `src/` und `scripts/`. Bei
      anderer Ordnerstruktur anpassen.
+   - `rules/testing.md` nennt Bereiche, Testwerkzeuge und Befehle dieses Projekts. An das
+     Zielprojekt anpassen.
 
-Kontrolle: `npm run test:hooks`, `npm run lint` und `npm run format:check` müssen fehlerfrei
+Kontrolle: `npm run test:claude:hooks`, `npm run lint` und `npm run format:check` müssen fehlerfrei
 durchlaufen.
