@@ -146,7 +146,7 @@ Startwerte in dieser Reihenfolge:
 
 - Oberflächen für Spieler und Dungeonmaster
 - Wirkung der Bereiche in der Berechnung: [FR-003-attribute-calculation.md](../FR-003-attribute-calculation.md)
-- Kopieren von Vorlagen: [FR-004-character-templates.md](../FR-004-character-templates.md)
+- Kopieren von Vorlagen: [FR-004-character-templates.md](FR-004-character-templates.md)
 - Bei der Umsetzung verworfen: automatisches Verdrängen in den Rucksack und Tauschen zwischen Bereichen mit
   einem Slot. Eine feste Regel ohne Ausnahmen ist einfacher, der Dungeonmaster macht selbst Platz.
 - Im Interview verworfen:

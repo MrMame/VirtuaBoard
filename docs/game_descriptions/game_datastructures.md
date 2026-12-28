@@ -10,7 +10,7 @@ Details und Regeln: siehe Interviews unter `docs/interviews/`.
 - Beschreibung (Freitext, für Spieler sichtbar)
 - Schlagwörter (Freie Begriffe, z.B. Held, Monster)
 - Sichtbar (Ja/Nein, Freigabe für Spieler)
-- Vorlage (Ja/Nein, z.B. "Goblin")
+- Vorlage (Ja/Nein, z.B. "Goblin", technische Beschreibung: [character_templates.md](../../backend/docs/character_templates.md))
 
 Attribute werden nicht am Charakter gespeichert, sie stammen aus den angelegten Karten.
 

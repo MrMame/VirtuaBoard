@@ -113,7 +113,7 @@ an beliebig vielen Charakteren verwendet werden.
 ## Nicht Teil dieses Requests
 
 - Berechnung der Endwerte: [FR-003-attribute-calculation.md](../FR-003-attribute-calculation.md)
-- Kopieren von Vorlagen: [FR-004-character-templates.md](../FR-004-character-templates.md)
+- Kopieren von Vorlagen: [FR-004-character-templates.md](FR-004-character-templates.md)
 - Oberflächen für Spieler und Dungeonmaster
 - Im Interview verworfen: Grundwerte oder Schaden am Charakter, Freigabe einzelner Attribute,
   Sortierposition am Charakter, Aktiv-Schalter, Notiz und manuelle Sortierung an der angelegten

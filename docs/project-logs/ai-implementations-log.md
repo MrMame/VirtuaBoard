@@ -44,3 +44,13 @@
   Bestandsdaten durch einen automatischen Test in einer Wegwerf-Datenbank geprüft, die Umbenennungen
   zusätzlich an einer Kopie der echten Datenbank.
 - **Offen:** zweihändige Waffen belegen vorerst nur eine Hand
+
+## 2026-12-28 20:36 – FR-004: Charaktere aus Vorlagen
+
+- **Umgesetzt:** alle 10 Anforderungen
+- **Entscheidungen:** Kopierte Zuordnungen erhalten `created` mit je 1 ms Abstand, die letzte die aktuelle
+  Zeit. Ein Name nur aus Leerzeichen gilt als leer, `null` wird abgelehnt. Als Nummer zählen nur Zahlen mit
+  höchstens neun Ziffern.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Gleiche Attribute von Vorlage und Kopie sind über
+  Karten, Bereiche, Anzahlen und Reihenfolge belegt, weil die Berechnung (FR-003) noch fehlt.
+- **Offen:** nichts

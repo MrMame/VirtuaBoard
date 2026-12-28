@@ -1,12 +1,12 @@
 # Charaktere aus Vorlagen erstellen
 
-- **Status:** offen
+- **Status:** done (2026-12-28 20:36)
 - **Priorität:** mittel
 - **Reihenfolge:** 6
 - **Erstellt:** 2026-12-25
-- **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
-  [FR-007-card-areas.md](done/FR-007-card-areas.md)
-- **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md)
+- **Abhängig von:** [FR-002-character-data-structure.md](FR-002-character-data-structure.md),
+  [FR-007-card-areas.md](FR-007-card-areas.md)
+- **Quelle:** [Charakter-Interview](../../interviews/charakter-datenstruktur-2026-12-25-0110.md)
 
 ## Ziel
 
@@ -14,7 +14,7 @@ Der Dungeonmaster erstellt gleichartige Charaktere, z. B. fünf Goblins, aus ein
 jeden einzeln mit Karten zu bestücken. Ausgelöst wird das über eine Route im Backend, die die ID des
 neuen Charakters zurückgibt.
 
-## Anforderungen
+## Anforderungen ✅ done (2026-12-28 20:36)
 
 1. Eine Vorlage ist ein Charakter mit `is_template = true`. Eine eigene Collection gibt es nicht.
 2. Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und
@@ -50,23 +50,23 @@ Zugriff haben nur der Dungeonmaster (Konto in `users`) und Superuser. Die Route 
 
 ## Akzeptanzkriterien
 
-- [ ] Die Antwort enthält die ID, unter der der neue Charakter abrufbar ist.
-- [ ] Die Kopie übernimmt Porträt, Beschreibung, Schlagwörter und alle Kartenzuordnungen.
-- [ ] Ein mitgegebener Name wird übernommen, auch wenn er schon vergeben ist.
-- [ ] Ohne Namen entstehen aus „Goblin“ nacheinander „Goblin 1“, „Goblin 2“ und „Goblin 3“. Wird
-      „Goblin 2“ gelöscht, folgt „Goblin 4“.
-- [ ] Gleichzeitige Aufrufe ohne Namen vergeben keine Nummer doppelt.
-- [ ] Jede Karte liegt an der Kopie im selben Bereich wie an der Vorlage.
-- [ ] Die Kopie ist verborgen und keine Vorlage, auch wenn die Vorlage freigegeben ist.
-- [ ] Vorlage und Kopie haben dieselben berechneten Attribute in derselben Reihenfolge.
-- [ ] Eine Karte an der Vorlage zu ändern wirkt auf die Kopie, eine Karte an der Vorlage an- oder
-      abzulegen nicht.
-- [ ] Wird die Vorlage gelöscht, bleibt die Kopie samt Porträt vollständig.
-- [ ] Schlägt das Kopieren fehl, bleibt kein unvollständiger Charakter zurück.
-- [ ] Eine Vorlage, die gegen Slotzahl oder Kartentyp verstößt, wird mit 400 abgelehnt, und es
-      entsteht kein Charakter.
-- [ ] Ein Charakter mit `is_template = false` wird mit 400 abgelehnt, eine unbekannte ID mit 404.
-- [ ] Ohne Anmeldung antwortet die Route mit 401.
+- [x] Die Antwort enthält die ID, unter der der neue Charakter abrufbar ist. (done 2026-12-28 20:36)
+- [x] Die Kopie übernimmt Porträt, Beschreibung, Schlagwörter und alle Kartenzuordnungen. (done 2026-12-28 20:36)
+- [x] Ein mitgegebener Name wird übernommen, auch wenn er schon vergeben ist. (done 2026-12-28 20:36)
+- [x] Ohne Namen entstehen aus „Goblin“ nacheinander „Goblin 1“, „Goblin 2“ und „Goblin 3“. Wird
+      „Goblin 2“ gelöscht, folgt „Goblin 4“. (done 2026-12-28 20:36)
+- [x] Gleichzeitige Aufrufe ohne Namen vergeben keine Nummer doppelt. (done 2026-12-28 20:36)
+- [x] Jede Karte liegt an der Kopie im selben Bereich wie an der Vorlage. (done 2026-12-28 20:36)
+- [x] Die Kopie ist verborgen und keine Vorlage, auch wenn die Vorlage freigegeben ist. (done 2026-12-28 20:36)
+- [x] Vorlage und Kopie haben dieselben berechneten Attribute in derselben Reihenfolge. (done 2026-12-28 20:36)
+- [x] Eine Karte an der Vorlage zu ändern wirkt auf die Kopie, eine Karte an der Vorlage an- oder
+      abzulegen nicht. (done 2026-12-28 20:36)
+- [x] Wird die Vorlage gelöscht, bleibt die Kopie samt Porträt vollständig. (done 2026-12-28 20:36)
+- [x] Schlägt das Kopieren fehl, bleibt kein unvollständiger Charakter zurück. (done 2026-12-28 20:36)
+- [x] Eine Vorlage, die gegen Slotzahl oder Kartentyp verstößt, wird mit 400 abgelehnt, und es
+      entsteht kein Charakter. (done 2026-12-28 20:36)
+- [x] Ein Charakter mit `is_template = false` wird mit 400 abgelehnt, eine unbekannte ID mit 404. (done 2026-12-28 20:36)
+- [x] Ohne Anmeldung antwortet die Route mit 401. (done 2026-12-28 20:36)
 
 ## Hinweise zur Umsetzung
 
