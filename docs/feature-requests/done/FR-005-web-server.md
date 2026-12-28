@@ -1,11 +1,8 @@
 # Eigene Webserver für Frontend und Backend
 
-- **Status:** teilweise umgesetzt. Grundgerüst done (2026-12-25 01:57), Trennung in zwei Ports und
-  Umzug nach `frontend/server/` done (2026-12-27 01:27). Offen: Prüfung mit einem zweiten Gerät und
-  unter Linux, Live-Aktualisierung nach FR-001
+- **Status:** done (2026-12-28 21:31). Fünf Akzeptanzkriterien sind ungeprüft, siehe dort
 - **Priorität:** hoch
-- **Reihenfolge:** 1 (Grundgerüst, Trennung und Umzug), Abschluss nach FR-001: Live-Aktualisierung,
-  Bilder und Uploads werden mit echten Karten geprüft
+- **Reihenfolge:** 1
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** nichts
 - **Quelle:** Entscheidungen vom 2026-12-25. `REQUIREMENTS.md` ist unter „Auslieferung“
@@ -44,6 +41,8 @@ Alle vom 2026-12-25:
   `frontend/server/`, `express` steht in `frontend/package.json`. So ist sichtbar, dass der Webserver
   nur das Frontend ausliefert. `scripts/start.mjs` und `scripts/lib/processes.mjs` bleiben in
   `scripts/`, weil sie beide Server betreffen.
+- **Nur `http`** (2026-12-28): Im Heimnetz genügt `http`, HTTPS wird nicht eingerichtet. Passwörter
+  werden dabei unverschlüsselt übertragen.
 
 ## Anforderungen
 
@@ -102,7 +101,8 @@ Alle vom 2026-12-25:
 
 ## Akzeptanzkriterien
 
-Kriterien, die von der Trennung betroffen sind, werden nach der Umsetzung neu geprüft.
+Der Request wurde am 2026-12-28 auf Wunsch des Nutzers geschlossen. Die nicht abgehakten Kriterien
+wurden nicht geprüft.
 
 - [ ] Ein anderes Gerät im Heimnetz öffnet den Viewer ohne Anmeldung über Port 8080, und das Frontend
       erreicht PocketBase über Port 8090.
@@ -119,9 +119,7 @@ Kriterien, die von der Trennung betroffen sind, werden nach der Umsetzung neu ge
 
 ## Offene Punkte
 
-- **Verschlüsselung:** Über `http` werden die Passwörter des Dungeonmasters und, bei Anmeldung von
-  einem anderen Gerät, des Superusers unverschlüsselt im Heimnetz übertragen. Zu klären ist, ob das
-  genügt. Für einen Betrieb im Internet wäre HTTPS nötig.
+- keine
 
 ## Nicht Teil dieses Requests
 

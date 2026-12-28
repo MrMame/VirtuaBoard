@@ -54,3 +54,11 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Gleiche Attribute von Vorlage und Kopie sind über
   Karten, Bereiche, Anzahlen und Reihenfolge belegt, weil die Berechnung (FR-003) noch fehlt.
 - **Offen:** nichts
+
+## 2026-12-28 21:31 – FR-005: Abschluss
+
+- **Umgesetzt:** nichts Neues, der Request ist auf Wunsch des Nutzers geschlossen
+- **Entscheidungen:** Im Heimnetz genügt `http`, HTTPS wird nicht eingerichtet.
+- **Offen:** Nicht geprüft sind der Zugriff von einem zweiten Gerät, die Anmeldung des Dungeonmasters über
+  das Netzwerk, die Sperre von Port 8090 bei `npm run dev`, die Live-Aktualisierung und der Start unter
+  Windows und Linux.
