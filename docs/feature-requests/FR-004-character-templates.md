@@ -5,7 +5,7 @@
 - **Reihenfolge:** 6
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
-  [FR-007-card-areas.md](FR-007-card-areas.md)
+  [FR-007-card-areas.md](done/FR-007-card-areas.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md)
 
 ## Ziel
@@ -16,7 +16,7 @@ jeden einzeln mit Karten zu bestücken.
 ## Anforderungen
 
 - Eine Vorlage ist ein Charakter mit `is_template = true`. Eine eigene Collection gibt es nicht.
-- Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und `area` kopiert.
+- Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und `equipment_area` kopiert.
 - Die Karten selbst werden nicht kopiert, die Zuordnungen verweisen auf dieselben Katalogkarten.
 - Die Kopie ist ein normaler Charakter (`is_template = false`) und zunächst verborgen
   (`is_visible = false`).

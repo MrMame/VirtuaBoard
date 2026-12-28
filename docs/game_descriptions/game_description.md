@@ -17,11 +17,29 @@ Eine Karte besteht aus folgenden EIngeschaften:
 - Beschreibung (Lesbarer Beschreibungstext für Menschen)
 - Modifikator (Verändert existierendes Attribute eines Characters. Nicht existierende Attribute ignoriert der Modifikator)
 - Attribute (Ersetzt existierende Attribut eines Characters vollständig durch den Kartenwert. Sollte der Charakter das Attribut nicht besitzen, erhält er es durch diese Karte)
-- Kartentyp (Art der Karte, z.B. Item, Klasse oder Fähigkeit)
+- Kartentyp (Art der Karte, z.B. Item, Klasse, Fähigkeit oder Gold)
 - Schlagwörter (Freie Begriffe zum Suchen und Gruppieren)
 - Grundkarte (Ja/Nein. Kennzeichnet Karten wie Rasse oder Klasse, die die Grundwerte eines Charakters setzen)
 
+### Bereiche
+
+Jede angelegte Karte liegt in einem Bereich des Charakters. Der Bereich legt fest, wie viele Karten
+hineinpassen und ob sie wirken. Jedes Exemplar belegt einen Slot.
+
+| Bereich                                              | Slots      | Karten wirken |
+| ---------------------------------------------------- | ---------- | ------------- |
+| Eigenschaften (Rasse, Klasse, Fähigkeiten, Zustände) | unbegrenzt | ja            |
+| Kopf, Rechte Hand, Linke Hand, Kleidung, Schuhe      | je 1       | ja            |
+| Gürtel                                               | 10         | ja            |
+| Geldbeutel (nur Karten vom Typ Gold)                 | unbegrenzt | ja            |
+| Rucksack                                             | unbegrenzt | nein          |
+
+Dieselbe Karte darf in mehreren Bereichen liegen. Ist ein Bereich voll, wird eine neue Karte abgelehnt. Der
+Dungeonmaster muss zuerst Platz machen, z.B. indem er eine Karte in den Rucksack verschiebt.
+
 ### Reihenfolge der Wirkung
+
+Es zählen nur Karten in Bereichen, in denen Karten wirken.
 
 1. Attribute der Grundkarten
 2. Attribute der übrigen Karten
@@ -32,7 +50,7 @@ entfällt ihre Wirkung.
 
 ### Schaden
 
-Schaden wird ebenfalls als Karte angelegt, z.B. "Wunde" (Leben -1). Die Höhe des Schadens ist die Anzahl
+Schaden wird ebenfalls als Karte im Bereich "Eigenschaften" angelegt, z.B. "Wunde" (Leben -1). Die Höhe des Schadens ist die Anzahl
 der angelegten Exemplare. Heilen verringert die Anzahl.
 
 ## Charaktere

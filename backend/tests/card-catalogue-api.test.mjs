@@ -47,10 +47,11 @@ describe("Kartenkatalog über die API", { skip }, () => {
 
   after(() => server?.stop());
 
-  test("legt genau die fünf Kartentypen an", async () => {
+  test("legt genau die sechs Kartentypen an", async () => {
     const { body } = await send("GET", TYPES, { token: dm });
     assert.deepEqual(body.items.map((type) => type.name).sort(), [
       "Fähigkeit",
+      "Gold",
       "Item",
       "Klasse",
       "Rasse",

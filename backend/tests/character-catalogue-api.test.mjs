@@ -50,11 +50,16 @@ describe("Charaktere über die API", { skip }, () => {
   let server;
   let superuser;
   let dm;
+  let equipment_area;
   let pictureCount = 0;
 
   before(async () => {
     server = await startTestServer();
     ({ superuser, dm } = await loginTestAccounts(server.url));
+    const { body } = await send("GET", "card_equipment_areas", {
+      query: "?filter=(name='Eigenschaften')",
+    });
+    equipment_area = body.items[0].id;
   });
 
   after(() => server?.stop());
@@ -167,8 +172,8 @@ describe("Charaktere über die API", { skip }, () => {
       { ...other, quantity: -1 },
       { ...other, quantity: 1.5 },
       { ...other },
-      { card: other.card, quantity: 1 },
-      { character: other.character, quantity: 1 },
+      { card: other.card, equipment_area, quantity: 1 },
+      { character: other.character, equipment_area, quantity: 1 },
       { ...other, card: UNKNOWN_ID, quantity: 1 },
     ];
     for (const data of invalid) {
@@ -235,8 +240,8 @@ describe("Charaktere über die API", { skip }, () => {
     await attach(pair);
     const invalid = [
       ...[0, -1, 1.5, "2", null].map((quantity) => ({ ...pair, quantity })),
-      { card: pair.card },
-      { character: pair.character },
+      { card: pair.card, equipment_area },
+      { character: pair.character, equipment_area },
       { ...pair, card: [pair.card] },
     ];
     for (const data of invalid) {
@@ -256,7 +261,7 @@ describe("Charaktere über die API", { skip }, () => {
     const pair = await createPair();
     const other = await create(CHARACTERS, { name: "Bleibt" });
     await attach(pair);
-    await attach({ character: other.id, card: pair.card });
+    await attach({ character: other.id, card: pair.card, equipment_area });
     await remove(CHARACTERS, pair.character);
     assert.deepEqual(await listAssignments(pair.character), []);
     assert.equal((await listAssignments(other.id)).length, 1);
@@ -268,8 +273,8 @@ describe("Charaktere über die API", { skip }, () => {
     const other = await create(CHARACTERS, { name: "Zweiter" });
     const kept = await create(CARDS, { name: "Bleibt" });
     await attach(pair);
-    await attach({ character: pair.character, card: kept.id });
-    await attach({ character: other.id, card: pair.card });
+    await attach({ character: pair.character, card: kept.id, equipment_area });
+    await attach({ character: other.id, card: pair.card, equipment_area });
     await remove(CARDS, pair.card);
     const remaining = await listAssignments(pair.character);
     assert.deepEqual(
@@ -361,7 +366,7 @@ describe("Charaktere über die API", { skip }, () => {
       const after = await send("GET", collection, { token: dm, id });
       assert.deepEqual(after.body, before.body);
     }
-    const pair = { character, card: scene.card };
+    const pair = { character, card: scene.card, equipment_area };
     assert.equal((await attach(pair, null)).status, 401);
     assert.equal((await detach(pair, null)).status, 401);
     assert.equal((await listAssignments(character))[0].quantity, 1);
@@ -424,7 +429,11 @@ describe("Charaktere über die API", { skip }, () => {
       picture: portrait,
       ...state,
     });
-    const { status, body } = await attach({ character: id, card });
+    const { status, body } = await attach({
+      character: id,
+      card,
+      equipment_area,
+    });
     assert.equal(status, 200);
     return { character: id, assignment: body.id };
   }
@@ -450,7 +459,7 @@ describe("Charaktere über die API", { skip }, () => {
   async function createPair() {
     const character = await create(CHARACTERS, { name: "Figur" });
     const card = await create(CARDS, { name: "Wunde" });
-    return { character: character.id, card: card.id };
+    return { character: character.id, card: card.id, equipment_area };
   }
 
   function createPicture(collection) {

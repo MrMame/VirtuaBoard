@@ -3,6 +3,7 @@
 //
 //  - Startet PocketBase für Tests mit den Migrationen und Hooks des Projekts, aber mit einer
 //    leeren Wegwerf-Datenbank im Temp-Ordner. backend/pb_data/ wird nie verwendet.
+//  - Für Migrationstests lassen sich Datenordner, Migrationen und Hooks vorgeben.
 //========================================================================================
 
 import { execFileSync, spawn } from "node:child_process";
@@ -21,6 +22,8 @@ const BINARY_PATH = join(
 );
 const START_TIMEOUT_MS = 30_000;
 
+export const MIGRATIONS_DIR = join(BACKEND_DIR, "pb_migrations");
+
 export const SUPERUSER = {
   identity: "superuser@example.com",
   password: "test-superuser-123",
@@ -30,12 +33,17 @@ export function isPocketBaseInstalled() {
   return existsSync(BINARY_PATH);
 }
 
-export async function startTestServer() {
+// Ein übergebener dataDir bleibt nach stop() erhalten, der Aufrufer löscht ihn selbst.
+export async function startTestServer({
+  dataDir,
+  migrationsDir = MIGRATIONS_DIR,
+  hooksDir = join(BACKEND_DIR, "pb_hooks"),
+} = {}) {
   const tempDir = mkdtempSync(join(tmpdir(), "virtuaboard-pb-"));
   const options = [
-    `--dir=${join(tempDir, "pb_data")}`,
-    `--migrationsDir=${join(BACKEND_DIR, "pb_migrations")}`,
-    `--hooksDir=${join(BACKEND_DIR, "pb_hooks")}`,
+    `--dir=${dataDir ?? join(tempDir, "pb_data")}`,
+    `--migrationsDir=${migrationsDir}`,
+    `--hooksDir=${hooksDir}`,
     `--publicDir=${join(tempDir, "pb_public")}`,
     "--automigrate=false",
   ];
@@ -70,6 +78,22 @@ export async function startTestServer() {
     await stop();
     throw new Error(`PocketBase startet nicht.\n${output}`, { cause: error });
   }
+}
+
+// Macht die letzten Migrationen rückgängig. PocketBase verlangt dafür eine Bestätigung.
+export function migrateDown(dataDir, count) {
+  execFileSync(
+    BINARY_PATH,
+    [
+      "migrate",
+      "down",
+      String(count),
+      `--dir=${dataDir}`,
+      `--migrationsDir=${MIGRATIONS_DIR}`,
+      `--hooksDir=${join(BACKEND_DIR, "pb_hooks")}`,
+    ],
+    { input: "y\n", stdio: "pipe" },
+  );
 }
 
 async function findFreePort() {

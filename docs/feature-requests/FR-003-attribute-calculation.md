@@ -6,7 +6,7 @@
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-001-card-data-structure.md](done/FR-001-card-data-structure.md),
   [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
-  [FR-007-card-areas.md](FR-007-card-areas.md)
+  [FR-007-card-areas.md](done/FR-007-card-areas.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md),
   [Karten-Interview](../interviews/karten-datenstruktur-2026-12-25-0049.md)
 
@@ -21,7 +21,7 @@ rückgängig, und Änderungen an einer Karte wirken bei allen Trägern.
 ### Wirksame Karten
 
 - Nur Karten in Bereichen mit `cards_take_effect = true` zählen, siehe
-  [FR-007-card-areas.md](FR-007-card-areas.md). Karten im Rucksack wirken nicht.
+  [FR-007-card-areas.md](done/FR-007-card-areas.md). Karten im Rucksack wirken nicht.
 - Liegt dieselbe Karte in mehreren wirksamen Bereichen, addieren sich ihre Modifikatoren.
 
 ### Reihenfolge der Wirkung

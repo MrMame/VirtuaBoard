@@ -29,3 +29,18 @@
   Wegwerf-Datenbank geprüft.
 - **Offen:** Live-Aktualisierung beim Freigeben und Verbergen, jetzt FR-006. Dass sich Namen
   verborgener Charaktere über API-Filter erraten lassen, ist akzeptiert (siehe REQUIREMENTS.md).
+
+## 2026-12-28 20:20 – FR-007: Kartenbereiche und Kartenslots
+
+- **Umgesetzt:** alle 7 Punkte unter „Anforderungen“
+- **Entscheidungen:** Volle Bereiche lehnen neue Karten immer ab. Das ursprünglich geplante Verdrängen in
+  den Rucksack und das Tauschen entfallen auf Wunsch des Nutzers. Mehr Exemplare zu verschieben als
+  vorhanden wird abgelehnt. Ändert sich später ein Kartentyp, bleiben liegende Karten. Der Rückweg der
+  Migration zählt gleiche Karten aus mehreren Bereichen zusammen.
+- **Umbenennung:** Auf Wunsch des Nutzers heißt die Collection `card_equipment_areas` statt `card_areas`
+  und das Feld in `character_cards` `equipment_area` statt `area`. Dafür gibt es zwei eigene
+  Migrationen, weil die Datenbank des Nutzers die früheren schon ausgeführt hatte.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Hin- und Rückweg der Migrationen mit
+  Bestandsdaten durch einen automatischen Test in einer Wegwerf-Datenbank geprüft, die Umbenennungen
+  zusätzlich an einer Kopie der echten Datenbank.
+- **Offen:** zweihändige Waffen belegen vorerst nur eine Hand
