@@ -49,6 +49,7 @@ Je Punkt im Code prüfen und mit Beleg (Datei:Zeile, Testausgabe) festhalten: **
 
 ## 3. Plan
 
+- [ ] **Vor der Planung** die Coding-Style-Regeln in `.claude/rules/coding-styles/` lesen, deren `paths` auf die voraussichtlich betroffenen Dateien zutreffen (auch auf neu anzulegende), und im Plan berücksichtigen.
 - [ ] Einen Plan für alle Punkte im Umfang erstellen (Reihenfolge, Dateien, Testfälle, Verifikation) und freigeben lassen. Danach ohne Rückfragen umsetzen, außer bei Fehlern oder unerwarteten Problemen.
 - [ ] Jedem Akzeptanzkriterium im Umfang eine Prüfung zuordnen: automatischer Test, durch Claude oder durch den Nutzer (z. B. zweites Gerät im Heimnetz, Linux).
 - [ ] Vorbestehende Probleme außerhalb des Umfangs nicht stillschweigend beheben, sondern auflisten und fragen, ob sie in einen Feature Request sollen.
