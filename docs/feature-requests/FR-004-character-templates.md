@@ -2,9 +2,10 @@
 
 - **Status:** offen
 - **Priorität:** mittel
-- **Reihenfolge:** 5
+- **Reihenfolge:** 6
 - **Erstellt:** 2026-12-25
-- **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md)
+- **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
+  [FR-007-card-areas.md](FR-007-card-areas.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md)
 
 ## Ziel
@@ -15,7 +16,7 @@ jeden einzeln mit Karten zu bestücken.
 ## Anforderungen
 
 - Eine Vorlage ist ein Charakter mit `is_template = true`. Eine eigene Collection gibt es nicht.
-- Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` kopiert.
+- Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und `area` kopiert.
 - Die Karten selbst werden nicht kopiert, die Zuordnungen verweisen auf dieselben Katalogkarten.
 - Die Kopie ist ein normaler Charakter (`is_template = false`) und zunächst verborgen
   (`is_visible = false`).
@@ -25,6 +26,7 @@ jeden einzeln mit Karten zu bestücken.
 ## Akzeptanzkriterien
 
 - [ ] Die Kopie übernimmt Name, Porträt, Beschreibung, Schlagwörter und alle Kartenzuordnungen.
+- [ ] Jede Karte liegt an der Kopie im selben Bereich wie an der Vorlage.
 - [ ] Die Kopie ist verborgen und keine Vorlage, auch wenn die Vorlage freigegeben ist.
 - [ ] Vorlage und Kopie haben dieselben berechneten Attribute in derselben Reihenfolge.
 - [ ] Eine Karte an der Vorlage zu ändern wirkt auf die Kopie, eine Karte an der Vorlage an- oder

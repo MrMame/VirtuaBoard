@@ -2,10 +2,11 @@
 
 - **Status:** offen
 - **Priorität:** hoch
-- **Reihenfolge:** 4
+- **Reihenfolge:** 5
 - **Erstellt:** 2026-12-25
 - **Abhängig von:** [FR-001-card-data-structure.md](done/FR-001-card-data-structure.md),
-  [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md)
+  [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
+  [FR-007-card-areas.md](FR-007-card-areas.md)
 - **Quelle:** [Charakter-Interview](../interviews/charakter-datenstruktur-2026-12-25-0110.md),
   [Karten-Interview](../interviews/karten-datenstruktur-2026-12-25-0049.md)
 
@@ -16,6 +17,12 @@ Endwerte werden nicht gespeichert. Damit macht das Ablegen einer Karte ihre Wirk
 rückgängig, und Änderungen an einer Karte wirken bei allen Trägern.
 
 ## Anforderungen
+
+### Wirksame Karten
+
+- Nur Karten in Bereichen mit `cards_take_effect = true` zählen, siehe
+  [FR-007-card-areas.md](FR-007-card-areas.md). Karten im Rucksack wirken nicht.
+- Liegt dieselbe Karte in mehreren wirksamen Bereichen, addieren sich ihre Modifikatoren.
 
 ### Reihenfolge der Wirkung
 
@@ -56,6 +63,8 @@ Unit-Tests im Frontend decken folgende Fälle ab:
       Anlegereihenfolge 13.
 - [ ] Setzen zwei Karten derselben Stufe dasselbe Attribut, gewinnt die zuletzt angelegte.
 - [ ] Eine Karte mit +3 und `quantity` 2 ergibt +6.
+- [ ] Eine Karte im Rucksack ändert keine Attribute und fügt keine hinzu.
+- [ ] Je ein Exemplar einer Karte mit +3 in beiden Händen ergibt +6.
 - [ ] Modifikatoren auf fehlende Attribute sowie auf Text, Ja/Nein und Listen ändern nichts.
 - [ ] `" stärke "` und `"Stärke"` gelten als dasselbe Attribut.
 - [ ] Eine gesetzte Liste ersetzt die vorherige vollständig.

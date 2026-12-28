@@ -2,7 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** mittel
-- **Reihenfolge:** 6
+- **Reihenfolge:** 7
 - **Erstellt:** 2026-12-27
 - **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md)
 - **Quelle:** offener Punkt aus
