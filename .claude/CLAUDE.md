@@ -23,6 +23,12 @@
 - Hooks ruft Claude Code direkt aus `.claude/settings.json` mit `node` auf, nicht über npm.
   Module, die nur importiert werden, brauchen keinen Eintrag.
 
+## Projektspezifische Dateien
+
+- Regel- und Skill-Dateien in `.claude`, die nur für dieses Projekt gelten (Ordner, Frameworks,
+  Befehle), heißen `<name>.project.md`. Alle anderen bleiben projektneutral, damit `.claude` als
+  Vorlage taugt. Ausnahmen und Vorlagen: siehe [README.md](README.md).
+
 ## Prüfbefehle
 
 - `npm run lint` nach jeder Änderung an `.js`/`.mjs`-Dateien. ESLint erzwingt dabei auch
@@ -30,4 +36,4 @@
   behebt automatisch korrigierbare Fehler.
 - `npm run format:check` vor einem Commit; der Prettier-Hook formatiert nur Dateien, die
   Claude ändert. `npm run format` formatiert alle Dateien.
-- Tests erstellen und ausführen: siehe [rules/testing.md](rules/testing.md).
+- Tests erstellen und ausführen: siehe [rules/testing.project.md](rules/testing.project.md).

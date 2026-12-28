@@ -20,7 +20,7 @@ Nicht umgesetzt wird, was unter „Offene Punkte“ oder „Nicht Teil dieses Re
 - **Mit `#punkt`:** Nur diesen Punkt umsetzen. Im Plan seinen Wortlaut nennen, damit eine falsche Zählung auffällt.
 - **Ohne `#punkt`:** Alle offenen Punkte in der Reihenfolge der Datei; erledigte (`[x]` oder `done`) überspringen.
 - **Ein Aufruf = ein Plan, eine Freigabe, ein Commit, ein Log-Eintrag.**
-- Nach jedem Punkt Lint und die betroffenen Tests nach `.claude/rules/testing.md` ausführen; Punkte, die nur gemeinsam lauffähig sind, zusammen prüfen. Lässt sich ein Fehler nicht im Rahmen des Plans beheben: anhalten und melden.
+- Nach jedem Punkt Lint und die betroffenen Tests nach `.claude/rules/testing.project.md` ausführen; Punkte, die nur gemeinsam lauffähig sind, zusammen prüfen. Lässt sich ein Fehler nicht im Rahmen des Plans beheben: anhalten und melden.
 
 Die Schritte **in dieser Reihenfolge** abarbeiten. Ist einer nicht anwendbar, das im Abschlussbericht begründen.
 
@@ -36,7 +36,7 @@ Allererster Schritt, noch vor dem Lesen des Requests. Der Skill startet immer vo
 ## 1. Kontext laden
 
 - [ ] Den Request vollständig lesen. Liegt er in `done/` oder ist ein unter `**Abhängig von:**` genannter Request nicht umgesetzt, den Nutzer fragen, bevor es weitergeht.
-- [ ] `REQUIREMENTS.md` lesen. Widersprüche melden, außer der Request nennt sie selbst als beabsichtigt.
+- [ ] `REQUIREMENTS.md` lesen, falls vorhanden. Widersprüche melden, außer der Request nennt sie selbst als beabsichtigt.
 - [ ] Verlinkte Quellen lesen, soweit sie den Umfang betreffen.
 - [ ] Fragen unter „Offene Punkte“, von denen die Umsetzung abhängt, vor dem Plan klären.
 
@@ -58,19 +58,15 @@ Je Punkt im Code prüfen und mit Beleg (Datei:Zeile, Testausgabe) festhalten: **
 - [ ] `git status` prüfen. Bei fremden, nicht committeten Änderungen den Nutzer fragen, wie damit umgegangen wird.
 - [ ] Von `development` einen Branch `_dev_FR-<id>-<name>` anlegen. Gibt es ihn schon, nur weiterverwenden, wenn er noch nicht nach `development` gemergt wurde (gemergt: `Branch: <branch>` steht in einem Commit von `development`); sonst einen neuen Branch nach `.claude/rules/git-workflow.md` anlegen. Alle Änderungen nur dort.
 
-Je nach Bereich:
+Vor der ersten Änderung `bereiche.project.md` in diesem Ordner lesen und die Vorgaben der betroffenen Bereiche befolgen.
 
-- **`frontend/`:** Neue Komponenten und Services mit der Angular-CLI anlegen, im Ordner `frontend/` (`npx ng g c …`). PocketBase nur über `PocketBaseService` ansprechen.
-- **`backend/pb_migrations/`:** Schemaänderungen nur als Migration mit Hin- und Rückweg. Zugriffsregeln jeder Collection ausdrücklich setzen, sie sind der eigentliche Schutz der Daten. Committete Migrationen nicht ändern, sondern eine neue anlegen.
-- **`backend/pb_hooks/`:** Läuft in der JS-Engine von PocketBase, nicht in Node; keine Node-Module verwenden.
-
-Tests für alle Bereiche nach `.claude/rules/testing.md`.
+Tests für alle Bereiche nach `.claude/rules/testing.project.md`.
 
 ## 5. Verifikation
 
-- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. ESLint prüft `frontend/` größtenteils nicht; Typfehler dort zeigt der Build. Tests einzeln: siehe `.claude/rules/testing.md`.
-- [ ] Testabdeckung nach `.claude/rules/testing.md` prüfen.
-- [ ] **Bei Migrationen, PocketBase-Hooks oder UI-Änderungen** zuerst `verifikation-sonderfaelle.md` in diesem Ordner lesen und befolgen.
+- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. Was diese Befehle nicht abdecken, steht in `bereiche.project.md`. Tests einzeln: siehe `.claude/rules/testing.project.md`.
+- [ ] Testabdeckung nach `.claude/rules/testing.project.md` prüfen.
+- [ ] `verifikation-sonderfaelle.project.md` in diesem Ordner lesen und jeden Abschnitt befolgen, der auf die Änderungen zutrifft.
 - [ ] Jedes Akzeptanzkriterium im Umfang prüfen und das Ergebnis mit Beleg festhalten.
 
 ## 6. Feature Request abschließen
@@ -79,7 +75,7 @@ Nach `.claude/rules/feature-requests.md`, zusätzlich gilt:
 
 - [ ] Umgesetzte Checklisten-Einträge und nachweislich erfüllte Akzeptanzkriterien mit `[x]` und `(done YYYY-MM-DD HH:MM)` am Ende markieren, `###`-Überschriften mit `✅ done (YYYY-MM-DD HH:MM)`. Kriterien, die nur der Nutzer prüfen kann, bleiben offen, bis er sie bestätigt.
 - [ ] `**Status:**` auf `done (YYYY-MM-DD HH:MM)` setzen oder auf `teilweise umgesetzt` mit kurzer Angabe, was fehlt.
-- [ ] `README.md` und `REQUIREMENTS.md` anpassen, wenn sich dort Beschriebenes geändert hat.
+- [ ] `README.md` und `REQUIREMENTS.md` (falls vorhanden) anpassen, wenn sich dort Beschriebenes geändert hat.
 - [ ] **Vollständig** ist der Request erst, wenn alle Punkte und Akzeptanzkriterien erledigt sind. Beim Verschieben nach `done/` auch relative Links in der Datei anpassen (`../interviews/` → `../../interviews/`).
 - [ ] Neu entdeckte offene Punkte nur nach Rückfrage ergänzen.
 

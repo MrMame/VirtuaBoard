@@ -10,7 +10,7 @@ Argumente: `$ARGUMENTS` — Thema des Interviews. Fehlt es, den Nutzer danach fr
 
 ## Vorbereitung
 
-- `REQUIREMENTS.md` und die zum Thema passenden Dateien in `docs/game_descriptions/` und `docs/interviews/` lesen.
+- `REQUIREMENTS.md` (falls vorhanden) und die zum Thema passenden fachlichen Dokumente unter `docs/` lesen, auch in `docs/interviews/`.
 - Bestehende Requests in `docs/feature-requests/` und `done/` prüfen. Gibt es das Feature dort schon ganz oder teilweise, den Nutzer fragen, ob der bestehende Request ergänzt oder ein neuer angelegt werden soll.
 - Widersprüche zu `REQUIREMENTS.md` oder anderen Requests im Interview ansprechen.
 

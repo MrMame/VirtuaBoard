@@ -7,4 +7,4 @@ paths:
 - State als private `signal()`, öffentlich nur `.asReadonly()`;
 - Nur `inject()`, keine Konstruktor-Injection; `effect`/`computed` statt Lifecycle-Hooks.
 - Kein `any`; jede Datei ≤ 150 Zeilen.
-- Tests: siehe [testing.md](../testing.md).
+- Tests: siehe [testing.project.md](../testing.project.md).

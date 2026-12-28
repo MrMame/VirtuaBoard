@@ -30,19 +30,35 @@ Gemeinsame Helfer beider Hooks liegen in `hooks/lib/`.
 ### Vorlagen
 
 `templates/` enthält die Konfigurationsdateien, die Hooks und Prüfbefehle im Zielprojekt erwarten:
-`eslint.config.mjs`, `.prettierrc.json` und `.prettierignore`.
+`eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` und `.gitattributes`. Dazu kommen neutrale
+Fassungen der projektspezifischen Dateien (`<name>.template.md`, siehe Schritt 7) und die Vorlage für
+Feature Requests.
+
+## Namensschema
+
+| Name                 | Bedeutung                                                                  |
+| -------------------- | -------------------------------------------------------------------------- |
+| `<name>.project.md`  | Projektspezifisch: im neuen Projekt ersetzen, anpassen oder löschen        |
+| `<name>.template.md` | Neutrale Vorlage in `templates/`, meist für die gleichnamige `.project.md` |
+| alle anderen         | Projektneutral: unverändert übernehmen                                     |
+
+Ausnahmen: Diese Dateien enthalten einzelne projektabhängige Angaben, behalten aber ihren Namen.
+`CLAUDE.md`, `settings.json` und `SKILL.md` erwartet Claude Code genau so; `rules/git-workflow.md`
+gilt für alle Projekte mit denselben Branchnamen. Was dort anzupassen ist, steht in Schritt 8 der
+Installationsanleitung.
 
 # Installationsanleitung - .claude in ein neues Projekt übernehmen
 
 Der Ordner `.claude` enthält nur relative Pfade (Hooks über `$CLAUDE_PROJECT_DIR`) und kann
-komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
+komplett kopiert werden. Voraussetzung ist Node.js ab Version 20. Die Hooks suchen `package.json`,
+ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
 
 **Ablauf:**
 
 1. `.claude` ins Zielprojekt kopieren (ohne `settings.local.json`).
 2. Falls noch keine `package.json` existiert: `npm init -y`.
 3. **Scripts in `package.json`** ergänzen (von `CLAUDE.md` und
-   `rules/testing.md` als Prüfbefehle verlangt):
+   `rules/testing.project.md` als Prüfbefehle verlangt):
 
    ```json
    "scripts": {
@@ -53,6 +69,10 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
      "format:check": "prettier --check ."
    }
    ```
+
+   Der Skill `implement-feature` ruft außerdem `npm run test` (alle Tests, einschließlich
+   `test:claude:hooks`) und `npm run build` auf. Beide passend zum Projekt anlegen; gibt es keinen
+   Build, den Befehl aus `SKILL.md` und `rules/testing.project.md` streichen.
 
 4. **ESLint und Prettier installieren**, sonst melden die Hooks „… ist im Projekt nicht
    eingerichtet“:
@@ -69,6 +89,8 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
      `rules/coding-styles/code-style-javascript.md` verlangt (`func-style`,
      `no-inner-declarations`). Bei eigener Konfiguration diese beiden Regeln übernehmen.
    - `templates/.prettierrc.json` (leer = Prettier-Standardstil) und `templates/.prettierignore`.
+   - `templates/.gitattributes` → LF-Zeilenenden auch unter Windows, sonst kann `format:check` an CRLF
+     scheitern.
 
 6. **`.gitignore`-Einträge**, damit lokale Einstellungen und Logs nicht ins Repo kommen:
 
@@ -78,15 +100,30 @@ komplett kopiert werden. Voraussetzung ist Node.js ab Version 20.
    .claude/logs/
    ```
 
-7. **Projektspezifisch anpassen:**
+7. **Alle `*.project.md` bearbeiten.** Mit Vorlage: Datei durch die Vorlage ersetzen (Name bleibt
+   `.project.md`) und `<…>` ausfüllen. Ohne Vorlage: anpassen oder löschen.
+
+   | Datei                                                           | Vorgehen                                          |
+   | --------------------------------------------------------------- | ------------------------------------------------- |
+   | `rules/testing.project.md`                                      | Vorlage `testing.template.md`                     |
+   | `skills/implement-feature/bereiche.project.md`                  | Vorlage `bereiche.template.md`                    |
+   | `skills/implement-feature/verifikation-sonderfaelle.project.md` | Vorlage `verifikation-sonderfaelle.template.md`   |
+   | `rules/coding-styles/code-style-angular.project.md`             | Pfad unter `paths` anpassen; ohne Angular löschen |
+   | `rules/coding-styles/code-style-comments.project.md`            | Genannte Ordner anpassen                          |
+
+8. **Weitere Dateien anpassen:**
    - `settings.json` → `permissions.allow`: `npx ng *` und `ng *` sind nur für
      Angular-Projekte sinnvoll.
-   - `rules/coding-styles/code-style-comments.md` nennt die Ordner `src/` und `scripts/`. Bei
-     anderer Ordnerstruktur anpassen.
-   - `rules/testing.md` nennt Bereiche, Testwerkzeuge und Befehle dieses Projekts. An das
-     Zielprojekt anpassen.
+   - `CLAUDE.md` erlaubt Hilfsskripte nur in Node.js (`.mjs`). In Projekten mit anderer Sprache den
+     Abschnitt „Skripte“ anpassen.
    - `rules/git-workflow.md` und `skills/implement-feature/SKILL.md` nennen den Zielbranch
-     `development` und das Namensschema `_dev_FR-<id>-<name>`. Bei anderen Branchnamen anpassen.
+     `development` und das Namensschema `_dev_FR-<id>-<name>`. Den Branch `development` anlegen oder
+     die Namen anpassen.
+
+9. **Git-Hooks (optional):** `pre-commit` und `pre-push` liegen außerhalb von `.claude`. Dafür
+   `.husky/pre-commit`, `.husky/pre-push` und `scripts/git-hooks/` mitkopieren,
+   `npm install --save-dev husky` ausführen und das Script `"prepare": "husky"` ergänzen. Ohne
+   Git-Hooks den Punkt dazu in `rules/testing.project.md` streichen.
 
 Kontrolle: `npm run test:claude:hooks`, `npm run lint` und `npm run format:check` müssen fehlerfrei
 durchlaufen.
