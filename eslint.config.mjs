@@ -3,14 +3,16 @@ import globals from "globals";
 
 export default [
   {
-    // frontend/ ist TypeScript und wird über die Angular-CLI geprüft. Ausnahme ist der
-    // Webserver in frontend/server/.
+    // frontend/ ist TypeScript und wird über die Angular-CLI geprüft. Ausnahmen sind der
+    // Webserver in frontend/server/ und die Browser-Tests (Playwright).
     ignores: [
       "node_modules/",
       "dist/",
       "coverage/",
       "frontend/*",
       "!frontend/server/",
+      "!frontend/e2e/",
+      "!frontend/playwright.config.mjs",
       "backend/pb_data/",
       "backend/pb_public/",
     ],

@@ -12,6 +12,7 @@
 | ------------------ | ----------------------------------- | ---------------------------- |
 | `frontend/src/`    | Vitest (`vi.fn()`, nicht `jasmine`) | `*.spec.ts` neben der Datei  |
 | `frontend/server/` | `node --test`                       | `*.test.mjs` neben der Datei |
+| Layout und Design  | Playwright                          | `frontend/e2e/*.e2e.mjs`     |
 | `backend/`         | `node --test`                       | `backend/tests/*.test.mjs`   |
 | `scripts/`         | `node --test`                       | `*.test.mjs` neben der Datei |
 | `.claude/hooks/`   | `node --test`                       | `*.test.mjs` neben der Datei |
@@ -21,6 +22,9 @@
   Für `scripts/` gibt es noch kein Testskript; beim ersten Test ein `test:…`-Skript anlegen und in
   `npm run test` aufnehmen.
 
+- Vitest läuft in jsdom und berechnet kein Layout: Anordnung, Scrollen, Bildschirmbreiten und Farben mit
+  Playwright testen. Die Browser-Tests laufen gegen das gebaute Frontend ohne PocketBase.
+
 ## Tests ausführen
 
 - Nach jeder abgeschlossenen Änderung die Tests des betroffenen Bereichs:
@@ -29,6 +33,7 @@
 | ------------------ | ------------------------------------------- |
 | `frontend/src/`    | `npm run test -w frontend -- --watch=false` |
 | `frontend/server/` | `npm run test:server`                       |
+| Layout und Design  | `npm run test:e2e`                          |
 | `backend/`         | `npm run test:backend`                      |
 | `.claude/hooks/`   | `npm run test:claude:hooks`                 |
 
@@ -40,4 +45,5 @@
   Wegwerf-Datenbank.
 - Übersprungene Tests melden: Ohne PocketBase-Binary überspringt `test:backend` die API-Tests
   (Abhilfe: `npm run setup:pb`).
+- Fehlt der Browser für `test:e2e`, schlagen die Browser-Tests fehl (Abhilfe: `npm run setup:e2e`).
 - Fehlgeschlagene Tests nicht löschen, überspringen oder abschwächen, um sie grün zu bekommen.

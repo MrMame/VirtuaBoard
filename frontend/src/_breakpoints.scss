@@ -1,0 +1,6 @@
+// Muss zur Abfrage in app/core/viewport.ts passen.
+@mixin narrow {
+  @media (width < 768px) {
+    @content;
+  }
+}

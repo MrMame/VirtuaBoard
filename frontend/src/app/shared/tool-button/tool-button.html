@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="button"
+  [class.button-primary]="active()"
+  [attr.aria-label]="label()"
+  [attr.aria-pressed]="active()"
+  [title]="label()"
+  [disabled]="disabled()"
+  (click)="used.emit()"
+>
+  <app-icon [name]="icon()" />
+</button>

@@ -1,0 +1,31 @@
+<header>
+  <button
+    #menuButton
+    type="button"
+    class="button menu-button"
+    aria-label="Menü"
+    aria-controls="app-navigation-pages"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="toggleMenu()"
+  >
+    <app-icon name="menu" />
+  </button>
+  <span class="current-page">{{ currentTitle() }}</span>
+  <span class="brand">VirtuaBoard</span>
+  <nav id="app-navigation-pages" aria-label="Seiten" [class.open]="menuOpen()">
+    <ul>
+      @for (page of visiblePages(); track page.id) {
+        <li>
+          <a
+            [routerLink]="'/' + page.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: page.path === '' }"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenu()"
+            >{{ page.title }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+</header>

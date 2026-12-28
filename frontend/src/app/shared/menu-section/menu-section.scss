@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  border-top: 1px solid var(--color-border);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target-size);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+details:not([open]) app-icon {
+  transform: rotate(-90deg);
+}
+
+.content {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}

@@ -1,13 +1,13 @@
 # Grundstruktur und Design des Frontends
 
-- **Status:** offen
+- **Status:** done (2026-12-28 21:42)
 - **Priorität:** hoch
 - **Reihenfolge:** 5
 - **Erstellt:** 2026-12-28
 - **Abhängig von:** nichts
 - **Quelle:** Interview vom 2026-12-28, Wireframes
-  [eingeklappt](../frontend_wireframes/Frontend-Wireframes/Folie4.JPG) und
-  [ausgeklappt](../frontend_wireframes/Frontend-Wireframes/Folie5.JPG)
+  [eingeklappt](../../frontend_wireframes/Frontend-Wireframes/Folie4.JPG) und
+  [ausgeklappt](../../frontend_wireframes/Frontend-Wireframes/Folie5.JPG)
 
 ## Problem
 
@@ -21,7 +21,7 @@ Design. Eine neue Feature-Page liefert nur noch ihre Inhalte. Spieler und Dungeo
 
 ## Anforderungen
 
-### 1. App-Navigation
+### 1. App-Navigation ✅ done (2026-12-28 21:42)
 
 - Eine Leiste am oberen Rand zeigt den Namen „VirtuaBoard“ und die Feature-Pages mit deutschen Namen.
 - Die aktive Seite ist durch Akzentfarbe und Unterstrich erkennbar, nicht allein durch Farbe.
@@ -29,7 +29,7 @@ Design. Eine neue Feature-Page liefert nur noch ihre Inhalte. Spieler und Dungeo
 - Eine Seite kann als „nur Dungeonmaster“ markiert werden und fehlt dann im Menü, solange niemand
   angemeldet ist. Bis es eine Anmeldung gibt, gilt jeder als nicht angemeldet.
 
-### 2. Aufbau der Feature-Pages
+### 2. Aufbau der Feature-Pages ✅ done (2026-12-28 21:42)
 
 - Unter der Navigation liegen von links nach rechts: Seitenmenü, Aufklappleiste, Werkzeugleiste,
   Anzeigebereich.
@@ -38,7 +38,7 @@ Design. Eine neue Feature-Page liefert nur noch ihre Inhalte. Spieler und Dungeo
   die Aufklappleiste, und der Anzeigebereich nutzt den Platz.
 - Der Aufbau füllt das Browserfenster. Seitenmenü, Werkzeugleiste und Anzeigebereich scrollen getrennt.
 
-### 3. Seitenmenü
+### 3. Seitenmenü ✅ done (2026-12-28 21:42)
 
 - Ein Klick auf die Aufklappleiste klappt das Menü ein oder aus. Die ganze Leiste ist klickbar und zeigt
   die Richtung mit einem deutlichen Symbol.
@@ -47,13 +47,13 @@ Design. Eine neue Feature-Page liefert nur noch ihre Inhalte. Spieler und Dungeo
   Neuladen.
 - Oben steht der Name der Seite. Der Inhalt lässt sich in auf- und zuklappbare Abschnitte gliedern.
 
-### 4. Werkzeugleiste
+### 4. Werkzeugleiste ✅ done (2026-12-28 21:42)
 
 - Werkzeuge sind Symbolknöpfe untereinander und lassen sich in Gruppen trennen.
 - Jedes Werkzeug hat einen Namen als Tooltip und für Screenreader.
 - Aktive und gesperrte Werkzeuge sind klar von den übrigen zu unterscheiden.
 
-### 5. Schmale Bildschirme
+### 5. Schmale Bildschirme ✅ done (2026-12-28 21:42)
 
 Unter 768 px Breite gilt:
 
@@ -61,7 +61,7 @@ Unter 768 px Breite gilt:
 - Das Seitenmenü legt sich über den Inhalt und ist beim Öffnen einer Seite immer eingeklappt.
 - Die Werkzeugleiste liegt waagerecht am unteren Rand.
 
-### 6. Design
+### 6. Design ✅ done (2026-12-28 21:42)
 
 - Die Farben sind zentral als CSS-Variablen festgelegt. Komponenten enthalten keine eigenen Farbwerte.
 
@@ -83,7 +83,7 @@ Unter 768 px Breite gilt:
 - Klickflächen sind mindestens 44 × 44 px groß, die Aufklappleiste darf schmaler sein.
 - Alles ist mit der Tastatur bedienbar, der Fokus ist sichtbar.
 
-### 7. Demoseite
+### 7. Demoseite ✅ done (2026-12-28 21:42)
 
 - Eine Demoseite ist die Startseite und für alle sichtbar. Sie zeigt den Aufbau mit Beispielen für
   Abschnitte, Knöpfe, Felder und Werkzeuge, ohne echte Funktion.
@@ -91,25 +91,34 @@ Unter 768 px Breite gilt:
 - Sie entfällt, sobald es die erste echte Feature-Page gibt.
 - Die bisherige Statusseite `connection-status` wird samt Test ersatzlos entfernt.
 
-### 8. Technik
+### 8. Technik ✅ done (2026-12-28 21:42)
 
-- Eigene Angular-Komponenten mit SCSS, Symbole als SVG. Keine neue Abhängigkeit.
+- Eigene Angular-Komponenten mit SCSS, Symbole als SVG. Keine neue Abhängigkeit in der App.
+  Playwright (Punkt 9) ist nur eine Entwicklungsabhängigkeit.
 - Feature-Pages werden per Lazy Loading geladen.
+
+### 9. Browser-Tests ✅ done (2026-12-28 21:42)
+
+- Playwright prüft Aufbau, Bedienung und Design in einem echten Browser (Chromium) gegen das gebaute
+  Frontend, ohne PocketBase.
+- Die Browser-Tests laufen in `npm run test` und damit vor jedem Push. Den Browser lädt
+  `npm run setup:e2e` einmalig pro Rechner.
 
 ## Akzeptanzkriterien
 
-- [ ] Die Startseite zeigt die Demoseite mit Navigation, Seitenmenü, Aufklappleiste, Werkzeugleiste und
-      Anzeigebereich in der festgelegten Anordnung.
-- [ ] Das Seitenmenü lässt sich per Maus und Tastatur ein- und ausklappen, der Anzeigebereich passt sich an.
-- [ ] Nach dem Neuladen hat das Seitenmenü auf breiten Bildschirmen den letzten Zustand dieser Seite. Zwei
-      Seiten beeinflussen sich dabei nicht (Unit-Test).
-- [ ] Ohne Werkzeuge oder Seitenmenü entfällt die jeweilige Leiste.
-- [ ] Eine als „nur Dungeonmaster“ markierte Seite fehlt ohne Anmeldung im Menü (Unit-Test).
-- [ ] Bei 375 px Breite sind Navigation, Seitenmenü und Werkzeuge erreichbar, ohne dass die ganze Seite
-      waagerecht scrollt.
-- [ ] Alle Farbpaare aus Text, Symbolen und Rahmen mit ihrem Hintergrund erreichen die Kontrastwerte.
-- [ ] Farbwerte stehen nur an der zentralen Stelle.
-- [ ] Die Statusseite ist entfernt, `npm run test` und `npm run build` laufen fehlerfrei.
+- [x] Die Startseite zeigt die Demoseite mit Navigation, Seitenmenü, Aufklappleiste, Werkzeugleiste und
+      Anzeigebereich in der festgelegten Anordnung. (done 2026-12-28 21:42)
+- [x] Das Seitenmenü lässt sich per Maus und Tastatur ein- und ausklappen, der Anzeigebereich passt sich an. (done 2026-12-28 21:42)
+- [x] Nach dem Neuladen hat das Seitenmenü auf breiten Bildschirmen den letzten Zustand dieser Seite. Zwei
+      Seiten beeinflussen sich dabei nicht (Unit-Test). (done 2026-12-28 21:42)
+- [x] Ohne Werkzeuge oder Seitenmenü entfällt die jeweilige Leiste. (done 2026-12-28 21:42)
+- [x] Eine als „nur Dungeonmaster“ markierte Seite fehlt ohne Anmeldung im Menü (Unit-Test). (done 2026-12-28 21:42)
+- [x] Bei 375 px Breite sind Navigation, Seitenmenü und Werkzeuge erreichbar, ohne dass die ganze Seite
+      waagerecht scrollt. (done 2026-12-28 21:42)
+- [x] Alle Farbpaare aus Text, Symbolen und Rahmen mit ihrem Hintergrund erreichen die Kontrastwerte. (done 2026-12-28 21:42)
+- [x] Farbwerte stehen nur an der zentralen Stelle. (done 2026-12-28 21:42)
+- [x] Die Statusseite ist entfernt, `npm run test` und `npm run build` laufen fehlerfrei. (done 2026-12-28 21:42)
+- [x] Die Browser-Tests laufen als Teil von `npm run test`. (done 2026-12-28 21:42)
 
 ## Annahmen
 

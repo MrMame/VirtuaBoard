@@ -2,7 +2,7 @@
 //  Beschreibung:
 //
 //  - Git pre-push (husky): vollständige Prüfung vor dem Push – alle Tests (Frontend,
-//    Webserver, Claude-Hooks) und Production-Build. Bei Fehlern oder Timeout wird der
+//    Webserver, Browser, PocketBase, Claude-Hooks) und Production-Build. Bei Fehlern oder Timeout wird der
 //    Push abgebrochen (Exit 1). Timeout je Schritt in Sekunden über die Umgebungsvariable
 //    VIRTUABOARD_PRE_PUSH_TIMEOUT_S (Standard: 600).
 //========================================================================================

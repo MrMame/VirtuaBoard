@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  flex: none;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: var(--target-size);
+  height: var(--target-size);
+  padding: 0;
+}

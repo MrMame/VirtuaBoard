@@ -1,0 +1,9 @@
+<details [open]="initiallyOpen()">
+  <summary>
+    <app-icon name="chevron-down" />
+    {{ heading() }}
+  </summary>
+  <div class="content">
+    <ng-content />
+  </div>
+</details>

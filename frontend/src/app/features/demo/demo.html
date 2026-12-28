@@ -1,0 +1,68 @@
+<app-feature-page-layout>
+  @if (showSideMenu()) {
+    <ng-template appSideMenu>
+      <app-menu-section heading="Datei">
+        <button type="button" class="button button-primary">Speichern</button>
+        <div class="row">
+          <button type="button" class="button">Neu</button>
+          <button type="button" class="button">Laden</button>
+        </div>
+        <button type="button" class="button" disabled>Exportieren</button>
+      </app-menu-section>
+      <app-menu-section heading="Eigenschaften">
+        <label class="field">Name <input type="text" value="Neuer Eintrag" /></label>
+        <div class="row">
+          <label class="field">Spalten <input type="number" value="26" /></label>
+          <label class="field">Zeilen <input type="number" value="19" /></label>
+        </div>
+        <label class="field">
+          Art
+          <select>
+            <option>Raum</option>
+            <option>Gang</option>
+          </select>
+        </label>
+      </app-menu-section>
+      <app-menu-section heading="Suche" [initiallyOpen]="false">
+        <label class="field">Element <input type="search" placeholder="Element suchen …" /></label>
+      </app-menu-section>
+    </ng-template>
+  }
+  @if (showToolbar()) {
+    <ng-template appToolbar>
+      <app-tool-group label="Zeichnen">
+        @for (tool of tools; track tool.icon) {
+          <app-tool-button
+            [icon]="tool.icon"
+            [label]="tool.label"
+            [active]="activeTool() === tool.icon"
+            (used)="activeTool.set(tool.icon)"
+          />
+        }
+      </app-tool-group>
+      <app-tool-group label="Verlauf">
+        <app-tool-button icon="undo" label="Rückgängig" />
+        <app-tool-button icon="redo" label="Wiederholen" [disabled]="true" />
+      </app-tool-group>
+    </ng-template>
+  }
+
+  <div class="content">
+    <h2>Demoseite</h2>
+    <p>
+      Diese Seite zeigt den gemeinsamen Aufbau aller Seiten. Die Knöpfe, Felder und Werkzeuge sind
+      Beispiele ohne Funktion.
+    </p>
+    <section class="panel">
+      <h3>Aufbau ausprobieren</h3>
+      <label class="choice">
+        <input type="checkbox" [checked]="showSideMenu()" (change)="toggleSideMenu()" />
+        Seitenmenü anzeigen
+      </label>
+      <label class="choice">
+        <input type="checkbox" [checked]="showToolbar()" (change)="toggleToolbar()" />
+        Werkzeugleiste anzeigen
+      </label>
+    </section>
+  </div>
+</app-feature-page-layout>

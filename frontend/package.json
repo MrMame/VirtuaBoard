@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve": "node server/web-server.mjs",
-    "test:server": "node --test server/web-app.test.mjs"
+    "test:server": "node --test server/web-app.test.mjs",
+    "setup:e2e": "playwright install chromium",
+    "test:e2e": "ng build && playwright test"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -28,6 +30,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@playwright/test": "^1.66.1",
     "jsdom": "^31.0.0",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

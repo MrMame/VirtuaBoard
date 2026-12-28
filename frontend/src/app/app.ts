@@ -1,14 +1,16 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Wurzelkomponente, zeigt die Seite der aktuellen Route.
+//  - Wurzelkomponente: Navigation und darunter die Seite der aktuellen Route.
 //========================================================================================
 
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AppNavigation } from './layout/app-navigation/app-navigation';
 
 @Component({
-  imports: [RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AppNavigation, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

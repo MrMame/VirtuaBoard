@@ -12,6 +12,10 @@ npm-debug.log*
 coverage/
 dist/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Angular
 .angular/
 

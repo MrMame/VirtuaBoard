@@ -62,3 +62,13 @@
 - **Offen:** Nicht geprüft sind der Zugriff von einem zweiten Gerät, die Anmeldung des Dungeonmasters über
   das Netzwerk, die Sperre von Port 8090 bei `npm run dev`, die Live-Aktualisierung und der Start unter
   Windows und Linux.
+
+## 2026-12-28 21:42 – FR-008: Grundstruktur und Design des Frontends
+
+- **Umgesetzt:** alle 9 Punkte unter „Anforderungen“, Punkt 9 (Browser-Tests) kam bei der Planung dazu
+- **Entscheidungen:** Playwright ist nur Entwicklungsabhängigkeit und läuft auf Wunsch des Nutzers in
+  `npm run test`, also auch vor jedem Push. Die Akzentfarbe dient auf Bedienelementen nicht als Textfarbe,
+  weil der Kontrast dort unter 7:1 liegt.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Darstellung bei 1280 und 375 px an Screenshots
+  geprüft.
+- **Offen:** nicht geprüft sind andere Browser als Chromium, echte Touch-Geräte und Linux

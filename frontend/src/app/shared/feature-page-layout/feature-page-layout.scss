@@ -1,0 +1,107 @@
+@use '../../../breakpoints' as *;
+
+:host {
+  --side-menu-width: 18rem;
+  --rail-width: 1.75rem;
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.side-menu {
+  flex: none;
+  width: var(--side-menu-width);
+  padding: 1rem;
+  background: var(--color-surface);
+  overflow-y: auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.rail {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--rail-width);
+  padding: 0;
+  border: solid var(--color-border);
+  border-width: 0 1px;
+  background: var(--color-control);
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow-y: auto;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+@include narrow {
+  :host {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr);
+  }
+
+  main {
+    grid-area: 1 / 2;
+  }
+
+  .toolbar {
+    grid-area: 2 / 1 / 3 / -1;
+    flex-direction: row;
+    border-top: 1px solid var(--color-border);
+    border-right: 0;
+    overflow: auto hidden;
+  }
+
+  // Menü und Leiste liegen über dem Inhalt, die Werkzeugleiste darunter bleibt frei.
+  .side-menu {
+    position: absolute;
+    z-index: 1;
+    grid-area: 1 / 1 / 2 / -1;
+    inset: 0 auto 0 0;
+    width: min(var(--side-menu-width), 100% - var(--rail-width));
+  }
+
+  .rail {
+    grid-area: 1 / 1;
+  }
+
+  // Der Anzeigebereich behält seinen Abstand, damit er beim Öffnen nicht springt.
+  .rail.expanded {
+    position: absolute;
+    z-index: 1;
+    grid-area: 1 / 1 / 2 / -1;
+    inset: 0 auto 0 min(var(--side-menu-width), 100% - var(--rail-width));
+
+    & ~ main {
+      margin-left: var(--rail-width);
+    }
+  }
+}

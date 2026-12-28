@@ -19,6 +19,7 @@ git clone https://github.com/MrMame/VirtuaBoard.git
 cd VirtuaBoard
 npm install          # installiert Abhängigkeiten für Projekt und Frontend (npm Workspaces)
 npm run setup:pb     # lädt die PocketBase-Binary nach backend/ (einmalig pro Rechner)
+npm run setup:e2e    # lädt den Browser für die Browser-Tests (einmalig pro Rechner)
 npm run dev          # startet PocketBase und Angular zusammen
 ```
 
@@ -82,22 +83,24 @@ unverschlüsselt (`http`), deshalb nur in einem vertrauenswürdigen Netzwerk spi
 
 ## npm-Skripte
 
-| Befehl                       | Zweck                                                           |
-| ---------------------------- | --------------------------------------------------------------- |
-| `npm run setup:pb`           | PocketBase laden (`-- --force` lädt neu, z. B. nach Update)     |
-| `npm start`                  | Webserver + PocketBase für die Spielrunde starten               |
-| `npm run start:frontend`     | nur den Webserver des Frontends starten                         |
-| `npm run dev`                | PocketBase + Angular-Dev-Server starten (127.0.0.1)             |
-| `npm run dev:backend`        | nur PocketBase starten                                          |
-| `npm run dev:frontend`       | nur Angular-Dev-Server starten                                  |
-| `npm run build`              | Frontend bauen (`frontend/dist/frontend/`)                      |
-| `npm run lint`               | ESLint für die `.mjs`/`.js`-Dateien                             |
-| `npm run format:check`       | Formatierung mit Prettier prüfen (`npm run format` behebt)      |
-| `npm run test`               | alle Tests (Frontend, Webserver, PocketBase, Claude-Code-Hooks) |
-| `npm run test:server`        | Tests des Webservers (`frontend/server/`)                       |
-| `npm run test:backend`       | Tests von Migrationen und PocketBase-Hooks (Wegwerf-Datenbank)  |
-| `npm run test:claude:hooks`  | Tests der Claude-Code-Hooks                                     |
-| `npm run test:backend:login` | Anmeldung an PocketBase mit den Daten aus `.env` prüfen         |
+| Befehl                       | Zweck                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `npm run setup:pb`           | PocketBase laden (`-- --force` lädt neu, z. B. nach Update)              |
+| `npm run setup:e2e`          | Browser für die Browser-Tests laden (Chromium, Playwright)               |
+| `npm start`                  | Webserver + PocketBase für die Spielrunde starten                        |
+| `npm run start:frontend`     | nur den Webserver des Frontends starten                                  |
+| `npm run dev`                | PocketBase + Angular-Dev-Server starten (127.0.0.1)                      |
+| `npm run dev:backend`        | nur PocketBase starten                                                   |
+| `npm run dev:frontend`       | nur Angular-Dev-Server starten                                           |
+| `npm run build`              | Frontend bauen (`frontend/dist/frontend/`)                               |
+| `npm run lint`               | ESLint für die `.mjs`/`.js`-Dateien                                      |
+| `npm run format:check`       | Formatierung mit Prettier prüfen (`npm run format` behebt)               |
+| `npm run test`               | alle Tests (Frontend, Webserver, Browser, PocketBase, Claude-Code-Hooks) |
+| `npm run test:server`        | Tests des Webservers (`frontend/server/`)                                |
+| `npm run test:e2e`           | Frontend bauen und im Browser testen (`frontend/e2e/`)                   |
+| `npm run test:backend`       | Tests von Migrationen und PocketBase-Hooks (Wegwerf-Datenbank)           |
+| `npm run test:claude:hooks`  | Tests der Claude-Code-Hooks                                              |
+| `npm run test:backend:login` | Anmeldung an PocketBase mit den Daten aus `.env` prüfen                  |
 
 ## Git-Hooks
 
@@ -114,9 +117,14 @@ Die Einstiegsdateien liegen in `.husky/`, die Logik in `scripts/git-hooks/`.
 
 ```
 frontend/            Angular-App
-  src/app/core/      PocketBaseService (zentrale SDK-Instanz)
+  src/app/core/      Liste der Feature-Pages, PocketBaseService und weitere zentrale Dienste
+  src/app/layout/    App-Navigation
+  src/app/shared/    Seitenaufbau und gemeinsame Bedienelemente
+  src/app/features/  Feature-Pages
+  src/styles.scss    Design: Farben, Knöpfe und Felder
   src/environments/  PocketBase-Adresse für Entwicklung und Produktion
   server/            Webserver, liefert das gebaute Frontend aus (Express)
+  e2e/               Browser-Tests (Playwright)
 backend/
   pb_migrations/     Datenbankschema als Migrationen (im Git)
   pb_hooks/          serverseitige JS-Hooks (im Git)
@@ -125,6 +133,18 @@ backend/
   pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
 scripts/             Node-Skripte für Setup, Start beider Server und Git-Hooks
 ```
+
+## Neue Feature-Page anlegen
+
+1. In `frontend/` die Komponente anlegen: `npx ng g c features/<name>`.
+2. Das Template mit `<app-feature-page-layout>` umschließen. Der Inhalt darin ist der Anzeigebereich.
+   Seitenmenü und Werkzeugleiste sind optional und kommen in `<ng-template appSideMenu>` und
+   `<ng-template appToolbar>`. Beispiel: `frontend/src/app/features/demo/demo.html`.
+3. Die Seite in `frontend/src/app/core/feature-pages.ts` eintragen. Navigation und Route entstehen
+   daraus. `dungeonMasterOnly: true` blendet sie ohne Anmeldung im Menü aus, schützt sie aber nicht vor
+   dem direkten Aufruf.
+
+Farben nur über die CSS-Variablen aus `frontend/src/styles.scss` verwenden.
 
 ## Datenbankschema ändern
 
@@ -135,6 +155,8 @@ anderen Rechnern werden sie beim nächsten Start von PocketBase eingespielt.
 ## Fehlerbehebung
 
 - **`PocketBase fehlt: …`** beim Start: `npm run setup:pb` ausführen.
+- **`Executable doesn't exist`** bei den Browser-Tests: `npm run setup:e2e` ausführen. Fehlen unter Linux
+  Systembibliotheken: `npx playwright install-deps chromium`.
 - **Port 8090, 8080 oder 4200 belegt:** laufende Instanz beenden (z. B. ein vorheriges `npm run dev`).
 - **`Gebautes Frontend fehlt: …`** bei `npm start`: `npm run build` ausführen.
 - **npm meldet blockierte `install-scripts`** (`esbuild`, `lmdb`, `msgpackr-extract`): Build und
