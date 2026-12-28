@@ -11,21 +11,51 @@
 ## Ziel
 
 Der Dungeonmaster erstellt gleichartige Charaktere, z. B. fünf Goblins, aus einer Vorlage, statt
-jeden einzeln mit Karten zu bestücken.
+jeden einzeln mit Karten zu bestücken. Ausgelöst wird das über eine Route im Backend, die die ID des
+neuen Charakters zurückgibt.
 
 ## Anforderungen
 
-- Eine Vorlage ist ein Charakter mit `is_template = true`. Eine eigene Collection gibt es nicht.
-- Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und `equipment_area` kopiert.
-- Die Karten selbst werden nicht kopiert, die Zuordnungen verweisen auf dieselben Katalogkarten.
-- Die Kopie ist ein normaler Charakter (`is_template = false`) und zunächst verborgen
-  (`is_visible = false`).
-- Spätere Änderungen an der Vorlage wirken nicht auf Kopien, Änderungen an den Karten schon.
-- Nur der Dungeonmaster darf Vorlagen sehen und Kopien erstellen.
+1. Eine Vorlage ist ein Charakter mit `is_template = true`. Eine eigene Collection gibt es nicht.
+2. Beim Erstellen werden der Charakter und seine Kartenzuordnungen samt `quantity` und
+   `equipment_area` kopiert.
+3. Die Karten selbst werden nicht kopiert, die Zuordnungen verweisen auf dieselben Katalogkarten.
+4. Die Kopie ist ein normaler Charakter (`is_template = false`) und zunächst verborgen
+   (`is_visible = false`).
+5. Spätere Änderungen an der Vorlage wirken nicht auf Kopien, Änderungen an den Karten schon.
+6. Nur der Dungeonmaster darf Vorlagen sehen und Kopien erstellen.
+7. **Route:** `POST /api/characters/create-from-template` erstellt genau eine Kopie, siehe
+   [Route](#route).
+8. **Name:** `name` ist optional und darf schon vergeben sein. Fehlt er oder ist er leer, heißt die
+   Kopie `<Vorlagenname> <Nummer>`, z. B. „Goblin 1“. Die Nummer ist um 1 höher als die höchste, die
+   ein Charakter mit genau diesem Namensmuster trägt. Gibt es keinen, ist sie 1.
+9. **Alles oder nichts:** Namensvergabe und Kopieren laufen in einer Transaktion.
+10. **Bereichsregeln:** Slotzahl und Kartentyp werden auch beim Kopieren geprüft. Verstößt die Vorlage
+    inzwischen dagegen, wird das Kopieren abgelehnt. Die Meldung nennt den Bereich.
+
+### Route
+
+Zugriff haben nur der Dungeonmaster (Konto in `users`) und Superuser. Die Route erwartet JSON:
+
+```json
+{ "template": "<id>", "name": "Goblin-Häuptling" }
+```
+
+| Antwort   | Bedeutung                                                                                                                                           |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 200       | `{ "id": "<id des neuen Charakters>" }`                                                                                                             |
+| 400       | `template` fehlt oder ist kein Text, `name` ist kein Text, der Charakter ist keine Vorlage oder eine Karte verstößt gegen die Regeln ihres Bereichs |
+| 401 / 403 | nicht angemeldet / keine Berechtigung                                                                                                               |
+| 404       | Vorlage unbekannt                                                                                                                                   |
 
 ## Akzeptanzkriterien
 
-- [ ] Die Kopie übernimmt Name, Porträt, Beschreibung, Schlagwörter und alle Kartenzuordnungen.
+- [ ] Die Antwort enthält die ID, unter der der neue Charakter abrufbar ist.
+- [ ] Die Kopie übernimmt Porträt, Beschreibung, Schlagwörter und alle Kartenzuordnungen.
+- [ ] Ein mitgegebener Name wird übernommen, auch wenn er schon vergeben ist.
+- [ ] Ohne Namen entstehen aus „Goblin“ nacheinander „Goblin 1“, „Goblin 2“ und „Goblin 3“. Wird
+      „Goblin 2“ gelöscht, folgt „Goblin 4“.
+- [ ] Gleichzeitige Aufrufe ohne Namen vergeben keine Nummer doppelt.
 - [ ] Jede Karte liegt an der Kopie im selben Bereich wie an der Vorlage.
 - [ ] Die Kopie ist verborgen und keine Vorlage, auch wenn die Vorlage freigegeben ist.
 - [ ] Vorlage und Kopie haben dieselben berechneten Attribute in derselben Reihenfolge.
@@ -33,20 +63,25 @@ jeden einzeln mit Karten zu bestücken.
       abzulegen nicht.
 - [ ] Wird die Vorlage gelöscht, bleibt die Kopie samt Porträt vollständig.
 - [ ] Schlägt das Kopieren fehl, bleibt kein unvollständiger Charakter zurück.
+- [ ] Eine Vorlage, die gegen Slotzahl oder Kartentyp verstößt, wird mit 400 abgelehnt, und es
+      entsteht kein Charakter.
+- [ ] Ein Charakter mit `is_template = false` wird mit 400 abgelehnt, eine unbekannte ID mit 404.
+- [ ] Ohne Anmeldung antwortet die Route mit 401.
 
-## Hinweis zur Umsetzung
+## Hinweise zur Umsetzung
 
-`created` entscheidet über Wirkung und Anzeige und wird bei Kopien neu vergeben. Die Zuordnungen
-müssen daher in der Reihenfolge der Vorlage mit unterscheidbaren Zeitpunkten entstehen.
-
-## Offene Punkte
-
-- **Name der Kopien:** Nicht festgelegt ist, ob Kopien nummeriert werden („Goblin 1“, „Goblin 2“).
-  Ohne Entscheidung übernehmen sie den Namen der Vorlage, Namen müssen nicht eindeutig sein.
-- **Mehrere auf einmal:** Nicht festgelegt ist, ob sich eine Anzahl angeben lässt oder jede Kopie
-  einzeln erstellt wird.
+- Aufbau wie bei `backend/pb_hooks/character_cards.pb.js` und `lib/character-cards.js`: Route in einer
+  eigenen `.pb.js`-Datei, Logik in `lib/`, Schreiben mit `app.runInTransaction`.
+- Der vorhandene Hook `onRecordValidate` auf `character_cards` prüft die Bereichsregeln beim Speichern
+  der Kopien mit. Eine zweite Prüfung ist nicht nötig.
+- `created` entscheidet über Wirkung und Anzeige und wird bei Kopien neu vergeben. Die Zuordnungen
+  müssen daher in der Reihenfolge der Vorlage mit unterscheidbaren Zeitpunkten entstehen. `created`
+  ist ein Autodate-Feld und lässt sich voraussichtlich mit `record.setRaw("created", …)` setzen. Das
+  ist noch nicht ausprobiert und muss ein API-Test belegen.
+- Die Route in `backend/docs/` dokumentieren, API-Tests nach `backend/tests/`.
 
 ## Nicht Teil dieses Requests
 
 - Gestaltung der Oberfläche für den Dungeonmaster
+- Mehrere Kopien mit einem Aufruf
 - Im Interview verworfen: eigene Collection für Vorlagen
