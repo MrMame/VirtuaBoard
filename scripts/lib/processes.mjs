@@ -3,6 +3,7 @@
 //
 //  - Gemeinsame Prozessverwaltung für dev.mjs und start.mjs: startet PocketBase und weitere
 //    Programme. Endet ein Prozess, werden alle beendet.
+//  - Pfade und Startoptionen von PocketBase, auch für scripts/example-data/.
 //========================================================================================
 
 import { spawn } from "node:child_process";
@@ -17,23 +18,44 @@ export const PROJECT_ROOT = resolve(
 );
 
 // Fest, weil das Frontend den Port kennt (frontend/src/environments/).
-const POCKETBASE_PORT = 8090;
+export const POCKETBASE_PORT = 8090;
 const BACKEND_DIR = join(PROJECT_ROOT, "backend");
+export const POCKETBASE_DATA_DIR = join(BACKEND_DIR, "pb_data");
+export const POCKETBASE_PATH = join(
+  BACKEND_DIR,
+  process.platform === "win32" ? "pocketbase.exe" : "pocketbase",
+);
 
 const children = [];
 
 // Ohne Angabe von host ist PocketBase nur auf diesem Rechner erreichbar.
 export function startPocketBase(host = "127.0.0.1") {
-  startProcess("backend", getPocketBasePath(), [
+  if (!existsSync(POCKETBASE_PATH)) {
+    console.error(describeMissingPocketBase(POCKETBASE_PATH));
+    process.exit(1);
+  }
+  startProcess("backend", POCKETBASE_PATH, getServeArguments({ host }));
+}
+
+export function describeMissingPocketBase(path) {
+  return `PocketBase fehlt: ${path}\nZuerst ausführen: npm run setup:pb`;
+}
+
+export function getServeArguments({
+  host = "127.0.0.1",
+  port = POCKETBASE_PORT,
+  dataDir = POCKETBASE_DATA_DIR,
+} = {}) {
+  return [
     "serve",
-    `--http=${host}:${POCKETBASE_PORT}`,
-    `--dir=${join(BACKEND_DIR, "pb_data")}`,
+    `--http=${host}:${port}`,
+    `--dir=${dataDir}`,
     `--migrationsDir=${join(BACKEND_DIR, "pb_migrations")}`,
     `--hooksDir=${join(BACKEND_DIR, "pb_hooks")}`,
     // Absichtlich nicht vorhanden: PocketBase soll keine Frontend-Dateien ausliefern. Ohne
     // die Option würde es backend/pb_public verwenden.
     `--publicDir=${join(BACKEND_DIR, "pb_public_disabled")}`,
-  ]);
+  ];
 }
 
 export function startProcess(name, command, args, cwd = PROJECT_ROOT) {
@@ -62,17 +84,4 @@ export function stopAll(exitCode) {
     }
   }
   process.exitCode ||= exitCode;
-}
-
-function getPocketBasePath() {
-  const binaryName =
-    process.platform === "win32" ? "pocketbase.exe" : "pocketbase";
-  const binaryPath = join(BACKEND_DIR, binaryName);
-  if (!existsSync(binaryPath)) {
-    console.error(
-      `PocketBase fehlt: ${binaryPath}\nZuerst ausführen: npm run setup:pb`,
-    );
-    process.exit(1);
-  }
-  return binaryPath;
 }

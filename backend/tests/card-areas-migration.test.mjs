@@ -92,7 +92,10 @@ describe("Migrationen der Kartenbereiche", { skip }, () => {
     assert.equal(attached.status, 200);
     await server.stop();
 
-    migrateDown(dataDir, 4);
+    const newMigrations = readdirSync(MIGRATIONS_DIR).filter(
+      (name) => name.endsWith(".js") && name >= FIRST_AREA_MIGRATION,
+    );
+    migrateDown(dataDir, newMigrations.length);
     server = await startTestServer({ dataDir, ...previousVersion });
     assert.deepEqual(
       await list(ASSIGNMENTS),

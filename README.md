@@ -61,6 +61,36 @@ anlegen, die Selbstregistrierung ist gesperrt.
 
 Die Anmeldung des Superusers wird nur geprüft, wenn sein Passwort in `.env` steht.
 
+## Beispieldaten anlegen
+
+`npm run setup:pb:example-data` füllt die Datenbank mit Beispielen: 41 Karten mit Bildern, vier Helden, zwei
+Gegner, ein verborgener Charakter und vier Vorlagen.
+
+1. Das Admin-Konto (Superuser) anlegen, siehe [oben](#erster-start-admin-konto-anlegen).
+2. `env.example` nach `.env` kopieren und `POCKETBASE_SUPERUSER_EMAIL` und `POCKETBASE_SUPERUSER_PASSWORD`
+   eintragen. Stehen dort auch `DM_EMAIL` und `DM_PASSWORD`, legt das Skript das Konto des Dungeonmasters an,
+   falls es fehlt.
+3. `npm run setup:pb:example-data` ausführen und die Rückfrage mit `ja` beantworten.
+
+**Das Skript löscht alle vorhandenen Spieldaten:** Karten, Bilder, Charaktere, Vorlagen, angelegte Karten,
+Kartentypen und Bereiche. Alle Konten und Einstellungen bleiben. Bei jeder anderen Antwort ändert es nichts.
+
+PocketBase darf dabei laufen, sonst startet das Skript es selbst und beendet es danach. Es arbeitet immer mit
+`backend/pb_data/` auf dem eigenen Rechner, `POCKETBASE_URL` hat keine Wirkung.
+
+### Sicherung wiederherstellen
+
+Vor dem Löschen speichert das Skript die ganze Datenbank als
+`backend/pb_data/backups/vor-beispieldaten-<Zeitpunkt>.zip`. Unter Windows stellt die Admin-Oberfläche sie nicht
+wieder her, deshalb von Hand:
+
+1. PocketBase beenden.
+2. `backend/pb_data/` umbenennen, z. B. in `pb_data_alt`.
+3. `backend/pb_data/` neu anlegen und den Inhalt der ZIP-Datei hineinentpacken.
+4. PocketBase starten und prüfen. Danach kann `pb_data_alt` weg, es enthält auch die übrigen Sicherungen.
+
+Die Sicherung enthält auch die Konten mit dem Stand von damals.
+
 ## Spielrunde starten
 
 ```sh
@@ -87,24 +117,26 @@ unverschlüsselt (`http`), deshalb nur in einem vertrauenswürdigen Netzwerk spi
 
 ## npm-Skripte
 
-| Befehl                       | Zweck                                                                    |
-| ---------------------------- | ------------------------------------------------------------------------ |
-| `npm run setup:pb`           | PocketBase laden (`-- --force` lädt neu, z. B. nach Update)              |
-| `npm run setup:e2e`          | Browser für die Browser-Tests laden (Chromium, Playwright)               |
-| `npm start`                  | Webserver + PocketBase für die Spielrunde starten                        |
-| `npm run start:frontend`     | nur den Webserver des Frontends starten                                  |
-| `npm run dev`                | PocketBase + Angular-Dev-Server starten (127.0.0.1)                      |
-| `npm run dev:backend`        | nur PocketBase starten                                                   |
-| `npm run dev:frontend`       | nur Angular-Dev-Server starten                                           |
-| `npm run build`              | Frontend bauen (`frontend/dist/frontend/`)                               |
-| `npm run lint`               | ESLint für die `.mjs`/`.js`-Dateien                                      |
-| `npm run format:check`       | Formatierung mit Prettier prüfen (`npm run format` behebt)               |
-| `npm run test`               | alle Tests (Frontend, Webserver, Browser, PocketBase, Claude-Code-Hooks) |
-| `npm run test:server`        | Tests des Webservers (`frontend/server/`)                                |
-| `npm run test:e2e`           | Frontend bauen und im Browser testen (`frontend/e2e/`)                   |
-| `npm run test:backend`       | Tests von Migrationen und PocketBase-Hooks (Wegwerf-Datenbank)           |
-| `npm run test:claude:hooks`  | Tests der Claude-Code-Hooks                                              |
-| `npm run test:backend:login` | Anmeldung an PocketBase mit den Daten aus `.env` prüfen                  |
+| Befehl                          | Zweck                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `npm run setup:pb`              | PocketBase laden (`-- --force` lädt neu, z. B. nach Update)                       |
+| `npm run setup:pb:example-data` | Spieldaten nach Rückfrage durch Beispieldaten ersetzen                            |
+| `npm run setup:e2e`             | Browser für die Browser-Tests laden (Chromium, Playwright)                        |
+| `npm start`                     | Webserver + PocketBase für die Spielrunde starten                                 |
+| `npm run start:frontend`        | nur den Webserver des Frontends starten                                           |
+| `npm run dev`                   | PocketBase + Angular-Dev-Server starten (127.0.0.1)                               |
+| `npm run dev:backend`           | nur PocketBase starten                                                            |
+| `npm run dev:frontend`          | nur Angular-Dev-Server starten                                                    |
+| `npm run build`                 | Frontend bauen (`frontend/dist/frontend/`)                                        |
+| `npm run lint`                  | ESLint für die `.mjs`/`.js`-Dateien                                               |
+| `npm run format:check`          | Formatierung mit Prettier prüfen (`npm run format` behebt)                        |
+| `npm run test`                  | alle Tests (Frontend, Webserver, Browser, PocketBase, Skripte, Claude-Code-Hooks) |
+| `npm run test:server`           | Tests des Webservers (`frontend/server/`)                                         |
+| `npm run test:e2e`              | Frontend bauen und im Browser testen (`frontend/e2e/`)                            |
+| `npm run test:backend`          | Tests von Migrationen und PocketBase-Hooks (Wegwerf-Datenbank)                    |
+| `npm run test:scripts`          | Tests der Skripte in `scripts/` (Wegwerf-Datenbank)                               |
+| `npm run test:claude:hooks`     | Tests der Claude-Code-Hooks                                                       |
+| `npm run test:backend:login`    | Anmeldung an PocketBase mit den Daten aus `.env` prüfen                           |
 
 ## Git-Hooks
 
@@ -138,6 +170,7 @@ backend/             Übersicht in backend/README.md
   pb_data/           Datenbank und Uploads (nicht im Git)
   pocketbase(.exe)   Binary aus npm run setup:pb (nicht im Git)
 scripts/             Node-Skripte für Setup, Start beider Server und Git-Hooks
+  example-data/      Beispieldaten: Ablauf, Inhalte (content/) und Bilder (images/)
 ```
 
 ## Neue Feature-Page anlegen

@@ -19,8 +19,7 @@
 
 - `test:backend` startet `backend/tests/test_backend_main.mjs`, das alle `*.test.mjs` im Ordner selbst
   findet. `test:server` nennt seine Testdatei einzeln: neue Dateien dort eintragen.
-  Für `scripts/` gibt es noch kein Testskript; beim ersten Test ein `test:…`-Skript anlegen und in
-  `npm run test` aufnehmen.
+  `test:scripts` findet alle `*.test.mjs` unter `scripts/` selbst.
 
 - Vitest läuft in jsdom und berechnet kein Layout: Anordnung, Scrollen, Bildschirmbreiten und Farben mit
   Playwright testen. Die Browser-Tests laufen gegen das gebaute Frontend ohne PocketBase.
@@ -35,6 +34,7 @@
 | `frontend/server/` | `npm run test:server`                       |
 | Layout und Design  | `npm run test:e2e`                          |
 | `backend/`         | `npm run test:backend`                      |
+| `scripts/`         | `npm run test:scripts`                      |
 | `.claude/hooks/`   | `npm run test:claude:hooks`                 |
 
 - Am Ende eines Feature Requests: `npm run test` (alle Tests) und `npm run build`. Typfehler im
@@ -43,7 +43,7 @@
   Lint. Die Git-Hooks nicht mit `--no-verify` umgehen.
 - Migrationen und PocketBase-Hooks nie mit `backend/pb_data/` testen, nur mit einer
   Wegwerf-Datenbank.
-- Übersprungene Tests melden: Ohne PocketBase-Binary überspringt `test:backend` die API-Tests
+- Übersprungene Tests melden: Ohne PocketBase-Binary überspringen `test:backend` und `test:scripts` die API-Tests
   (Abhilfe: `npm run setup:pb`).
 - Fehlt der Browser für `test:e2e`, schlagen die Browser-Tests fehl (Abhilfe: `npm run setup:e2e`).
 - Fehlgeschlagene Tests nicht löschen, überspringen oder abschwächen, um sie grün zu bekommen.

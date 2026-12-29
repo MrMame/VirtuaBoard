@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#2b3442"/>
+  <path d="M30 200V90C30 30 170 30 170 90V200Z" fill="#3c485a"/>
+  <path d="M100 150V200" stroke="#d8d0bc" stroke-width="14"/>
+  <path d="M46 172Q100 154 154 172M56 192Q100 174 144 192" fill="none" stroke="#ece6d6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M50 82C50 22 150 22 150 82C150 106 140 114 134 120V152H66V120C60 114 50 106 50 82Z" fill="#ece6d6"/>
+  <path d="M120 36L112 54L122 62L114 78" fill="none" stroke="#9c9480" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="77" cy="88" r="17" fill="#1b212b"/>
+  <circle cx="123" cy="88" r="17" fill="#1b212b"/>
+  <circle cx="77" cy="88" r="5" fill="#6fe0ff"/>
+  <circle cx="123" cy="88" r="5" fill="#6fe0ff"/>
+  <path d="M100 102L92 118H108Z" fill="#1b212b"/>
+  <path d="M68 136H132" stroke="#1b212b" stroke-width="4"/>
+  <path d="M78 126V150M89 126V150M100 126V150M111 126V150M122 126V150" stroke="#1b212b" stroke-width="4"/>
+</svg>

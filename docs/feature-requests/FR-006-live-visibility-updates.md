@@ -2,7 +2,7 @@
 
 - **Status:** offen
 - **Priorität:** mittel
-- **Reihenfolge:** 9
+- **Reihenfolge:** 10
 - **Erstellt:** 2026-12-27
 - **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
   [FR-010-character-page.md](done/FR-010-character-page.md)

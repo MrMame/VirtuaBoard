@@ -81,6 +81,7 @@ backend/
     1798329608_add_area_to_character_cards.js    Bereich je Zuordnung
     1798329609_rename_card_areas.js              benennt card_areas in card_equipment_areas um
     1798329610_rename_character_cards_area.js    benennt area in equipment_area um
+    1798329611_allow_svg_pictures.js             erlaubt SVG bei Kartenbildern und Porträts
   tests/                        Tests, laufen mit einer Wegwerf-Datenbank
     test_backend_main.mjs       startet alle *.test.mjs (npm run test:backend)
     test-pocketbase-login.mjs   prüft die Anmeldung mit .env (npm run test:backend:login)
@@ -102,6 +103,7 @@ backend/
     realtime-api.test.mjs       Live-Ereignisse für Spieler ohne Anmeldung
     request-schema.test.mjs     Prüfung der Eingaben
     route-scanner.test.mjs      Suche nach routerAdd
+    svg-pictures-api.test.mjs   SVG-Bilder über die API, Rückweg der Migration
     template-names.test.mjs     Nummerierung der Kopien
   pb_data/                      Datenbank und Uploads (nicht im Git)
   pocketbase(.exe)              Programm aus npm run setup:pb (nicht im Git)

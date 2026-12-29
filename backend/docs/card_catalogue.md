@@ -18,8 +18,8 @@ Aufbau der JSON-Felder.
 - `card_type` verweist auf einen Eintrag in `card_types`, z. B. Item, Klasse oder Fähigkeit. Das Feld
   dient nur der Einordnung und beeinflusst die Berechnung nicht.
 - `small_picture`, `card_front_picture` und `card_back_picture` verweisen auf ein Bild in
-  `card_pictures`. Mehrere Karten können dasselbe Bild verwenden. Erlaubt sind PNG, JPEG, WebP und GIF
-  bis 10 MB.
+  `card_pictures`. Mehrere Karten können dasselbe Bild verwenden. Erlaubt sind PNG, JPEG, WebP, GIF und
+  SVG bis 10 MB.
 - `sets_base_attributes` kennzeichnet Grundkarten wie Rasse oder Klasse. Ihre `attributes` wirken vor
   denen aller anderen Karten. Auf `attributes_modifiers` hat das Feld keinen Einfluss.
 

@@ -112,3 +112,14 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Darstellung bei 1280, 1024 und 375 px an
   Screenshots geprüft.
 - **Offen:** nicht geprüft sind andere Browser als Chromium, echte Tablets und Linux
+
+## 2026-12-30 00:36 – FR-012: Beispieldatenbank per Skript
+
+- **Umgesetzt:** alle 7 Punkte unter „Anforderungen“
+- **Entscheidungen:** Das Konto des Dungeonmasters entsteht vor dem Löschen, damit ein ungültiges Passwort keine
+  Daten kostet. Ohne vorhandene Datenbank bricht das Skript ab, statt PocketBase zu starten. Vorder- und
+  Rückseiten der Karten entstehen beim Lauf. Sicherungen werden von Hand wiederhergestellt, weil PocketBase das
+  unter Windows nicht kann. `.gitignore` erfasst auch umbenannte Datenordner.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Skript, Wiederherstellung und die Seite „Charaktere“
+  zusätzlich in einer Projektkopie mit Wegwerf-Datenbank geprüft.
+- **Offen:** nicht geprüft sind Linux und macOS
