@@ -19,7 +19,11 @@ Follow these standards strictly when writing or modifying Angular code. Prioriti
   - Modern Angular (v20+): Never use type suffixes in file or class names (`user-profile.ts` with `export class UserProfile`, `auth.ts` with `export class Auth`). If a name would clash, choose a more precise one (`PocketBaseClient` instead of `PocketBase` from the SDK).
   - Tests: `<name>.spec.ts` colocated next to the source file.
 - **One Concept Per File:** Keep components, services, and interfaces in dedicated files. Never prefix interfaces with `I` (use `User`, not `IUser`).
-- **Folder Structure:** Organize by feature (`src/app/features/<feature>/`), shared UI (`src/app/shared/`), and singletons (`src/app/core/`). Keep folder nesting ≤ 3 levels deep.
+- **Folder Structure:** Organize by feature (`src/app/features/<feature>/`), shared UI (`src/app/shared/`), and singletons (`src/app/core/`). Keep folder nesting ≤ 3 levels deep, counted from `src/app/`.
+  - Components used by only one feature live in that feature's folder, each in its own subfolder (`features/<feature>/<component>/`). No `shared/` folder inside a feature.
+  - Move a component to `src/app/shared/` only once a second feature needs it, or if it is meant for all pages from the start (e.g. the page layout).
+  - Features never import from other features.
+  - No folders by file type such as `components/`, `services/`, or `models/`. Page, services, and interfaces of a feature live directly in its folder.
 
 ## 2. State Management & Reactivity (Signals First)
 
