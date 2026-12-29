@@ -52,10 +52,9 @@ describe('CharacterApi', () => {
       {
         id: 'zwerg',
         name: 'Zwerg',
-        description: 'mürrisch',
         picture: 'http://pb/bild/zwerg.png',
       },
-      { id: 'elfe', name: 'Elfe', description: '', picture: '' },
+      { id: 'elfe', name: 'Elfe', picture: '' },
     ]);
     expect(getFullList.mock.lastCall![0].filter).toBe('is_template = false');
   });

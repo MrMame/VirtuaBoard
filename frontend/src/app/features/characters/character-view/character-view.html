@@ -1,39 +1,25 @@
-<header>
+<div class="layout">
   <h2>{{ character().name }}</h2>
-  @if (description()) {
-    <p id="character-description">{{ description() }}</p>
-    @if (isLongDescription()) {
-      <button
-        type="button"
-        class="button"
-        aria-controls="character-description"
-        [attr.aria-expanded]="descriptionOpen()"
-        (click)="toggleDescription()"
-      >
-        {{ descriptionOpen() ? 'Weniger anzeigen' : 'Mehr anzeigen' }}
-      </button>
-    }
-  }
-</header>
-<div class="columns">
-  @if (!hiddenSections().has('values')) {
-    <app-final-values class="values" [attributes]="attributes()" [highlighted]="highlighted()" />
-  }
-  @if (properties(); as view) {
-    <app-card-area
-      class="properties"
-      [view]="view"
-      [highlighted]="highlighted()"
-      (opened)="showDetails($event)"
-    />
-  }
-  <div class="middle">
-    <div class="figure">
-      <div class="portrait">
-        @if (character().picture; as picture) {
-          <img [alt]="'Porträt von ' + character().name" [src]="picture" />
-        }
+  <div class="upper">
+    @if (!hiddenSections().has('profile')) {
+      <div class="profile">
+        <div class="portrait">
+          @if (character().picture; as picture) {
+            <img [alt]="'Porträt von ' + character().name" [src]="picture" />
+          }
+        </div>
+        <app-final-values [attributes]="attributes()" [highlighted]="highlighted()" />
       </div>
+    }
+    @if (properties(); as view) {
+      <app-card-area
+        class="properties"
+        [view]="view"
+        [highlighted]="highlighted()"
+        (opened)="showDetails($event)"
+      />
+    }
+    <div class="body">
       @for (view of bodyAreas(); track view.id) {
         <app-card-area
           [attr.data-place]="view.place"
@@ -43,38 +29,26 @@
         />
       }
     </div>
-    @if (belt() || purse()) {
-      <div class="below">
-        @if (belt(); as view) {
-          <app-card-area
-            class="belt"
-            [view]="view"
-            [highlighted]="highlighted()"
-            (opened)="showDetails($event)"
-          />
-        }
-        @if (purse(); as view) {
-          <app-card-area
-            class="purse"
-            [view]="view"
-            [highlighted]="highlighted()"
-            (opened)="showDetails($event)"
-          />
-        }
-      </div>
-    }
-    @for (view of otherAreas(); track view.id) {
+    @if (backpack(); as view) {
       <app-card-area
-        class="other"
+        class="backpack"
         [view]="view"
         [highlighted]="highlighted()"
         (opened)="showDetails($event)"
       />
     }
   </div>
-  @if (backpack(); as view) {
+  @if (belt(); as view) {
     <app-card-area
-      class="backpack"
+      class="belt"
+      [view]="view"
+      [highlighted]="highlighted()"
+      (opened)="showDetails($event)"
+    />
+  }
+  @for (view of otherAreas(); track view.id) {
+    <app-card-area
+      class="other"
       [view]="view"
       [highlighted]="highlighted()"
       (opened)="showDetails($event)"

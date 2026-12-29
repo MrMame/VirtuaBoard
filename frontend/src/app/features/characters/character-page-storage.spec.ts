@@ -17,23 +17,30 @@ describe('CharacterPageStorage', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  it('beginnt ohne Charakter und mit allen Bereichen', () => {
+  it('beginnt ohne Charakter und nur mit ausgeblendeten Eigenschaften', () => {
     expect(storage.loadCharacterId()).toBeNull();
-    expect(storage.loadHiddenSections().size).toBe(0);
+    expect(storage.loadHiddenSections()).toEqual(new Set(['properties']));
+  });
+
+  it('verwirft die vor FR-011 gemerkten Bereiche, aber nicht den Charakter', () => {
+    localStorage.setItem('virtuaboard.characters.selected', 'zwerg');
+    localStorage.setItem('virtuaboard.characters.hidden-sections', 'belt,backpack');
+    expect(storage.loadCharacterId()).toBe('zwerg');
+    expect(storage.loadHiddenSections()).toEqual(new Set(['properties']));
   });
 
   it('merkt sich Charakter und ausgeblendete Bereiche', () => {
     storage.saveCharacterId('zwerg');
-    storage.saveHiddenSections(new Set(['belt', 'values']));
+    storage.saveHiddenSections(new Set(['belt', 'profile']));
     expect(storage.loadCharacterId()).toBe('zwerg');
-    expect(storage.loadHiddenSections()).toEqual(new Set(['values', 'belt']));
+    expect(storage.loadHiddenSections()).toEqual(new Set(['profile', 'belt']));
 
     storage.saveHiddenSections(new Set());
     expect(storage.loadHiddenSections().size).toBe(0);
   });
 
   it('ignoriert unbekannte Bereiche', () => {
-    localStorage.setItem('virtuaboard.characters.hidden-sections', 'belt,karte');
+    localStorage.setItem('virtuaboard.characters.hidden-sections-v2', 'belt,karte');
     expect(storage.loadHiddenSections()).toEqual(new Set(['belt']));
   });
 
@@ -45,6 +52,6 @@ describe('CharacterPageStorage', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
     expect(() => storage.saveCharacterId('zwerg')).not.toThrow();
     expect(storage.loadCharacterId()).toBeNull();
-    expect(storage.loadHiddenSections().size).toBe(0);
+    expect(storage.loadHiddenSections().has('properties')).toBe(true);
   });
 });

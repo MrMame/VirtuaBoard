@@ -127,9 +127,13 @@ test('alle Bedienelemente sind per Tabulator mit sichtbarem Fokus erreichbar', a
 
 // Eine Seite mit möglichst vielen verschiedenen Bedienelementen
 async function openCharacter(page) {
-  await page.addInitScript(() => localStorage.setItem('virtuaboard.characters.selected', 'zwerg'));
+  await page.addInitScript(() => {
+    localStorage.setItem('virtuaboard.characters.selected', 'zwerg');
+    localStorage.setItem('virtuaboard.characters.hidden-sections-v2', '');
+  });
   await page.goto('/');
   await expect(page.locator('.portrait')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Eigenschaften' })).toBeVisible();
 }
 
 async function readColor(page, name) {

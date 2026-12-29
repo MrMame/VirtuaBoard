@@ -8,7 +8,9 @@ import { Service } from '@angular/core';
 import { PageSection, pageSectionTools } from './page-section';
 
 const CHARACTER_KEY = 'virtuaboard.characters.selected';
-const HIDDEN_SECTIONS_KEY = 'virtuaboard.characters.hidden-sections';
+// „v2“, weil der vor FR-011 gemerkte Zustand nicht mehr gelten soll.
+const HIDDEN_SECTIONS_KEY = 'virtuaboard.characters.hidden-sections-v2';
+const HIDDEN_AT_FIRST: PageSection = 'properties';
 
 @Service()
 export class CharacterPageStorage {
@@ -21,7 +23,7 @@ export class CharacterPageStorage {
   }
 
   loadHiddenSections(): ReadonlySet<PageSection> {
-    const saved = (read(HIDDEN_SECTIONS_KEY) ?? '').split(',');
+    const saved = (read(HIDDEN_SECTIONS_KEY) ?? HIDDEN_AT_FIRST).split(',');
     return new Set(
       pageSectionTools.map((tool) => tool.section).filter((section) => saved.includes(section)),
     );

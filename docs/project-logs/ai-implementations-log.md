@@ -102,3 +102,13 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Die ganze Seite zusätzlich gegen ein echtes
   PocketBase mit Wegwerf-Datenbank geprüft, Darstellung bei 1280 und 375 px an Screenshots.
 - **Offen:** nicht geprüft sind andere Browser als Chromium, echte Touch-Geräte und Linux
+
+## 2026-12-29 23:56 – FR-011: Neues Layout der Feature-Page „Charaktere“
+
+- **Umgesetzt:** alle 4 Punkte unter „Anforderungen“
+- **Entscheidungen:** Nur das Kreuz bestimmt die Höhe der oberen Zeile, die Spalten daneben scrollen in sich.
+  Ein neuer Speicherschlüssel verwirft den alten Zustand der Bereiche. „Geldbeutel“ bleibt als Name bekannt,
+  damit er nicht unter den unbekannten Bereichen erscheint.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Darstellung bei 1280, 1024 und 375 px an
+  Screenshots geprüft.
+- **Offen:** nicht geprüft sind andere Browser als Chromium, echte Tablets und Linux

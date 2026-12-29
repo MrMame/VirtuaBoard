@@ -1,7 +1,7 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Anzeigebereich eines Charakters: Name, Endwerte, Porträt und Kartenbereiche.
+//  - Anzeigebereich eines Charakters: Name, Porträt, Endwerte und Kartenbereiche.
 //========================================================================================
 
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
@@ -17,7 +17,6 @@ import { FinalValues } from '../final-values/final-values';
 import { PageSection } from '../page-section';
 
 const BODY_PLACES: readonly AreaPlace[] = ['head', 'left-hand', 'right-hand', 'clothes', 'shoes'];
-const SHORT_DESCRIPTION_LENGTH = 160;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,19 +43,6 @@ export class CharacterView {
   protected readonly properties = computed(() => this.findVisibleArea('properties'));
   protected readonly backpack = computed(() => this.findVisibleArea('backpack'));
   protected readonly belt = computed(() => this.findVisibleArea('belt'));
-  protected readonly purse = computed(() => this.findVisibleArea('purse'));
-
-  private readonly shortDescription = computed(() => shorten(this.character().description.trim()));
-  protected readonly isLongDescription = computed(
-    () => this.shortDescription() !== this.character().description.trim(),
-  );
-  protected readonly descriptionOpen = linkedSignal({
-    source: () => this.character().id,
-    computation: () => false,
-  });
-  protected readonly description = computed(() =>
-    this.descriptionOpen() ? this.character().description.trim() : this.shortDescription(),
-  );
 
   // Trägt der Charakter die Karte nicht mehr, schließt sich ihre Detailansicht.
   protected readonly openCard = linkedSignal<
@@ -68,10 +54,6 @@ export class CharacterView {
       cards.find((entry) => entry.card.id === previous?.value?.id)?.card,
   });
 
-  protected toggleDescription(): void {
-    this.descriptionOpen.update((open) => !open);
-  }
-
   protected showDetails(cardId: string): void {
     this.openCard.set(this.cards().find((entry) => entry.card.id === cardId)?.card);
   }
@@ -80,14 +62,4 @@ export class CharacterView {
     if (this.hiddenSections().has(section)) return undefined;
     return this.areaViews().find((view) => view.place === section);
   }
-}
-
-/** Kürzt auf die erste Zeile und höchstens SHORT_DESCRIPTION_LENGTH Zeichen. */
-function shorten(text: string): string {
-  const firstLine = text.split('\n', 1)[0].trimEnd();
-  const short =
-    firstLine.length > SHORT_DESCRIPTION_LENGTH
-      ? firstLine.slice(0, SHORT_DESCRIPTION_LENGTH).trimEnd()
-      : firstLine;
-  return short === text ? text : `${short} …`;
 }

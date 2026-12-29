@@ -58,6 +58,19 @@ describe('Characters', () => {
     expect(menu.hidden).toBe(true);
   });
 
+  it('bietet vier Knöpfe und blendet anfangs nur die Eigenschaften aus', async () => {
+    await render();
+    const tools = [...element.querySelectorAll('.toolbar button')];
+    expect(
+      tools.map((tool) => [tool.getAttribute('aria-label'), tool.getAttribute('aria-pressed')]),
+    ).toEqual([
+      ['Porträt und Werte', 'true'],
+      ['Eigenschaften', 'false'],
+      ['Rucksack', 'true'],
+      ['Gürtel', 'true'],
+    ]);
+  });
+
   it('schaltet Bereiche um und merkt sich das', async () => {
     await render();
     await selectCharacter();
@@ -69,7 +82,7 @@ describe('Characters', () => {
     await render();
     expect(shownAreas()).toEqual(['Rucksack']);
     await toggle('Gürtel');
-    expect(shownAreas()).toEqual(['Gürtel', 'Rucksack']);
+    expect(shownAreas()).toEqual(['Rucksack', 'Gürtel']);
   });
 
   it('meldet eine fehlende Verbindung', async () => {

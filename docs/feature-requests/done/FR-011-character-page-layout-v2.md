@@ -1,12 +1,12 @@
 # Neues Layout der Feature-Page „Charaktere“
 
-- **Status:** offen
+- **Status:** done (2026-12-29 23:56)
 - **Priorität:** hoch
 - **Reihenfolge:** 8
 - **Erstellt:** 2026-12-29
-- **Abhängig von:** [FR-010-character-page.md](done/FR-010-character-page.md)
+- **Abhängig von:** [FR-010-character-page.md](FR-010-character-page.md)
 - **Quelle:** Interview vom 2026-12-29, Wireframe
-  [Feature-Charaktere-v2.jpg](../frontend_wireframes/Frontend-Wireframes/Feature-Charaktere-v2.jpg)
+  [Feature-Charaktere-v2.jpg](../../frontend_wireframes/Frontend-Wireframes/Feature-Charaktere-v2.jpg)
 
 ## Problem
 
@@ -20,7 +20,7 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 
 ## Anforderungen
 
-### 1. Anordnung ab 768 px
+### 1. Anordnung ab 768 px ✅ done (2026-12-29 23:56)
 
 | Platz            | Inhalt                                                      |
 | ---------------- | ----------------------------------------------------------- |
@@ -43,14 +43,14 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 - Ohne Porträt steht dort weiterhin eine neutrale Fläche.
 - Die Beschriftungen und Belegungen bleiben oben im jeweiligen Bereich.
 
-### 2. Anordnung unter 768 px
+### 2. Anordnung unter 768 px ✅ done (2026-12-29 23:56)
 
 - Alles steht untereinander: Name, Porträt, Endgültige Werte, Körperbereiche als Kreuz, Gürtel, Eigenschaften
   (falls eingeblendet), Rucksack, übrige Bereiche.
 - „Endgültige Werte“ stehen dort in voller Länge.
 - Das Porträt ist dort höchstens 160 px hoch, damit die Körperbereiche früher sichtbar sind.
 
-### 3. Entfallende Inhalte
+### 3. Entfallende Inhalte ✅ done (2026-12-29 23:56)
 
 - Die Beschreibung des Charakters samt Knopf „Mehr anzeigen“ entfällt.
 - Der Bereich „Geldbeutel“, sein Knopf und das Symbol `purse.svg` entfallen. Er erscheint auch nicht unter den
@@ -58,7 +58,7 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 - Karten im Geldbeutel wirken weiterhin auf die Endwerte. Gold erscheint dort als normales Attribut ohne
   Sonderbehandlung.
 
-### 4. Werkzeugleiste
+### 4. Werkzeugleiste ✅ done (2026-12-29 23:56)
 
 | Knopf             | Im Wireframe | Blendet ein und aus            | Beim ersten Besuch |
 | ----------------- | ------------ | ------------------------------ | ------------------ |
@@ -74,24 +74,24 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 
 ## Akzeptanzkriterien
 
-- [ ] Bei 1280 px Breite entspricht die Anordnung Punkt 1, bei 375 px Punkt 2.
-- [ ] Bei 1024 px Breite und eingeklapptem Seitenmenü scrollt der Anzeigebereich nicht waagerecht, weder mit noch
-      ohne „Eigenschaften“.
-- [ ] Bei 375 px Breite ist das Porträt höchstens 160 px hoch.
-- [ ] Die Karten beider Hände und der Kleidung beginnen auf gleicher Höhe.
-- [ ] Kein Körperbereich überdeckt das Porträt oder einen anderen Bereich.
-- [ ] Mit 40 Endwerten und 40 verschiedenen Karten im Rucksack scrollen beide in sich, der Gürtel steht an
-      derselben Stelle wie bei einem Charakter mit wenigen Werten und Karten.
-- [ ] Beim ersten Besuch ist „Eigenschaften“ ausgeblendet, die übrigen Bereiche sind sichtbar.
-- [ ] Jeder der vier Knöpfe blendet nur seinen Inhalt aus Punkt 4 ein und aus.
-- [ ] Ein vor dem Umbau gemerkter Zustand der Bereiche ändert die Voreinstellung nicht. Danach übersteht die
-      Auswahl das Neuladen.
-- [ ] Beschreibung und „Geldbeutel“ erscheinen nirgends auf der Seite.
-- [ ] Setzt eine Karte „Gold“ auf 0 und liegt eine Karte mit „Gold +10“ zehnmal im Geldbeutel, steht bei den
-      Endwerten „Gold 100“.
-- [ ] Eine neu angelegte „Wunde“ ändert Leben auch bei ausgeblendeten „Eigenschaften“ ohne Neuladen.
-- [ ] Kontrast, Klickflächen und Tastaturbedienung erfüllen weiterhin FR-008.
-- [ ] `npm run test` und `npm run build` laufen fehlerfrei.
+- [x] Bei 1280 px Breite entspricht die Anordnung Punkt 1, bei 375 px Punkt 2. (done 2026-12-29 23:56)
+- [x] Bei 1024 px Breite und eingeklapptem Seitenmenü scrollt der Anzeigebereich nicht waagerecht, weder mit noch
+      ohne „Eigenschaften“. (done 2026-12-29 23:56)
+- [x] Bei 375 px Breite ist das Porträt höchstens 160 px hoch. (done 2026-12-29 23:56)
+- [x] Die Karten beider Hände und der Kleidung beginnen auf gleicher Höhe. (done 2026-12-29 23:56)
+- [x] Kein Körperbereich überdeckt das Porträt oder einen anderen Bereich. (done 2026-12-29 23:56)
+- [x] Mit 40 Endwerten und 40 verschiedenen Karten im Rucksack scrollen beide in sich, der Gürtel steht an
+      derselben Stelle wie bei einem Charakter mit wenigen Werten und Karten. (done 2026-12-29 23:56)
+- [x] Beim ersten Besuch ist „Eigenschaften“ ausgeblendet, die übrigen Bereiche sind sichtbar. (done 2026-12-29 23:56)
+- [x] Jeder der vier Knöpfe blendet nur seinen Inhalt aus Punkt 4 ein und aus. (done 2026-12-29 23:56)
+- [x] Ein vor dem Umbau gemerkter Zustand der Bereiche ändert die Voreinstellung nicht. Danach übersteht die
+      Auswahl das Neuladen. (done 2026-12-29 23:56)
+- [x] Beschreibung und „Geldbeutel“ erscheinen nirgends auf der Seite. (done 2026-12-29 23:56)
+- [x] Setzt eine Karte „Gold“ auf 0 und liegt eine Karte mit „Gold +10“ zehnmal im Geldbeutel, steht bei den
+      Endwerten „Gold 100“. (done 2026-12-29 23:56)
+- [x] Eine neu angelegte „Wunde“ ändert Leben auch bei ausgeblendeten „Eigenschaften“ ohne Neuladen. (done 2026-12-29 23:56)
+- [x] Kontrast, Klickflächen und Tastaturbedienung erfüllen weiterhin FR-008. (done 2026-12-29 23:56)
+- [x] `npm run test` und `npm run build` laufen fehlerfrei. (done 2026-12-29 23:56)
 
 ## Annahmen
 
@@ -112,7 +112,7 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 - Kartendaten für Gold anlegen. Bekannte Folge: Ohne Karte, die das Attribut „Gold“ setzt, ist der Inhalt des
   Geldbeutels auf der Seite nicht zu sehen.
 - Live-Aktualisierung beim Freigeben und Verbergen:
-  [FR-006-live-visibility-updates.md](FR-006-live-visibility-updates.md)
+  [FR-006-live-visibility-updates.md](../FR-006-live-visibility-updates.md)
 - Im Interview verworfen:
   - „Eigenschaften“ immer anzeigen: braucht zu viel Breite
   - „Eigenschaften“ ganz entfernen: Wunden und Fähigkeiten wären nicht mehr einsehbar

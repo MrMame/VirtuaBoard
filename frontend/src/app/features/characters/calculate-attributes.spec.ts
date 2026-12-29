@@ -162,6 +162,13 @@ describe('calculateAttributes', () => {
     expect(calculateAttributes([])).toEqual([]);
   });
 
+  it('zählt Gold wie jedes andere Attribut', () => {
+    const gold = card({ base: true, sets: [attribute('Gold', 0)] });
+    const coins = card({ at: 1, quantity: 10, adds: { Gold: 10 } });
+    expect(calculateAttributes([gold, coins])).toEqual([attribute('Gold', 100)]);
+    expect(calculateAttributes([coins])).toEqual([]);
+  });
+
   it.each([[null], [''], [[]]] as const)('kommt mit leeren JSON-Feldern zurecht (%j)', (empty) => {
     const entry = card({});
     const emptyCard = { ...entry.card, attributes: empty, attributes_modifiers: empty };

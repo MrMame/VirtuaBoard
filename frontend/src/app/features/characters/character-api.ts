@@ -47,7 +47,6 @@ export class CharacterApi {
     return records.map((record) => ({
       id: record.id,
       name: record['name'],
-      description: record['description'],
       picture: this.getPictureUrl(record, 'picture'),
     }));
   }

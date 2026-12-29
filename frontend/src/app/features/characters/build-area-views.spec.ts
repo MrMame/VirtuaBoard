@@ -30,6 +30,10 @@ describe('buildAreaViews', () => {
     expect(backpack).toMatchObject({ place: 'backpack', occupancy: '', freeSlots: 0 });
   });
 
+  it('zählt den Geldbeutel nicht zu den unbekannten Bereichen', () => {
+    expect(buildAreaViews([createArea('Geldbeutel')], [])[0].place).toBe('purse');
+  });
+
   it('ordnet nach sort_order und erkennt unbekannte Namen', () => {
     const views = buildAreaViews(
       [

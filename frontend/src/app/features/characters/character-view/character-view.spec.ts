@@ -1,7 +1,7 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Tests der Charakteransicht: Bereiche, Beschreibung und Detailansicht.
+//  - Tests der Charakteransicht: Porträt, Endwerte, Bereiche und Detailansicht.
 //========================================================================================
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -22,42 +22,44 @@ describe('CharacterView', () => {
     Object.assign(HTMLDialogElement.prototype, { showModal: vi.fn(), close: vi.fn() });
   });
 
-  it('zeigt Name, Porträt, Endwerte und jeden Bereich genau einmal', async () => {
+  it('zeigt Name, Porträt, Endwerte und jeden Bereich außer dem Geldbeutel genau einmal', async () => {
     await render({ picture: 'zwerg.png' }, [
       createCard('Eigenschaften', 'Zwerg', 1, { attributes: [{ name: 'Leben', value: 10 }] }),
     ]);
     expect(element.querySelector('h2')?.textContent).toBe('Zwerg');
     expect(element.querySelector('.portrait img')?.getAttribute('alt')).toBe('Porträt von Zwerg');
     expect(element.querySelector('app-final-values')?.textContent).toContain('Leben');
-    expect(areaNames().sort()).toEqual(areas.map((area) => area.name).sort());
+    expect(areaNames().sort()).toEqual(['Eigenschaften', 'Gürtel', 'Kopf', 'Rucksack', 'Umhang']);
+    expect(element.textContent).not.toContain('Geldbeutel');
   });
 
-  it('behält ohne Porträt die Fläche und lässt eine leere Beschreibung weg', async () => {
+  it('behält ohne Porträt die Fläche', async () => {
     await render({});
     expect(element.querySelector('.portrait')).not.toBeNull();
-    expect(element.querySelector('.portrait img, header p')).toBeNull();
+    expect(element.querySelector('.portrait img')).toBeNull();
   });
 
   it.each([
     ['properties', 'Eigenschaften'],
     ['backpack', 'Rucksack'],
     ['belt', 'Gürtel'],
-    ['purse', 'Geldbeutel'],
   ])('blendet mit „%s“ nur „%s“ aus', async (section, name) => {
     await render({});
     const before = areaNames();
     fixture.componentRef.setInput('hiddenSections', new Set([section]));
     await fixture.whenStable();
     expect(areaNames()).toEqual(before.filter((entry) => entry !== name));
+    expect(element.querySelector('.portrait')).not.toBeNull();
     expect(element.querySelector('app-final-values')).not.toBeNull();
   });
 
-  it('blendet die Endwerte aus', async () => {
+  it('blendet Porträt und Endwerte gemeinsam aus', async () => {
     await render({});
-    fixture.componentRef.setInput('hiddenSections', new Set(['values']));
+    const before = areaNames();
+    fixture.componentRef.setInput('hiddenSections', new Set(['profile']));
     await fixture.whenStable();
-    expect(element.querySelector('app-final-values')).toBeNull();
-    expect(areaNames()).toHaveLength(areas.length);
+    expect(element.querySelector('.portrait, app-final-values')).toBeNull();
+    expect(areaNames()).toEqual(before);
   });
 
   it('zeigt einen umbenannten Körperbereich mit seinen Karten unter dem Gürtel', async () => {
@@ -68,29 +70,6 @@ describe('CharacterView', () => {
     await fixture.whenStable();
     expect(element.querySelector('[data-place="head"]')).toBeNull();
     expect(element.querySelector('.other')?.textContent).toContain('Helm');
-  });
-
-  it('kürzt lange Beschreibungen und klappt sie auf', async () => {
-    const description = 'Sehr lang. '.repeat(30).trim();
-    await render({ description });
-    const button = element.querySelector<HTMLButtonElement>('header button')!;
-    expect(element.querySelector('header p')?.textContent).toMatch(/^Sehr lang.* …$/);
-    button.click();
-    await fixture.whenStable();
-    expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(element.querySelector('header p')?.textContent).toBe(description);
-
-    fixture.componentRef.setInput('character', createCharacter({ id: 'elfe', description }));
-    await fixture.whenStable();
-    expect(button.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('kürzt mehrzeilige, aber keine kurzen Beschreibungen', async () => {
-    await render({ description: 'Erste Zeile\nZweite Zeile' });
-    expect(element.querySelector('header p')?.textContent).toBe('Erste Zeile …');
-    await render({ description: 'Kurz.' });
-    expect(element.querySelector('header p')?.textContent).toBe('Kurz.');
-    expect(element.querySelector('header button')).toBeNull();
   });
 
   it('aktualisiert die offene Detailansicht und schließt sie ohne die Karte', async () => {

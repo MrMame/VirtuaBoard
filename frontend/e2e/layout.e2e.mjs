@@ -38,7 +38,7 @@ test.describe('breiter Bildschirm', () => {
     await page.reload();
     await page.getByRole('button', { name: 'Zwerg' }).click();
     await expect(page.locator('.portrait')).toBeVisible();
-    await page.setViewportSize({ width: 1280, height: 250 });
+    await page.setViewportSize({ width: 1280, height: 220 });
     const selectors = ['.side-menu', '.toolbar', 'main'];
     for (const selector of selectors) {
       await page.locator(selector).evaluate((element) => element.scrollTo(0, 40));

@@ -9,7 +9,7 @@ import { CharacterCard } from './character-card';
 import { EquipmentArea } from './equipment-area';
 
 export function createCharacter(values: Partial<Character> = {}): Character {
-  return { id: 'zwerg', name: 'Zwerg', description: '', picture: '', ...values };
+  return { id: 'zwerg', name: 'Zwerg', picture: '', ...values };
 }
 
 export function createArea(name: string, values: Partial<EquipmentArea> = {}): EquipmentArea {

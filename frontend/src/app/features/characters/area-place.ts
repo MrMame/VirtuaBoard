@@ -7,6 +7,7 @@
 
 const PLACES = {
   Eigenschaften: 'properties',
+  // Ohne Platz auf der Seite, darf aber nicht unter den unbekannten Bereichen erscheinen.
   Geldbeutel: 'purse',
   Gürtel: 'belt',
   Kleidung: 'clothes',
