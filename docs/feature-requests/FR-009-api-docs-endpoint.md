@@ -76,6 +76,19 @@ KI-Assistenten.
 - Die Regel nennt den Ablageort der Schemas und wird deshalb nach den Punkten 1 bis 5 angelegt.
 - Die Datei in die Tabelle der `*.project.md` in `.claude/README.md` (Schritt 7) aufnehmen.
 
+### 7. Übersicht in `backend/README.md`
+
+- Neue Datei `backend/README.md`. Sie beschreibt kurz und übersichtlich, was im Backend aktuell umgesetzt
+  ist, und verweist für Einzelheiten auf `backend/docs/`.
+- Sie enthält immer eine Übersicht der Projektstruktur des Backends mit einer kurzen Erklärung je Datei,
+  auch für Migrationen und Tests. Nicht versionierte Dateien (z. B. `pb_data/`) werden nur als Ordner
+  oder Programm genannt.
+- Die Regeldatei aus Punkt 6 verlangt: Bei jeder relevanten Änderung im Backend die README in derselben
+  Aufgabe anpassen. Relevant sind neue, umbenannte, gelöschte oder in ihrer Aufgabe geänderte Dateien
+  sowie geändertes Verhalten.
+- Die README beschreibt den aktuellen Stand und führt keine Änderungshistorie; die steht in Git und in
+  `docs/project-logs/ai-implementations-log.md`.
+
 ## Akzeptanzkriterien
 
 - [ ] `GET /api/docs` antwortet ohne Anmeldung mit Status 200 und JSON.
@@ -92,6 +105,9 @@ KI-Assistenten.
 - [ ] Die Regeldatei gilt für alle Dateien unter `backend/` und nennt Schemas, `backend/docs/`, API-Tests
       und den Hinweis im Abschlussbericht.
 - [ ] `.claude/README.md` führt die Regeldatei auf.
+- [ ] `backend/README.md` beschreibt die aktuelle Umsetzung und erklärt jede versionierte Datei im Backend
+      (außer `.gitkeep`).
+- [ ] Die Regeldatei verlangt, `backend/README.md` bei relevanten Änderungen mitzupflegen.
 
 ## Annahmen
 
@@ -102,6 +118,8 @@ KI-Assistenten.
 - Die Anmeldung als Superuser wird nicht beschrieben, da sie zur Wartung gehört.
 - Datensatz-Endpunkte der Collections brauchen meist keine Anpassung von Hand, weil `/api/docs` sie
   automatisch ausliest. Ausnahme sind Formate, die nur ein Hook prüft.
+- „Relevante Änderungen dokumentieren“ heißt, den in `backend/README.md` beschriebenen Stand zu
+  aktualisieren, nicht ein Änderungsprotokoll zu führen.
 
 ## Offene Punkte
 
