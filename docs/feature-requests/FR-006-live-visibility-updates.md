@@ -2,9 +2,10 @@
 
 - **Status:** offen
 - **Priorität:** mittel
-- **Reihenfolge:** 7
+- **Reihenfolge:** 8
 - **Erstellt:** 2026-12-27
-- **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md)
+- **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
+  [FR-010-character-page.md](FR-010-character-page.md)
 - **Quelle:** offener Punkt aus
   [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md), Entscheidung vom 2026-12-27
 
@@ -56,9 +57,7 @@ Spielern sofort, ohne die Seite neu zu laden.
 
 - **Technischer Weg:** Wie Spieler vom Verbergen erfahren, wird nach der Prüfung aus Punkt 1
   entschieden.
-- **Spieleransicht:** Punkte 2 und 3 brauchen eine Ansicht der Charaktere für Spieler. Dafür gibt es noch
-  keinen Feature Request.
 
 ## Nicht Teil dieses Requests
 
-- Aufbau und Gestaltung der Spieleransicht
+- Aufbau und Gestaltung der Spieleransicht: [FR-010-character-page.md](FR-010-character-page.md)
