@@ -24,7 +24,7 @@ Aufbau der JSON-Felder.
   denen aller anderen Karten. Auf `attributes_modifiers` hat das Feld keinen Einfluss.
 
 Die Reihenfolge der Wirkung und die Berechnung der Endwerte beschreibt
-[FR-003](../../docs/feature-requests/FR-003-attribute-calculation.md).
+[FR-003](../../docs/feature-requests/done/FR-003-attribute-calculation.md).
 
 ## Format von `attributes`
 

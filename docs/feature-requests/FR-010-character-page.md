@@ -4,7 +4,7 @@
 - **Priorität:** hoch
 - **Reihenfolge:** 7
 - **Erstellt:** 2026-12-29
-- **Abhängig von:** [FR-003-attribute-calculation.md](FR-003-attribute-calculation.md),
+- **Abhängig von:** [FR-003-attribute-calculation.md](done/FR-003-attribute-calculation.md),
   [FR-007-card-areas.md](done/FR-007-card-areas.md),
   [FR-008-frontend-layout.md](done/FR-008-frontend-layout.md)
 - **Quelle:** Interview vom 2026-12-29, Wireframe
@@ -160,7 +160,7 @@ etwas im Backend, ändert sich die Ansicht sofort mit.
 ## Nicht Teil dieses Requests
 
 - Karten oder Charaktere bearbeiten und die Anmeldung des Dungeonmasters
-- Berechnung der Endwerte: [FR-003-attribute-calculation.md](FR-003-attribute-calculation.md)
+- Berechnung der Endwerte: [FR-003-attribute-calculation.md](done/FR-003-attribute-calculation.md)
 - Sofortiges Erscheinen und Verschwinden beim Freigeben und Verbergen:
   [FR-006-live-visibility-updates.md](FR-006-live-visibility-updates.md)
 - Im Interview verworfen:

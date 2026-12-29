@@ -83,3 +83,11 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Anmeldung und geschützter Aufruf in Swagger UI mit einer
   Wegwerf-Datenbank geprüft.
 - **Offen:** nicht geprüft sind Postman und Linux
+
+## 2026-12-29 22:53 – FR-003: Attributberechnung aus angelegten Karten
+
+- **Umgesetzt:** alle 4 Punkte unter „Anforderungen“
+- **Entscheidungen:** Angezeigt wird die Schreibweise der Karte, die den Wert setzt. Mehrere Grundkarten stehen
+  nach Anlegezeitpunkt, bei gleichem Zeitpunkt entscheidet die ID. Werte werden nicht gerundet.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Alle Akzeptanzkriterien durch Unit-Tests belegt.
+- **Offen:** Laden der Karten und Anzeige der Endwerte folgen mit FR-010
