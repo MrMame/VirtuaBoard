@@ -1,0 +1,37 @@
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  width: 100%;
+  min-height: var(--target-size);
+  padding: 0.5rem 0.75rem;
+  border: solid transparent;
+  border-width: 0 0 0 4px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-control);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  &[aria-current] {
+    border-color: var(--color-accent);
+    font-weight: 700;
+  }
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}

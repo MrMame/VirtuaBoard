@@ -1,0 +1,17 @@
+<button
+  type="button"
+  aria-haspopup="dialog"
+  [class.highlighted]="highlighted()"
+  [title]="entry().card.name"
+  (click)="opened.emit()"
+>
+  <span class="picture">
+    @if (entry().card.smallPicture; as picture) {
+      <img alt="" [src]="picture" />
+    }
+  </span>
+  <span class="name">{{ entry().card.name }}</span>
+  @if (entry().quantity > 1) {
+    <span class="quantity">×{{ entry().quantity }}</span>
+  }
+</button>

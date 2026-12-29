@@ -15,7 +15,7 @@ import { Toolbar } from './toolbar';
 @Component({
   imports: [FeaturePageLayout, SideMenu, Toolbar],
   template: `
-    <app-feature-page-layout>
+    <app-feature-page-layout #layout>
       @if (hasSideMenu()) {
         <ng-template appSideMenu><input /></ng-template>
       }
@@ -23,6 +23,7 @@ import { Toolbar } from './toolbar';
         <ng-template appToolbar>Hammer</ng-template>
       }
       Inhalt
+      <button class="open" (click)="layout.openSideMenu()">Öffnen</button>
     </app-feature-page-layout>
   `,
 })
@@ -101,6 +102,16 @@ describe('FeaturePageLayout', () => {
     await toggleMenu();
     await pressEscape();
     expect(isMenuVisible()).toBe(false);
+  });
+
+  it('lässt die Seite das Menü öffnen und setzt den Fokus hinein', async () => {
+    isNarrow.set(true);
+    await renderPage('demo');
+    document.body.append(element);
+    element.querySelector<HTMLButtonElement>('.open')!.click();
+    await fixture.whenStable();
+    expect(isMenuVisible()).toBe(true);
+    expect(document.activeElement).toBe(element.querySelector('.side-menu'));
   });
 
   async function renderPage(id: string): Promise<void> {

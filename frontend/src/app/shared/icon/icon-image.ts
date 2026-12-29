@@ -1,12 +1,7 @@
 // ========================================================================================
 //  Beschreibung:
 //
-//  - Beschreibt ein Beispielwerkzeug der Demoseite.
+//  - Adresse eines Symbols aus frontend/public/images/.
 //========================================================================================
 
-import { IconName } from '../../shared/icon/icon-paths';
-
-export interface DemoTool {
-  readonly icon: IconName;
-  readonly label: string;
-}
+export type IconImage = `images/${string}.svg`;

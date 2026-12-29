@@ -1,7 +1,9 @@
 @if (sideMenu(); as menu) {
   <aside
+    #menuPanel
     id="side-menu"
     class="side-menu"
+    tabindex="-1"
     aria-labelledby="side-menu-title"
     [hidden]="!expanded()"
     (keydown.escape)="closeOverlay()"

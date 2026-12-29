@@ -91,3 +91,14 @@
   nach Anlegezeitpunkt, bei gleichem Zeitpunkt entscheidet die ID. Werte werden nicht gerundet.
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Alle Akzeptanzkriterien durch Unit-Tests belegt.
 - **Offen:** Laden der Karten und Anzeige der Endwerte folgen mit FR-010
+
+## 2026-12-29 23:11 – FR-010: Feature-Page „Charaktere“
+
+- **Umgesetzt:** alle 11 Punkte unter „Anforderungen“
+- **Entscheidungen:** Jedes Live-Ereignis lädt die Daten der Seite neu, statt Einzeländerungen
+  einzupflegen. Rucksack und Aufleuchten haben eigene Farbvariablen. Die Detailansicht schließt sich,
+  wenn der Charakter die Karte nicht mehr trägt. Die Browser-Tests nutzen ein nachgebautes PocketBase,
+  ein neuer Backend-Test belegt die Live-Ereignisse ohne Anmeldung.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Die ganze Seite zusätzlich gegen ein echtes
+  PocketBase mit Wegwerf-Datenbank geprüft, Darstellung bei 1280 und 375 px an Screenshots.
+- **Offen:** nicht geprüft sind andere Browser als Chromium, echte Touch-Geräte und Linux

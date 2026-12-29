@@ -10,10 +10,11 @@ import { FeaturePage } from './feature-page';
 
 export const featurePages: readonly FeaturePage[] = [
   {
-    id: 'demo',
+    id: 'characters',
     path: '',
-    title: 'Demo',
-    loadComponent: () => import('../features/demo/demo').then((module) => module.Demo),
+    title: 'Charaktere',
+    loadComponent: () =>
+      import('../features/characters/characters').then((module) => module.Characters),
   },
 ];
 

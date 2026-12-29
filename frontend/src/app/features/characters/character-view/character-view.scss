@@ -1,0 +1,198 @@
+@use '../../../../breakpoints' as *;
+
+:host {
+  --card-width: 4.5rem;
+  --gap: 0.75rem;
+  // Karte samt Innenabstand und Rahmen des Bereichs
+  --body-area-width: calc(var(--card-width) + 1rem + 2px);
+
+  display: block;
+  padding: 1rem;
+}
+
+header {
+  margin-bottom: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+p {
+  max-width: 60rem;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.columns {
+  --area-max-height: 38rem;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+}
+
+.values {
+  flex: none;
+  width: 9rem;
+}
+
+.properties {
+  --area-columns: 1;
+
+  flex: none;
+}
+
+.backpack {
+  --area-columns: 2;
+
+  flex: none;
+  background: var(--color-backpack);
+}
+
+.middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap);
+  // Darunter scrollt der Anzeigebereich waagerecht.
+  min-width: 20rem;
+}
+
+.below {
+  display: flex;
+  gap: var(--gap);
+}
+
+.belt {
+  flex: 2;
+}
+
+.purse {
+  flex: 1;
+  min-width: calc(var(--card-width) + 1rem + 2px);
+}
+
+// Die Seitenspalten bleiben auch ohne Hände frei, damit das Porträt nicht springt.
+.figure {
+  display: grid;
+  grid-template: auto minmax(21rem, auto) auto / var(--body-area-width) minmax(0, 16rem) var(
+      --body-area-width
+    );
+  justify-content: center;
+}
+
+.portrait {
+  grid-area: 2 / 2;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-control);
+  overflow: hidden;
+  // Das Bild bestimmt die Höhe nicht mit.
+  contain: size;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+[data-place] {
+  --area-columns: 1;
+
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  width: var(--body-area-width);
+}
+
+[data-place='head'] {
+  grid-area: 1 / 2;
+  margin-bottom: -1.5rem;
+}
+
+[data-place='left-hand'] {
+  grid-area: 2 / 1;
+}
+
+[data-place='right-hand'] {
+  grid-area: 2 / 3;
+}
+
+[data-place='clothes'] {
+  grid-area: 2 / 2;
+  align-self: end;
+  margin-bottom: 2rem;
+}
+
+[data-place='shoes'] {
+  grid-area: 3 / 2;
+  margin-top: -1.5rem;
+}
+
+@include narrow {
+  :host {
+    padding: 0.75rem;
+  }
+
+  .columns {
+    --area-max-height: 22rem;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // Löst die Gruppen auf, damit „Eigenschaften“ zwischen Gürtel und Geldbeutel stehen kann.
+  .middle,
+  .below {
+    display: contents;
+  }
+
+  .values {
+    width: auto;
+  }
+
+  .properties,
+  .backpack {
+    --area-columns: auto-fill;
+  }
+
+  .figure {
+    order: 1;
+  }
+
+  .belt {
+    order: 2;
+  }
+
+  .properties {
+    order: 3;
+  }
+
+  .purse {
+    order: 4;
+  }
+
+  .backpack {
+    order: 5;
+  }
+
+  .other {
+    order: 6;
+  }
+
+  // Im Hochformat bestimmt der Inhalt die Höhe.
+  .properties,
+  .belt,
+  .purse,
+  .backpack {
+    flex: none;
+  }
+}

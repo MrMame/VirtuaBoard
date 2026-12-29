@@ -1,0 +1,21 @@
+@if (characters(); as all) {
+  @if (all.length > 0) {
+    <ul>
+      @for (character of all; track character.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="character.id === selectedId() ? 'true' : null"
+            (click)="selected.emit(character.id)"
+          >
+            {{ character.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Keine Charaktere vorhanden.</p>
+  }
+} @else {
+  <p>Wird geladen …</p>
+}

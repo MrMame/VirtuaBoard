@@ -1,0 +1,13 @@
+<h3>Endgültige Werte</h3>
+@if (rows().length > 0) {
+  <dl>
+    @for (row of rows(); track row.key) {
+      <div [class.highlighted]="highlighted().has(row.key)">
+        <dt>{{ row.name }}</dt>
+        <dd>{{ row.text }}</dd>
+      </div>
+    }
+  </dl>
+} @else {
+  <p>Keine Werte</p>
+}

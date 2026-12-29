@@ -1,0 +1,24 @@
+<h3>
+  <span class="name">{{ view().name }}</span>
+  @if (view().occupancy) {
+    <span class="occupancy">{{ view().occupancy }}</span>
+  }
+</h3>
+@if (view().cards.length > 0 || view().freeSlots > 0) {
+  <ul>
+    @for (entry of view().cards; track entry.id) {
+      <li>
+        <app-card-tile
+          [entry]="entry"
+          [highlighted]="highlighted().has(cardKey(entry.id))"
+          (opened)="opened.emit(entry.card.id)"
+        />
+      </li>
+    }
+    @for (slot of emptySlots(); track slot) {
+      <li class="empty-slot" aria-hidden="true"></li>
+    }
+  </ul>
+} @else {
+  <p>Keine Karten</p>
+}

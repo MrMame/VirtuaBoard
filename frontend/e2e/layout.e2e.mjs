@@ -4,7 +4,7 @@
 //  - Browser-Tests des Seitenaufbaus auf breiten und schmalen Bildschirmen.
 //========================================================================================
 
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fake-pocketbase.mjs';
 
 test.describe('breiter Bildschirm', () => {
   test.use({ viewport: { width: 1280, height: 400 } });
@@ -31,7 +31,13 @@ test.describe('breiter Bildschirm', () => {
     expect(left).toBeCloseTo(1280, 0);
   });
 
-  test('scrollt die Bereiche getrennt', async ({ page }) => {
+  test('scrollt die Bereiche getrennt', async ({ page, pocketbase }) => {
+    for (let index = 0; index < 10; index++) {
+      pocketbase.characters.push({ id: `elfe${index}`, name: `Elfe ${index}`, description: '' });
+    }
+    await page.reload();
+    await page.getByRole('button', { name: 'Zwerg' }).click();
+    await expect(page.locator('.portrait')).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 250 });
     const selectors = ['.side-menu', '.toolbar', 'main'];
     for (const selector of selectors) {
@@ -77,16 +83,20 @@ test.describe('breiter Bildschirm', () => {
   });
 
   test('gibt den Platz ausgeblendeter Leisten an den Anzeigebereich', async ({ page }) => {
-    await page.getByLabel('Seitenmenü anzeigen').uncheck();
-    await page.getByLabel('Werkzeugleiste anzeigen').uncheck();
-    await expect(page.locator('.side-menu, .rail, .toolbar')).toHaveCount(0);
+    // Keine Seite verzichtet bisher auf die Leisten. Dass sie dann entfallen, prüft der Unit-Test.
+    await page
+      .locator('.side-menu, .rail, .toolbar')
+      .evaluateAll((all) => all.forEach((element) => element.remove()));
     expect(await page.locator('main').boundingBox()).toMatchObject({ x: 0, width: 1280 });
   });
 
   test('führt unbekannte Adressen zur Startseite', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
     await expect(page).toHaveURL('/');
-    await expect(page.getByRole('link', { name: 'Demo' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: 'Charaktere' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
   });
 });
 
@@ -99,8 +109,8 @@ test.describe('schmaler Bildschirm', () => {
   });
 
   test('zeigt die Navigation hinter dem Menüknopf', async ({ page }) => {
-    const link = page.getByRole('link', { name: 'Demo' });
-    await expect(page.locator('.current-page')).toHaveText('Demo');
+    const link = page.getByRole('link', { name: 'Charaktere' });
+    await expect(page.locator('.current-page')).toHaveText('Charaktere');
     await expect(link).toBeHidden();
     await page.getByRole('button', { name: 'Menü', exact: true }).click();
     await expect(link).toBeVisible();

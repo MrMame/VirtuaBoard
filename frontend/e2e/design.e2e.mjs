@@ -6,7 +6,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fake-pocketbase.mjs';
 
 const APP_DIR = join(import.meta.dirname, '..', 'src', 'app');
 const COLOR_VALUE = /#[0-9a-f]{3,8}\b(?=\s*[;,)'"])|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
@@ -26,6 +26,13 @@ const COLOR_PAIRS = [
   ['border', 'control', 3],
   ['accent', 'background', 3],
   ['accent', 'control', 3],
+  ['text', 'backpack', 7],
+  ['text-muted', 'backpack', 7],
+  ['border', 'backpack', 3],
+  ['accent', 'backpack', 3],
+  ['highlight', 'surface', 3],
+  ['highlight', 'control', 3],
+  ['highlight', 'backpack', 3],
 ];
 
 test('alle Farbpaare erreichen den Mindestkontrast', async ({ page }) => {
@@ -37,8 +44,7 @@ test('alle Farbpaare erreichen den Mindestkontrast', async ({ page }) => {
 });
 
 test('sichtbarer Text erreicht 7:1 in der gerenderten Seite', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('main')).toBeVisible();
+  await openCharacter(page);
   const texts = await page.evaluate(collectTextColors);
   expect(texts.length).toBeGreaterThan(10);
   for (const { text, color, background } of texts) {
@@ -55,11 +61,24 @@ test('Farbwerte stehen nur in styles.scss', () => {
   expect(hits).toEqual([]);
 });
 
+test('die Detailansicht erreicht 7:1 und hat eine große Klickfläche', async ({ page }) => {
+  await openCharacter(page);
+  await page.getByRole('button', { name: 'Helm' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  const texts = (await page.evaluate(collectTextColors)).filter(({ inDialog }) => inDialog);
+  expect(texts.length).toBeGreaterThan(4);
+  for (const { text, color, background } of texts) {
+    expect.soft(contrast(parseRgb(color), parseRgb(background)), text).toBeGreaterThanOrEqual(7);
+  }
+  const button = await dialog.getByRole('button').boundingBox();
+  expect(Math.min(button.width, button.height)).toBeGreaterThanOrEqual(44);
+});
+
 for (const width of [1280, 375]) {
   test(`Klickflächen sind bei ${width} px mindestens 44 × 44 px groß`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
-    await expect(page.locator('main')).toBeVisible();
+    await openCharacter(page);
     if (width === 375) {
       await page.locator('.rail').click();
       await page.getByRole('button', { name: 'Menü', exact: true }).click();
@@ -78,8 +97,7 @@ for (const width of [1280, 375]) {
 }
 
 test('alle Bedienelemente sind per Tabulator mit sichtbarem Fokus erreichbar', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('main')).toBeVisible();
+  await openCharacter(page);
   const expected = await page
     .locator('a:visible, button:enabled:visible, summary:visible, input:visible, select:visible')
     .count();
@@ -106,6 +124,13 @@ test('alle Bedienelemente sind per Tabulator mit sichtbarem Fokus erreichbar', a
     expect(focus).toEqual({ isNew: true, control: true, outline: 'solid', color: accent });
   }
 });
+
+// Eine Seite mit möglichst vielen verschiedenen Bedienelementen
+async function openCharacter(page) {
+  await page.addInitScript(() => localStorage.setItem('virtuaboard.characters.selected', 'zwerg'));
+  await page.goto('/');
+  await expect(page.locator('.portrait')).toBeVisible();
+}
 
 async function readColor(page, name) {
   const color = await page.evaluate((variable) => {
@@ -134,6 +159,7 @@ function collectTextColors() {
     }
     result.push({
       text,
+      inDialog: element.closest('dialog') !== null,
       color: getComputedStyle(element).color,
       background: getComputedStyle(ancestor).backgroundColor,
     });

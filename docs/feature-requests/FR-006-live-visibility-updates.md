@@ -5,7 +5,7 @@
 - **Reihenfolge:** 8
 - **Erstellt:** 2026-12-27
 - **Abhängig von:** [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md),
-  [FR-010-character-page.md](FR-010-character-page.md)
+  [FR-010-character-page.md](done/FR-010-character-page.md)
 - **Quelle:** offener Punkt aus
   [FR-002-character-data-structure.md](done/FR-002-character-data-structure.md), Entscheidung vom 2026-12-27
 
@@ -60,4 +60,4 @@ Spielern sofort, ohne die Seite neu zu laden.
 
 ## Nicht Teil dieses Requests
 
-- Aufbau und Gestaltung der Spieleransicht: [FR-010-character-page.md](FR-010-character-page.md)
+- Aufbau und Gestaltung der Spieleransicht: [FR-010-character-page.md](done/FR-010-character-page.md)

@@ -6,6 +6,7 @@
 
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Icon } from '../icon/icon';
+import { IconImage } from '../icon/icon-image';
 import { IconName } from '../icon/icon-paths';
 
 @Component({
@@ -17,7 +18,7 @@ import { IconName } from '../icon/icon-paths';
 })
 export class ToolButton {
   readonly label = input.required<string>();
-  readonly icon = input.required<IconName>();
+  readonly icon = input.required<IconName | IconImage>();
   /** Nur für auswählbare Werkzeuge setzen, nicht für einmalige Aktionen wie „Rückgängig“. */
   readonly active = input<boolean>();
   readonly disabled = input(false);

@@ -124,11 +124,12 @@ frontend/            Angular-App
   src/app/core/      Liste der Feature-Pages, PocketBaseClient und weitere zentrale Dienste
   src/app/app-navigation/  Navigation am oberen Rand
   src/app/shared/    Seitenaufbau und gemeinsame Bedienelemente
-  src/app/features/  Feature-Pages
+  src/app/features/  Feature-Pages, z. B. characters/ für „Charaktere“
   src/styles.scss    Design: Farben, Knöpfe und Felder
+  public/images/     Symbole der Werkzeugleisten
   src/environments/  PocketBase-Adresse für Entwicklung und Produktion
   server/            Webserver, liefert das gebaute Frontend aus (Express)
-  e2e/               Browser-Tests (Playwright)
+  e2e/               Browser-Tests (Playwright) mit nachgebautem PocketBase
 backend/             Übersicht in backend/README.md
   docs/              Einzelheiten zu Collections und Endpunkten
   pb_migrations/     Datenbankschema als Migrationen (im Git)
@@ -144,12 +145,15 @@ scripts/             Node-Skripte für Setup, Start beider Server und Git-Hooks
 1. In `frontend/` die Komponente anlegen: `npx ng g c features/<name>`.
 2. Das Template mit `<app-feature-page-layout>` umschließen. Der Inhalt darin ist der Anzeigebereich.
    Seitenmenü und Werkzeugleiste sind optional und kommen in `<ng-template appSideMenu>` und
-   `<ng-template appToolbar>`. Beispiel: `frontend/src/app/features/demo/demo.html`.
+   `<ng-template appToolbar>`. Beispiel: `frontend/src/app/features/characters/characters.html`.
 3. Die Seite in `frontend/src/app/core/feature-pages.ts` eintragen. Navigation und Route entstehen
    daraus. `dungeonMasterOnly: true` blendet sie ohne Anmeldung im Menü aus, schützt sie aber nicht vor
    dem direkten Aufruf.
 
 Farben nur über die CSS-Variablen aus `frontend/src/styles.scss` verwenden.
+
+Eigene Symbole als `.svg` nach `frontend/public/images/` legen und mit `icon="images/<name>.svg"` einbinden. Sie
+dienen als Schablone und erscheinen immer in der Textfarbe.
 
 ## Datenbankschema ändern
 

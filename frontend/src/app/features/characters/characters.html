@@ -1,0 +1,51 @@
+<app-feature-page-layout #layout>
+  <ng-template appSideMenu>
+    <app-character-list
+      [characters]="data.characters()"
+      [selectedId]="data.selectedId()"
+      (selected)="data.select($event); layout.closeOverlay()"
+    />
+  </ng-template>
+  <ng-template appToolbar>
+    <app-tool-group label="Bereiche ein- und ausblenden">
+      @for (tool of tools; track tool.section) {
+        <app-tool-button
+          [icon]="tool.icon"
+          [label]="tool.label"
+          [active]="!hiddenSections().has(tool.section)"
+          (used)="toggleSection(tool.section)"
+        />
+      }
+    </app-tool-group>
+  </ng-template>
+
+  <div class="status" role="status">
+    @if (data.connectionLost()) {
+      <p>Keine Verbindung. Angezeigt wird der letzte bekannte Stand.</p>
+    }
+  </div>
+  @if (data.selected(); as character) {
+    @if (data.cards(); as cards) {
+      <app-character-view
+        [character]="character"
+        [areas]="data.areas()"
+        [cards]="cards"
+        [hiddenSections]="hiddenSections()"
+        [highlighted]="data.highlighted()"
+      />
+    } @else {
+      <p class="hint">Charakter wird geladen …</p>
+    }
+  } @else if (data.characters()) {
+    <div class="hint">
+      <p>Wähle einen Charakter</p>
+      @if (isNarrow()) {
+        <button type="button" class="button button-primary" (click)="layout.openSideMenu()">
+          Charaktere anzeigen
+        </button>
+      }
+    </div>
+  } @else {
+    <p class="hint">Charaktere werden geladen …</p>
+  }
+</app-feature-page-layout>

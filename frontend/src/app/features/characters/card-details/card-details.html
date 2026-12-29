@@ -1,0 +1,45 @@
+<dialog
+  #dialog
+  aria-labelledby="card-details-name"
+  (click)="closeFromBackdrop($event)"
+  (close)="closed.emit()"
+>
+  <div class="content">
+    <header>
+      <h2 id="card-details-name">{{ card().name }}</h2>
+      <button type="button" class="button" (click)="dialog.close()">Schließen</button>
+    </header>
+    @if (card().typeName) {
+      <p class="type">{{ card().typeName }}</p>
+    }
+    @if (card().frontPicture || card().backPicture) {
+      <div class="pictures">
+        @if (card().frontPicture; as picture) {
+          <img alt="Vorderseite" [src]="picture" />
+        }
+        @if (card().backPicture; as picture) {
+          <img alt="Rückseite" [src]="picture" />
+        }
+      </div>
+    }
+    @if (card().description) {
+      <p class="description">{{ card().description }}</p>
+    }
+    @if (attributes().length > 0) {
+      <h3>Attribute</h3>
+      <ul>
+        @for (attribute of attributes(); track $index) {
+          <li>{{ attribute }}</li>
+        }
+      </ul>
+    }
+    @if (modifiers().length > 0) {
+      <h3>Modifikatoren</h3>
+      <ul>
+        @for (modifier of modifiers(); track $index) {
+          <li>{{ modifier }}</li>
+        }
+      </ul>
+    }
+  </div>
+</dialog>

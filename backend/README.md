@@ -99,6 +99,7 @@ backend/
     character-catalogue-api.test.mjs    Charaktere, Porträts und Leserechte über die API
     character-templates-api.test.mjs    Kopien aus Vorlagen über die API
     openapi-fields.test.mjs     Übersetzung der Feldtypen
+    realtime-api.test.mjs       Live-Ereignisse für Spieler ohne Anmeldung
     request-schema.test.mjs     Prüfung der Eingaben
     route-scanner.test.mjs      Suche nach routerAdd
     template-names.test.mjs     Nummerierung der Kopien

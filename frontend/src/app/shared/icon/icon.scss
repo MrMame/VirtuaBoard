@@ -12,3 +12,11 @@ svg {
   stroke-linejoin: round;
   stroke-width: 2;
 }
+
+// Die Datei dient nur als Schablone, damit das Symbol der Textfarbe folgt.
+.image {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}

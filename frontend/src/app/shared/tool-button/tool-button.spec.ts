@@ -16,7 +16,7 @@ describe('ToolButton', () => {
     used.mockClear();
     fixture = TestBed.createComponent(ToolButton);
     fixture.componentRef.setInput('label', 'Pinsel');
-    fixture.componentRef.setInput('icon', 'brush');
+    fixture.componentRef.setInput('icon', 'menu');
     fixture.componentInstance.used.subscribe(used);
     await fixture.whenStable();
     button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
