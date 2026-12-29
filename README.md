@@ -117,7 +117,7 @@ Die Einstiegsdateien liegen in `.husky/`, die Logik in `scripts/git-hooks/`.
 
 ```
 frontend/            Angular-App
-  src/app/core/      Liste der Feature-Pages, PocketBaseService und weitere zentrale Dienste
+  src/app/core/      Liste der Feature-Pages, PocketBaseClient und weitere zentrale Dienste
   src/app/layout/    App-Navigation
   src/app/shared/    Seitenaufbau und gemeinsame Bedienelemente
   src/app/features/  Feature-Pages

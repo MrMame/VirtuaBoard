@@ -16,7 +16,7 @@ Follow these standards strictly when writing or modifying Angular code. Prioriti
 
 - **Standalone First:** Never create `NgModule`s. All components, directives, and pipes must be standalone (default in Angular 19+, no explicit `standalone: true` needed).
 - **File Naming:** Use `kebab-case` matching the primary TypeScript class name.
-  - Modern Angular (v20+): Omit redundant type suffixes (`user-profile.ts` with `export class UserProfile`, `auth.ts` with `export class AuthService`). _Note: Keep `.component.ts` / `.service.ts` if the existing codebase enforces suffixes._
+  - Modern Angular (v20+): Never use type suffixes in file or class names (`user-profile.ts` with `export class UserProfile`, `auth.ts` with `export class Auth`). If a name would clash, choose a more precise one (`PocketBaseClient` instead of `PocketBase` from the SDK).
   - Tests: `<name>.spec.ts` colocated next to the source file.
 - **One Concept Per File:** Keep components, services, and interfaces in dedicated files. Never prefix interfaces with `I` (use `User`, not `IUser`).
 - **Folder Structure:** Organize by feature (`src/app/features/<feature>/`), shared UI (`src/app/shared/`), and singletons (`src/app/core/`). Keep folder nesting ≤ 3 levels deep.
