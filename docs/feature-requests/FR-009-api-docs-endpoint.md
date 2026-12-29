@@ -36,13 +36,20 @@ KI-Assistenten.
 - Aus den Zugriffsregeln geht hervor, ob ein Endpunkt offen ist, eine Anmeldung braucht oder nur
   Superusern offensteht.
 - Formate, die nur ein Hook prüft (`attributes` und `attributes_modifiers` in `card_catalogue`), werden
-  durch ein Schema ergänzt.
+  durch ein Schema ergänzt. Der Hook behält seine eigene Prüfung in `lib/card-format.js`; ein Test prüft
+  dieselben Beispiele gegen Hook und Schema.
 
 ### 3. Schema je eigenem Endpunkt
 
 - Jeder eigene Endpunkt hat ein Schema mit Kurzbeschreibung, Eingaben, Rückgabewerten und Fehlern.
 - Der Endpunkt prüft seine Eingaben mit diesem Schema, `/api/docs` liest dasselbe Schema. So können
   Prüfung und Dokumentation nicht auseinanderlaufen.
+- Die Schemas liegen in `backend/pb_hooks/lib/schemas/`, mit Methode und Pfad als Schlüssel (z. B.
+  `POST /api/character-cards/attach`). Die Route steht damit im Hook und im Schema; maßgeblich ist
+  `routerAdd`.
+- Eine eigene kleine Funktion prüft die Eingaben anhand des Schemas, ohne zusätzliche Bibliothek. Sie wird
+  wie die übrige Logik per `require` im Handler geladen. Fachliche Regeln, die die Datenbank brauchen
+  (z. B. „Bereich voll“), bleiben im Code.
 - Umzustellen sind `POST /api/character-cards/attach`, `/detach` und `/move` sowie
   `POST /api/characters/create-from-template`. Verhalten und Fehlermeldungen bleiben gleich.
 - `/api/docs` beschreibt sich auch selbst.
@@ -75,7 +82,9 @@ KI-Assistenten.
 - [ ] Ein OpenAPI-Validator meldet für das Dokument keine Fehler.
 - [ ] Alle eigenen Collections und alle eigenen Endpunkte sind enthalten.
 - [ ] Ein neues Feld einer Collection erscheint beim nächsten Abruf ohne Codeänderung und Neustart.
-- [ ] Ein Test schlägt fehl, wenn ein `routerAdd` kein Schema hat.
+- [ ] Ein Test schlägt fehl, wenn ein `routerAdd` kein Schema oder ein Schema kein `routerAdd` hat.
+- [ ] Ein Test prüft dieselben Beispiele für `attributes` und `attributes_modifiers` gegen Hook und
+      Schema.
 - [ ] Ein Endpunkt ohne Schema erscheint als „nicht dokumentiert“.
 - [ ] API-Tests vergleichen die echten Antworten der eigenen Endpunkte mit ihrem Schema.
 - [ ] Die vorhandenen API-Tests der vier Endpunkte bestehen unverändert.
@@ -96,8 +105,7 @@ KI-Assistenten.
 
 ## Offene Punkte
 
-- **Schema-Prüfung:** PocketBase führt Handler isoliert aus. Bei der Umsetzung klären, wie die Prüfung
-  dort eingebunden wird und ob eigener Code dafür genügt.
+Keine.
 
 ## Nicht Teil dieses Requests
 
@@ -116,3 +124,7 @@ KI-Assistenten.
 - Im Interview verworfen: Pflegeregel nur für Hooks und Migrationen, weil jede Änderung im Backend die
   Prüfung auslösen soll
 - Im Interview verworfen: Regeldatei vorab anlegen, weil es die Schemas noch nicht gibt
+- Verworfen: Route nur im Schema angeben, weil sie dann im Hook nicht direkt zu sehen ist und die Suche
+  nach `routerAdd` sie nicht findet
+- Verworfen: Bibliothek für die Schema-Prüfung (z. B. Ajv), weil wenige Regeln genügen und die
+  Fehlermeldungen gleich bleiben müssen
