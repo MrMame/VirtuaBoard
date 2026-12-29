@@ -25,11 +25,15 @@ npm run dev          # startet PocketBase und Angular zusammen
 
 Danach laufen:
 
-| Dienst           | Adresse                    |
-| ---------------- | -------------------------- |
-| Angular-App      | http://localhost:4200      |
-| PocketBase-API   | http://127.0.0.1:8090/api/ |
-| PocketBase-Admin | http://127.0.0.1:8090/\_/  |
+| Dienst            | Adresse                        |
+| ----------------- | ------------------------------ |
+| Angular-App       | http://localhost:4200          |
+| PocketBase-API    | http://127.0.0.1:8090/api/     |
+| PocketBase-Admin  | http://127.0.0.1:8090/\_/      |
+| API-Dokumentation | http://127.0.0.1:8090/api/docs |
+
+Die API-Dokumentation ist ein OpenAPI-Dokument für Werkzeuge wie Postman oder Swagger UI, siehe
+[backend/docs/api-docs.md](backend/docs/api-docs.md).
 
 ### Erster Start: Admin-Konto anlegen
 
@@ -125,7 +129,8 @@ frontend/            Angular-App
   src/environments/  PocketBase-Adresse für Entwicklung und Produktion
   server/            Webserver, liefert das gebaute Frontend aus (Express)
   e2e/               Browser-Tests (Playwright)
-backend/
+backend/             Übersicht in backend/README.md
+  docs/              Einzelheiten zu Collections und Endpunkten
   pb_migrations/     Datenbankschema als Migrationen (im Git)
   pb_hooks/          serverseitige JS-Hooks (im Git)
   tests/             Tests der Migrationen und Hooks, Anmeldetest

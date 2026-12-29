@@ -72,3 +72,14 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Darstellung bei 1280 und 375 px an Screenshots
   geprüft.
 - **Offen:** nicht geprüft sind andere Browser als Chromium, echte Touch-Geräte und Linux
+
+## 2026-12-29 22:07 – FR-009: API-Dokumentation unter `/api/docs`
+
+- **Umgesetzt:** alle 7 Punkte unter „Anforderungen“
+- **Entscheidungen:** Zugriffsregeln mit Teilzugriff gelten als „ohne Anmeldung eingeschränkt nutzbar“, die
+  Regel steht im Text. 401 und 403 ergeben sich aus `routerAdd`, nicht aus dem Schema. Die Eingabeprüfung lehnt
+  Schemas mit Regeln ab, die sie nicht prüft. `swagger-parser` und `ajv` sind nur Entwicklungsabhängigkeiten.
+  `backend/docs/api-docs.md` kam bei der Planung dazu.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Anmeldung und geschützter Aufruf in Swagger UI mit einer
+  Wegwerf-Datenbank geprüft.
+- **Offen:** nicht geprüft sind Postman und Linux

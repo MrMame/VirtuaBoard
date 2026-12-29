@@ -1,6 +1,6 @@
 # API-Dokumentation unter `/api/docs`
 
-- **Status:** offen
+- **Status:** done (2026-12-29 22:07)
 - **Priorität:** mittel
 - **Reihenfolge:** 8
 - **Erstellt:** 2026-12-29
@@ -20,14 +20,14 @@ KI-Assistenten.
 
 ## Anforderungen
 
-### 1. Endpunkt
+### 1. Endpunkt ✅ done (2026-12-29 22:07)
 
 - `GET /api/docs` liefert ein OpenAPI-3.0-Dokument als JSON, ohne Anmeldung.
 - Der Endpunkt hat eine eigene Hook-Datei in `backend/pb_hooks/`, die Logik liegt in
   `backend/pb_hooks/lib/`.
 - Das Dokument entsteht bei jedem Abruf neu.
 
-### 2. Collections
+### 2. Collections ✅ done (2026-12-29 22:07)
 
 - Beschrieben sind die Datensatz-Endpunkte (auflisten, lesen, anlegen, ändern, löschen) aller eigenen
   Collections und von `users`, automatisch aus den Definitionen in PocketBase.
@@ -39,7 +39,7 @@ KI-Assistenten.
   durch ein Schema ergänzt. Der Hook behält seine eigene Prüfung in `lib/card-format.js`; ein Test prüft
   dieselben Beispiele gegen Hook und Schema.
 
-### 3. Schema je eigenem Endpunkt
+### 3. Schema je eigenem Endpunkt ✅ done (2026-12-29 22:07)
 
 - Jeder eigene Endpunkt hat ein Schema mit Kurzbeschreibung, Eingaben, Rückgabewerten und Fehlern.
 - Der Endpunkt prüft seine Eingaben mit diesem Schema, `/api/docs` liest dasselbe Schema. So können
@@ -54,19 +54,19 @@ KI-Assistenten.
   `POST /api/characters/create-from-template`. Verhalten und Fehlermeldungen bleiben gleich.
 - `/api/docs` beschreibt sich auch selbst.
 
-### 4. Eigene Endpunkte automatisch finden
+### 4. Eigene Endpunkte automatisch finden ✅ done (2026-12-29 22:07)
 
 - Methode, Pfad und Anmeldepflicht werden bei jedem Abruf aus den `routerAdd(…)`-Aufrufen der
   Hook-Dateien ermittelt.
 - Ein Endpunkt ohne Schema erscheint mit dem Hinweis „nicht dokumentiert“.
 
-### 5. Anmeldung und Dateien
+### 5. Anmeldung und Dateien ✅ done (2026-12-29 22:07)
 
 - Beschrieben sind die Anmeldung und Token-Erneuerung für `users` sowie der Abruf von Dateien.
 - Das Token im `Authorization`-Header ist als Sicherheitsschema beschrieben, damit geschützte Aufrufe aus
   Werkzeugen gelingen.
 
-### 6. Regel zur Pflege der Dokumentation
+### 6. Regel zur Pflege der Dokumentation ✅ done (2026-12-29 22:07)
 
 - Neue Regeldatei `.claude/rules/coding-styles/code-style-pocketbase-hook.project.md`. Sie gilt für
   alle Dateien im Backend (`paths`: `backend/**`).
@@ -76,7 +76,7 @@ KI-Assistenten.
 - Die Regel nennt den Ablageort der Schemas und wird deshalb nach den Punkten 1 bis 5 angelegt.
 - Die Datei in die Tabelle der `*.project.md` in `.claude/README.md` (Schritt 7) aufnehmen.
 
-### 7. Übersicht in `backend/README.md`
+### 7. Übersicht in `backend/README.md` ✅ done (2026-12-29 22:07)
 
 - Neue Datei `backend/README.md`. Sie beschreibt kurz und übersichtlich, was im Backend aktuell umgesetzt
   ist, und verweist für Einzelheiten auf `backend/docs/`.
@@ -91,23 +91,23 @@ KI-Assistenten.
 
 ## Akzeptanzkriterien
 
-- [ ] `GET /api/docs` antwortet ohne Anmeldung mit Status 200 und JSON.
-- [ ] Ein OpenAPI-Validator meldet für das Dokument keine Fehler.
-- [ ] Alle eigenen Collections und alle eigenen Endpunkte sind enthalten.
-- [ ] Ein neues Feld einer Collection erscheint beim nächsten Abruf ohne Codeänderung und Neustart.
-- [ ] Ein Test schlägt fehl, wenn ein `routerAdd` kein Schema oder ein Schema kein `routerAdd` hat.
-- [ ] Ein Test prüft dieselben Beispiele für `attributes` und `attributes_modifiers` gegen Hook und
-      Schema.
-- [ ] Ein Endpunkt ohne Schema erscheint als „nicht dokumentiert“.
-- [ ] API-Tests vergleichen die echten Antworten der eigenen Endpunkte mit ihrem Schema.
-- [ ] Die vorhandenen API-Tests der vier Endpunkte bestehen unverändert.
-- [ ] In Swagger UI oder Postman gelingen die Anmeldung und danach ein geschützter Aufruf.
-- [ ] Die Regeldatei gilt für alle Dateien unter `backend/` und nennt Schemas, `backend/docs/`, API-Tests
-      und den Hinweis im Abschlussbericht.
-- [ ] `.claude/README.md` führt die Regeldatei auf.
-- [ ] `backend/README.md` beschreibt die aktuelle Umsetzung und erklärt jede versionierte Datei im Backend
-      (außer `.gitkeep`).
-- [ ] Die Regeldatei verlangt, `backend/README.md` bei relevanten Änderungen mitzupflegen.
+- [x] `GET /api/docs` antwortet ohne Anmeldung mit Status 200 und JSON. (done 2026-12-29 22:07)
+- [x] Ein OpenAPI-Validator meldet für das Dokument keine Fehler. (done 2026-12-29 22:07)
+- [x] Alle eigenen Collections und alle eigenen Endpunkte sind enthalten. (done 2026-12-29 22:07)
+- [x] Ein neues Feld einer Collection erscheint beim nächsten Abruf ohne Codeänderung und Neustart. (done 2026-12-29 22:07)
+- [x] Ein Test schlägt fehl, wenn ein `routerAdd` kein Schema oder ein Schema kein `routerAdd` hat. (done 2026-12-29 22:07)
+- [x] Ein Test prüft dieselben Beispiele für `attributes` und `attributes_modifiers` gegen Hook und
+      Schema. (done 2026-12-29 22:07)
+- [x] Ein Endpunkt ohne Schema erscheint als „nicht dokumentiert“. (done 2026-12-29 22:07)
+- [x] API-Tests vergleichen die echten Antworten der eigenen Endpunkte mit ihrem Schema. (done 2026-12-29 22:07)
+- [x] Die vorhandenen API-Tests der vier Endpunkte bestehen unverändert. (done 2026-12-29 22:07)
+- [x] In Swagger UI oder Postman gelingen die Anmeldung und danach ein geschützter Aufruf. (done 2026-12-29 22:07)
+- [x] Die Regeldatei gilt für alle Dateien unter `backend/` und nennt Schemas, `backend/docs/`, API-Tests
+      und den Hinweis im Abschlussbericht. (done 2026-12-29 22:07)
+- [x] `.claude/README.md` führt die Regeldatei auf. (done 2026-12-29 22:07)
+- [x] `backend/README.md` beschreibt die aktuelle Umsetzung und erklärt jede versionierte Datei im Backend
+      (außer `.gitkeep`). (done 2026-12-29 22:07)
+- [x] Die Regeldatei verlangt, `backend/README.md` bei relevanten Änderungen mitzupflegen. (done 2026-12-29 22:07)
 
 ## Annahmen
 

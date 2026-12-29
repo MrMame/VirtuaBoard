@@ -2,6 +2,8 @@
 // gleichzeitige Aufrufe keine Nummer doppelt vergeben und bei Fehlern nichts zurückbleibt. Slots und
 // Kartentyp prüft der Hook in character_cards.pb.js beim Speichern der Zuordnungen.
 
+const { readBody } = require(`${__hooks}/lib/request-schema.js`);
+const { endpoints } = require(`${__hooks}/lib/schemas/characters.js`);
 const { nextCopyName } = require(`${__hooks}/lib/template-names.js`);
 
 module.exports = { createFromTemplate };
@@ -18,14 +20,12 @@ function createFromTemplate(app, body) {
   return copy;
 }
 
-function readRequest({ template, name = "" }) {
-  if (typeof template !== "string" || template === "") {
-    throw new BadRequestError("„template“ fehlt oder ist kein Text.");
-  }
-  if (typeof name !== "string") {
-    throw new BadRequestError("„name“ ist kein Text.");
-  }
-  return { template, name };
+function readRequest(body) {
+  const { requestBody } =
+    endpoints["POST /api/characters/create-from-template"];
+  const { error, values } = readBody(requestBody, body);
+  if (error) throw new BadRequestError(error);
+  return values;
 }
 
 function requireTemplate(app, id) {

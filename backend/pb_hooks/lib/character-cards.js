@@ -3,14 +3,17 @@
 // Hook in character_cards.pb.js bei jedem Speichern aufruft.
 
 const { findAreaError } = require(`${__hooks}/lib/card-area-rules.js`);
+const { readBody } = require(`${__hooks}/lib/request-schema.js`);
+const { endpoints } = require(`${__hooks}/lib/schemas/character-cards.js`);
 
 module.exports = { attachCard, detachCard, moveCard, checkArea };
 
 // Liefert den gespeicherten Datensatz.
 function attachCard(app, body) {
-  const { character, card, equipment_area, quantity } = readRequest(body, [
-    "equipment_area",
-  ]);
+  const { character, card, equipment_area, quantity } = readRequest(
+    body,
+    "POST /api/character-cards/attach",
+  );
   let record;
   app.runInTransaction((txApp) => {
     requireArea(txApp, "equipment_area", equipment_area);
@@ -21,9 +24,10 @@ function attachCard(app, body) {
 
 // Liefert den geänderten Datensatz oder null, wenn er gelöscht wurde.
 function detachCard(app, body) {
-  const { character, card, equipment_area, quantity } = readRequest(body, [
-    "equipment_area",
-  ]);
+  const { character, card, equipment_area, quantity } = readRequest(
+    body,
+    "POST /api/character-cards/detach",
+  );
   let record;
   app.runInTransaction((txApp) => {
     requireArea(txApp, "equipment_area", equipment_area);
@@ -35,7 +39,7 @@ function detachCard(app, body) {
 
 // Liefert den Datensatz im Zielbereich.
 function moveCard(app, body) {
-  const request = readRequest(body, ["from_area", "to_area"]);
+  const request = readRequest(body, "POST /api/character-cards/move");
   const { character, card, from_area, to_area, quantity } = request;
   if (from_area === to_area) {
     throw new BadRequestError("„from_area“ und „to_area“ sind gleich.");
@@ -91,20 +95,10 @@ function checkArea(app, record) {
   }
 }
 
-function readRequest(body, areaFields) {
-  const { quantity = 1 } = body;
-  const request = { quantity };
-  for (const field of ["character", "card", ...areaFields]) {
-    const value = body[field];
-    if (typeof value !== "string" || value === "") {
-      throw new BadRequestError(`„${field}“ fehlt oder ist kein Text.`);
-    }
-    request[field] = value;
-  }
-  if (!Number.isSafeInteger(quantity) || quantity < 1) {
-    throw new BadRequestError("„quantity“ muss eine ganze Zahl ab 1 sein.");
-  }
-  return request;
+function readRequest(body, endpoint) {
+  const { error, values } = readBody(endpoints[endpoint].requestBody, body);
+  if (error) throw new BadRequestError(error);
+  return values;
 }
 
 function requireArea(app, field, id) {

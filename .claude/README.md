@@ -110,6 +110,7 @@ ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
    | `skills/implement-feature/verifikation-sonderfaelle.project.md` | Vorlage `verifikation-sonderfaelle.template.md`   |
    | `rules/coding-styles/code-style-angular.project.md`             | Pfad unter `paths` anpassen; ohne Angular löschen |
    | `rules/coding-styles/code-style-comments.project.md`            | Genannte Ordner anpassen                          |
+   | `rules/coding-styles/code-style-pocketbase-hook.project.md`     | Ohne PocketBase löschen                           |
 
 8. **Weitere Dateien anpassen:**
    - `settings.json` → `permissions.allow`: `npx ng *` und `ng *` sind nur für

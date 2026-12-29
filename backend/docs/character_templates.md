@@ -19,7 +19,8 @@ auch nicht mit `is_visible = true`.
 | 401 / 403 | nicht angemeldet / keine Berechtigung                                                                                                               |
 | 404       | Vorlage unbekannt                                                                                                                                   |
 
-Schlägt das Kopieren fehl, bleibt nichts zurück.
+Schlägt das Kopieren fehl, bleibt nichts zurück. Die Eingaben prüft das Schema in
+`backend/pb_hooks/lib/schemas/characters.js`, siehe [api-docs.md](api-docs.md).
 
 ## Name
 

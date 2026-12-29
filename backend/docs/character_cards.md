@@ -71,7 +71,8 @@ oder ein Superuser, sonst antworten sie mit 401 oder 403.
 }
 ```
 
-`quantity` ist optional, ohne Angabe gilt 1.
+`quantity` ist optional, ohne Angabe gilt 1. Die Eingaben prüft das Schema in
+`backend/pb_hooks/lib/schemas/character-cards.js`, siehe [api-docs.md](api-docs.md).
 
 Verschieben gilt als neues Anlegen: Am Ziel entsteht ein Datensatz mit neuem `created`. Liegt die Karte dort
 schon, steigt `quantity` und `created` bleibt. Wird das Verschieben abgelehnt, ändert sich nichts.

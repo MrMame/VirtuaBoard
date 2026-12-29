@@ -80,3 +80,6 @@ nicht gespeichert, die Meldung nennt das Feld und den Eintrag.
 - Leere Felder und leere Listen sind erlaubt.
 - Unbekannte Schlüssel in einem Eintrag sind erlaubt und werden nicht gemeldet.
 - `tags` wird nicht geprüft.
+
+Für `/api/docs` steht dasselbe Format als Schema in `backend/pb_hooks/lib/schemas/card-catalogue.js`. Beide
+zusammen ändern, siehe [api-docs.md](api-docs.md).
