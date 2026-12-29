@@ -13,11 +13,7 @@ import { IconName } from '../../shared/icon/icon-paths';
 import { MenuSection } from '../../shared/menu-section/menu-section';
 import { ToolButton } from '../../shared/tool-button/tool-button';
 import { ToolGroup } from '../../shared/tool-group/tool-group';
-
-interface DemoTool {
-  readonly icon: IconName;
-  readonly label: string;
-}
+import { DemoTool } from './demo-tool';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,

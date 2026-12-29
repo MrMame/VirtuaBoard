@@ -20,6 +20,7 @@ Follow these standards strictly when writing or modifying Angular code. Prioriti
   - Tests: `<name>.spec.ts` colocated next to the source file.
 - **One Concept Per File:** Keep components, services, and interfaces in dedicated files. Never prefix interfaces with `I` (use `User`, not `IUser`).
 - **Folder Structure:** Organize by feature (`src/app/features/<feature>/`), shared UI (`src/app/shared/`), and singletons (`src/app/core/`). Keep folder nesting ≤ 3 levels deep, counted from `src/app/`.
+  - Components used only by the root component `app.ts` (e.g. the navigation) live directly in `src/app/<component>/`.
   - Components used by only one feature live in that feature's folder, each in its own subfolder (`features/<feature>/<component>/`). No `shared/` folder inside a feature.
   - Move a component to `src/app/shared/` only once a second feature needs it, or if it is meant for all pages from the start (e.g. the page layout).
   - Features never import from other features.

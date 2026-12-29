@@ -17,10 +17,10 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { Auth } from '../../core/auth';
-import { FeaturePage } from '../../core/feature-page';
-import { FEATURE_PAGES } from '../../core/feature-pages';
-import { Icon } from '../../shared/icon/icon';
+import { Auth } from '../core/auth';
+import { FeaturePage } from '../core/feature-page';
+import { FEATURE_PAGES } from '../core/feature-pages';
+import { Icon } from '../shared/icon/icon';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,

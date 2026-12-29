@@ -7,10 +7,10 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { createRoutes } from '../../app.routes';
-import { Auth } from '../../core/auth';
-import { FeaturePage } from '../../core/feature-page';
-import { FEATURE_PAGES } from '../../core/feature-pages';
+import { createRoutes } from '../app.routes';
+import { Auth } from '../core/auth';
+import { FeaturePage } from '../core/feature-page';
+import { FEATURE_PAGES } from '../core/feature-pages';
 import { AppNavigation } from './app-navigation';
 
 @Component({ template: '' })
