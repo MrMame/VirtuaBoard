@@ -44,36 +44,73 @@ test.describe('breiter Bildschirm', () => {
     expect(values.top).toBeGreaterThanOrEqual(portrait.bottom);
     expect(values.left).toBeCloseTo(portrait.left, 0);
     expect(values.width).toBeCloseTo(portrait.width, 0);
-    expect(areas.Eigenschaften.left).toBeGreaterThanOrEqual(portrait.right);
-    expect(areas['Linke Hand'].left).toBeGreaterThanOrEqual(areas.Eigenschaften.right);
+    expect(portrait.left).toBeGreaterThanOrEqual(areas.Eigenschaften.right);
+    expect(areas['Linke Hand'].left).toBeGreaterThanOrEqual(portrait.right);
     expect(areas.Kleidung.left).toBeGreaterThanOrEqual(areas['Linke Hand'].right);
     expect(areas['Rechte Hand'].left).toBeGreaterThanOrEqual(areas.Kleidung.right);
     expect(areas.Rucksack.left).toBeGreaterThanOrEqual(areas['Rechte Hand'].right);
     expect(areas.Rucksack.right).toBeLessThanOrEqual(main.right);
+    // Das Kreuz steht linksbündig, der Rucksack füllt den Rest: überall nur der normale Abstand.
+    const gap = portrait.left - areas.Eigenschaften.right;
+    expect(areas['Linke Hand'].left - portrait.right).toBeCloseTo(gap, 0);
+    expect(areas.Rucksack.left - areas['Rechte Hand'].right).toBeCloseTo(gap, 0);
 
     expectCross(areas);
     for (const side of [values, areas.Eigenschaften, areas.Rucksack]) {
-      expect(side.bottom).toBeCloseTo(areas.Schuhe.bottom, 0);
+      expect(side.bottom).toBeGreaterThanOrEqual(areas.Schuhe.bottom - 0.5);
+      expect(areas.Gürtel.top - side.bottom).toBeCloseTo(gap, 0);
     }
     for (const side of [portrait, areas.Eigenschaften, areas.Rucksack]) {
       expect(side.top).toBeCloseTo(areas.Kopf.top, 0);
     }
 
     expect(areas.Gürtel.top).toBeGreaterThanOrEqual(areas.Schuhe.bottom);
-    expect(areas.Gürtel.left).toBeCloseTo(portrait.left, 0);
+    expect(areas.Gürtel.left).toBeCloseTo(areas.Eigenschaften.left, 0);
     expect(areas.Gürtel.right).toBeCloseTo(areas.Rucksack.right, 0);
     expect(areas.Umhang.top).toBeGreaterThanOrEqual(areas.Gürtel.bottom);
     expect(areas.Ringe.top).toBeGreaterThanOrEqual(areas.Umhang.bottom);
     expect(findOverlaps({ Porträt: portrait, Werte: values, ...areas })).toEqual([]);
 
     const backpackCards = page.getByRole('group', { name: 'Rucksack' }).locator('app-card-tile');
-    const lefts = await backpackCards.evaluateAll((all) =>
-      all.map((card) => card.getBoundingClientRect().left),
-    );
+    const lefts = await leftEdges(backpackCards);
     expect(lefts[1]).toBeGreaterThan(lefts[0]);
     expect(lefts[2]).toBe(lefts[0]);
     expect(await background(page, 'Rucksack')).not.toBe(await background(page, 'Gürtel'));
     expect(await horizontalOverflow(page)).toBe(0);
+
+    // Mit mehr Platz bekommt der Rucksack eine weitere Kartenspalte.
+    await toggle(page, 'Eigenschaften');
+    await expect(page.getByRole('group', { name: 'Eigenschaften' })).toHaveCount(0);
+    const widerLefts = await leftEdges(backpackCards);
+    expect(widerLefts[2]).toBeGreaterThan(widerLefts[1]);
+  });
+
+  test('füllt die Höhe bis zum unteren Rand und macht dem Gürtel Platz', async ({ page }) => {
+    await openCharacter(page);
+    await toggle(page, 'Eigenschaften');
+    const properties = page.getByRole('group', { name: 'Eigenschaften' });
+    const belt = page.getByRole('group', { name: 'Gürtel' });
+    const columns = [properties, page.locator('app-final-values')];
+    const padding = 16;
+    const gap = 12;
+    const bottom = (await box(page.locator('main'))).bottom - padding;
+
+    await expect(properties).toBeVisible();
+    const beltBox = await box(belt);
+    expect(beltBox.bottom).toBeCloseTo(bottom, 0);
+    for (const column of columns) {
+      expect((await box(column)).bottom).toBeCloseTo(beltBox.top - gap, 0);
+    }
+
+    await toggle(page, 'Gürtel');
+    await expect(belt).toHaveCount(0);
+    for (const column of columns) expect((await box(column)).bottom).toBeCloseTo(bottom, 0);
+    expect(await mainVerticalOverflow(page)).toBe(0);
+
+    await toggle(page, 'Gürtel');
+    await expect(belt).toBeVisible();
+    expect(await box(belt)).toEqual(beltBox);
+    expect(await mainVerticalOverflow(page)).toBe(0);
   });
 
   test('beginnt die Karten der mittleren Reihe auch bei umbrechender Beschriftung gleich hoch', async ({
@@ -145,7 +182,8 @@ test.describe('breiter Bildschirm', () => {
     await expect(page.getByRole('group', { name: 'Eigenschaften' })).toBeVisible();
     const allParts = await listParts(parts);
     expect(allParts).toHaveLength(10);
-    const fullWidth = await bodyWidth(page);
+    const backpack = page.getByRole('group', { name: 'Rucksack' });
+    const { width: backpackWidth } = await box(backpack);
     for (const [name, hidden] of [
       ['Porträt und Werte', ['div', 'app-final-values']],
       ['Eigenschaften', ['Eigenschaften']],
@@ -157,7 +195,9 @@ test.describe('breiter Bildschirm', () => {
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'false');
       expect(await listParts(parts)).toEqual(allParts.filter((part) => !hidden.includes(part)));
-      if (name !== 'Gürtel') expect(await bodyWidth(page)).toBeGreaterThan(fullWidth);
+      if (['Porträt und Werte', 'Eigenschaften'].includes(name)) {
+        expect((await box(backpack)).width).toBeGreaterThan(backpackWidth);
+      }
       await button.click();
       await expect(parts).toHaveCount(allParts.length);
     }
@@ -322,7 +362,7 @@ test.describe('Live-Aktualisierung', () => {
     await expect(lit).toHaveCount(0);
     pocketbase.attach('Wunde', 'Eigenschaften');
     await pocketbase.notify('character_cards');
-    await expect(lit).toHaveText([/Leben\s*9/, 'Wunde']);
+    await expect(lit).toHaveText(['Wunde', /Leben\s*9/]);
     const wound = page.getByRole('button', { name: 'Wunde' });
     const picture = wound.locator('img');
     await expect.poll(() => picture.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
@@ -330,7 +370,7 @@ test.describe('Live-Aktualisierung', () => {
 
     pocketbase.attach('Wunde', 'Eigenschaften');
     await pocketbase.notify('character_cards');
-    await expect(lit).toHaveText([/Leben\s*8/, /Wunde\s*×2/]);
+    await expect(lit).toHaveText([/Wunde\s*×2/, /Leben\s*8/]);
   });
 
   test('ändert Endwerte auch bei ausgeblendeten Eigenschaften', async ({ page, pocketbase }) => {
@@ -420,10 +460,10 @@ test.describe('schmaler Bildschirm', () => {
     const boxes = [
       await box(page.getByRole('heading', { name: 'Zwerg', exact: true })),
       await box(page.locator('.portrait')),
+      areas.Eigenschaften,
       await box(page.locator('app-final-values')),
       await box(page.locator('.body')),
       areas.Gürtel,
-      areas.Eigenschaften,
       areas.Rucksack,
       areas.Umhang,
     ];
@@ -431,6 +471,11 @@ test.describe('schmaler Bildschirm', () => {
       expect(boxes[index].top).toBeGreaterThanOrEqual(boxes[index - 1].bottom);
     }
     expectCross(areas);
+    // Das Kreuz steht mittig: links und rechts bleibt gleich viel Platz.
+    const body = await box(page.locator('.body'));
+    const freeLeft = areas['Linke Hand'].left - body.left;
+    expect(freeLeft).toBeGreaterThan(0);
+    expect(body.right - areas['Rechte Hand'].right).toBeCloseTo(freeLeft, 0);
     expect(boxes[1].height).toBeLessThanOrEqual(160);
     const values = page.locator('app-final-values dl');
     expect(await values.evaluate((list) => list.scrollHeight - list.clientHeight)).toBe(0);
@@ -504,8 +549,12 @@ function mainOverflow(page) {
   return page.locator('main').evaluate((element) => element.scrollWidth - element.clientWidth);
 }
 
-function bodyWidth(page) {
-  return page.locator('.body').evaluate((element) => element.clientWidth);
+function mainVerticalOverflow(page) {
+  return page.locator('main').evaluate((element) => element.scrollHeight - element.clientHeight);
+}
+
+function leftEdges(elements) {
+  return elements.evaluateAll((all) => all.map((element) => element.getBoundingClientRect().left));
 }
 
 function iconAndTextColor(button) {

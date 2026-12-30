@@ -1,6 +1,14 @@
 <div class="layout">
   <h2>{{ character().name }}</h2>
   <div class="upper">
+    @if (properties(); as view) {
+      <app-card-area
+        class="properties"
+        [view]="view"
+        [highlighted]="highlighted()"
+        (opened)="showDetails($event)"
+      />
+    }
     @if (!hiddenSections().has('profile')) {
       <div class="profile">
         <div class="portrait">
@@ -10,14 +18,6 @@
         </div>
         <app-final-values [attributes]="attributes()" [highlighted]="highlighted()" />
       </div>
-    }
-    @if (properties(); as view) {
-      <app-card-area
-        class="properties"
-        [view]="view"
-        [highlighted]="highlighted()"
-        (opened)="showDetails($event)"
-      />
     }
     <div class="body">
       @for (view of bodyAreas(); track view.id) {

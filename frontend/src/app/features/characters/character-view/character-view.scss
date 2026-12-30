@@ -7,9 +7,12 @@
   --body-area-width: calc(var(--card-width) + 1rem + 2px);
   --scrollbar-width: 1rem;
 
-  display: block;
+  display: flex;
+  flex-direction: column;
   // Reicht die Breite nicht, wächst alles gemeinsam und der Anzeigebereich scrollt waagerecht.
   min-width: min-content;
+  // Füllt den Anzeigebereich bis zum unteren Rand.
+  min-height: 100%;
   padding: 1rem;
 }
 
@@ -17,6 +20,7 @@
   --area-max-height: 38rem;
 
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
   gap: var(--gap);
 }
@@ -28,14 +32,16 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+// Nimmt die Höhe ein, die Gürtel und übrige Bereiche darunter frei lassen.
 // Die Mindesthöhe hält die Seitenspalten lesbar, wenn Körperbereiche fehlen.
 .upper {
   display: flex;
+  flex: 1 0 auto;
   gap: var(--gap);
   min-height: 28rem;
 }
 
-// Nur das Kreuz bestimmt die Höhe. Die Spalten daneben füllen sie aus und scrollen in sich.
+// Ihr Inhalt bestimmt die Höhe nicht mit: Die Spalten füllen die Zeile aus und scrollen in sich.
 .profile,
 .properties,
 .backpack {
@@ -59,8 +65,9 @@ h2 {
 }
 
 .backpack {
-  --area-columns: 2;
+  --area-columns: auto-fill;
 
+  flex: 1 0 auto;
   width: calc(var(--body-area-width) + var(--card-width) + 0.5rem + var(--scrollbar-width));
   background: var(--color-backpack);
 }
@@ -91,10 +98,10 @@ app-final-values {
 // Die Spalten bleiben auch ohne Hände frei, damit das Kreuz nicht springt.
 .body {
   display: grid;
-  flex: 1 0 auto;
+  flex: none;
   grid-template: repeat(4, auto) / repeat(3, var(--body-area-width));
   align-content: start;
-  justify-content: center;
+  justify-content: left;
   column-gap: var(--gap);
 }
 
@@ -135,6 +142,7 @@ app-final-values {
 
 @include narrow {
   :host {
+    min-height: 0;
     padding: 0.75rem;
   }
 
@@ -142,13 +150,14 @@ app-final-values {
     --area-max-height: 22rem;
   }
 
-  // Löst die Zeile auf, damit der Gürtel vor „Eigenschaften“ und „Rucksack“ stehen kann.
-  .upper {
+  // Löst Zeile und linke Spalte auf, damit „Eigenschaften“ zwischen Porträt und Werten
+  // und der Gürtel vor „Rucksack“ stehen kann.
+  .upper,
+  .profile {
     display: contents;
   }
 
   // Untereinander bestimmt der Inhalt die Höhe.
-  .profile,
   .properties,
   .backpack {
     width: auto;
@@ -162,31 +171,33 @@ app-final-values {
   }
 
   .portrait {
+    order: 1;
     align-self: center;
     width: 10rem;
   }
 
-  .profile {
-    order: 1;
-  }
-
-  .body {
+  .properties {
     order: 2;
   }
 
-  .belt {
+  app-final-values {
     order: 3;
   }
 
-  .properties {
+  .body {
     order: 4;
+    justify-content: center;
   }
 
-  .backpack {
+  .belt {
     order: 5;
   }
 
-  .other {
+  .backpack {
     order: 6;
+  }
+
+  .other {
+    order: 7;
   }
 }
