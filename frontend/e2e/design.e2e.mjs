@@ -11,7 +11,8 @@ import { expect, test } from './fake-pocketbase.mjs';
 const APP_DIR = join(import.meta.dirname, '..', 'src', 'app');
 const COLOR_VALUE = /#[0-9a-f]{3,8}\b(?=\s*[;,)'"])|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
 
-// [Vordergrund, Hintergrund, Mindestkontrast] für alle verwendeten Farbpaare
+// [Vordergrund, Hintergrund, Mindestkontrast] für alle verwendeten Farbpaare. Nicht dabei sind
+// --color-border und --color-navigation-border: Sie sind rein dekorativ.
 const COLOR_PAIRS = [
   ['text', 'background', 7],
   ['text', 'surface', 7],
@@ -21,18 +22,18 @@ const COLOR_PAIRS = [
   ['text-muted', 'control', 7],
   ['accent', 'surface', 7],
   ['on-accent', 'accent', 7],
-  ['border', 'background', 3],
-  ['border', 'surface', 3],
-  ['border', 'control', 3],
+  ['outline', 'background', 3],
+  ['outline', 'surface', 3],
+  ['outline', 'control', 3],
   ['accent', 'background', 3],
   ['accent', 'control', 3],
   ['text', 'leather', 7],
   ['text-muted', 'leather', 7],
-  ['border', 'leather', 3],
+  ['outline', 'leather', 3],
   ['accent', 'leather', 3],
   ['text', 'body-area', 7],
   ['text-muted', 'body-area', 7],
-  ['border', 'body-area', 3],
+  ['outline', 'body-area', 3],
   ['accent', 'body-area', 3],
   ['highlight', 'body-area', 3],
   ['highlight', 'surface', 3],
@@ -149,6 +150,24 @@ for (const [area, file] of [
     }
   });
 }
+
+test('Knöpfe, freie Slots, Symbole und Griffe nutzen die erkennbare Farbe', async ({ page }) => {
+  await openCharacter(page);
+  // Ausgeblendet, damit der Knopf „Gürtel“ nicht aktiv ist
+  await page.locator('.toolbar').getByRole('button', { name: 'Gürtel' }).click();
+  await page.mouse.move(0, 0);
+  const outline = await readColor(page, 'outline');
+  for (const [selector, property] of [
+    ['.toolbar [aria-pressed=false]', 'borderTopColor'],
+    ['.body .empty-slot', 'borderTopColor'],
+    ['.body .empty-slot app-icon', 'color'],
+    ['.grip', 'backgroundColor'],
+  ]) {
+    const element = page.locator(selector).first();
+    const color = await element.evaluate((node, name) => getComputedStyle(node)[name], property);
+    expect(parseRgb(color), selector).toEqual(outline);
+  }
+});
 
 test('Farbwerte stehen nur in styles.scss', () => {
   const files = readdirSync(APP_DIR, { recursive: true }).filter((file) =>

@@ -5,7 +5,12 @@
   --color-background: #14100d;
   --color-surface: #211b16;
   --color-control: #30271f;
-  --color-border: #94816c;
+  // Rahmen und Trennlinien der Flächen, rein dekorativ
+  --color-border: #000000;
+  // Trennlinie unter der App-Navigation, rein dekorativ
+  --color-navigation-border: #373737;
+  // Was erkennbar sein muss: Knöpfe, Eingabefelder, freie Slots samt Symbol, Griffe, Bildlaufleisten
+  --color-outline: #7f7f7f;
   --color-text: #f7f0e6;
   --color-text-muted: #cbbba6;
   // Heller, für gedämpften Text direkt auf einem Hintergrundbild
@@ -25,7 +30,7 @@
   --shadow: 0 0.25rem 0.875rem 0.125rem rgb(0 0 0 / 80%);
 
   color-scheme: dark;
-  scrollbar-color: var(--color-border) var(--color-surface);
+  scrollbar-color: var(--color-outline) var(--color-surface);
 }
 
 *,
@@ -63,7 +68,7 @@ router-outlet + * {
   min-width: var(--target-size);
   min-height: var(--target-size);
   padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius);
   background: var(--color-control);
   color: var(--color-text);
@@ -98,7 +103,7 @@ router-outlet + * {
     width: 100%;
     min-height: var(--target-size);
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-outline);
     border-radius: var(--radius);
     background: var(--color-control);
     color: var(--color-text);

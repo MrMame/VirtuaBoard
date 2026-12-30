@@ -15,7 +15,7 @@ header {
   gap: 1.5rem;
   min-height: 3.25rem;
   padding: 0 1rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-navigation-border);
 }
 
 .brand {
@@ -103,7 +103,7 @@ a {
     inset: 100% 0 auto;
     display: none;
     max-height: calc(100dvh - 100%);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-navigation-border);
     overflow: auto;
 
     &.open {
