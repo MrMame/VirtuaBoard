@@ -1,0 +1,13 @@
+// Fläche der App-Leisten: Holzmaserung im Farbton von --color-surface.
+// luminosity übernimmt vom Bild nur die Helligkeit, die Farbe kommt aus --color-surface.
+// Text direkt darauf muss auch auf den hellsten Stellen lesbar sein, geprüft in design.e2e.mjs.
+// $image: Kachel aus public/images/, senkrecht gemasert oder als „-horizontal“ um 90° gedreht.
+@mixin wood-surface($image: 'Nahtloser-Holz-Boden.jpg') {
+  // Mehr Prozent heißt dunkler. Bei 30 % entspricht der Durchschnitt --color-surface.
+  --shade: color-mix(in srgb, var(--color-background) 30%, transparent);
+  --color-text-muted: var(--color-text-muted-on-image);
+
+  background-color: var(--color-surface);
+  background-image: linear-gradient(var(--shade), var(--shade)), url('/images/#{$image}');
+  background-blend-mode: normal, luminosity;
+}

@@ -32,6 +32,16 @@ describe('SideMenuStorage', () => {
     expect(storage.isExpanded('karten')).toBe(false);
   });
 
+  it('merkt sich die Breite und vergisst sie beim Zurücksetzen', () => {
+    expect(storage.loadWidth()).toBeUndefined();
+    storage.saveWidth(320);
+    expect(storage.loadWidth()).toBe(320);
+    storage.saveWidth(undefined);
+    expect(storage.loadWidth()).toBeUndefined();
+    localStorage.setItem('virtuaboard.side-menu-width', 'breit');
+    expect(storage.loadWidth()).toBeUndefined();
+  });
+
   it('kommt mit gesperrtem Speicher zurecht', () => {
     const blocked = () => {
       throw new DOMException('gesperrt', 'SecurityError');
@@ -40,5 +50,7 @@ describe('SideMenuStorage', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
     expect(() => storage.save('demo', false)).not.toThrow();
     expect(storage.isExpanded('demo')).toBe(true);
+    expect(() => storage.saveWidth(320)).not.toThrow();
+    expect(storage.loadWidth()).toBeUndefined();
   });
 });

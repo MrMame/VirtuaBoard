@@ -26,10 +26,23 @@
 }
 
 h2 {
+  align-self: flex-start;
   margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   font-size: 1.75rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+// Hebt die Bereiche von der Arbeitsfläche ab.
+h2,
+.portrait,
+app-final-values,
+app-card-area {
+  box-shadow: var(--shadow);
 }
 
 // Nimmt die Höhe ein, die Gürtel und übrige Bereiche darunter frei lassen.
@@ -42,7 +55,6 @@ h2 {
 }
 
 // Ihr Inhalt bestimmt die Höhe nicht mit: Die Spalten füllen die Zeile aus und scrollen in sich.
-.profile,
 .properties,
 .backpack {
   --area-max-height: none;
@@ -51,15 +63,27 @@ h2 {
   contain: size;
 }
 
+// So breit, dass die Werte nicht umbrechen, oder wie am Griff gezogen (flex-basis im Template).
+// Fehlt der Platz, wird die Spalte bis zur Mindestbreite schmaler, bevor die Seite scrollt.
 .profile {
+  position: relative;
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
   gap: var(--gap);
-  width: 12rem;
+  min-width: 12rem;
+}
+
+// Liegt im Abstand rechts neben der Spalte.
+app-resize-handle {
+  position: absolute;
+  inset: 0 calc(-1 * var(--gap)) 0 auto;
+  width: var(--gap);
 }
 
 .properties {
   --area-columns: 1;
+  --area-justify: center;
 
   width: calc(var(--body-area-width) + var(--scrollbar-width));
 }
@@ -69,11 +93,29 @@ h2 {
 
   flex: 1 0 auto;
   width: calc(var(--body-area-width) + var(--card-width) + 0.5rem + var(--scrollbar-width));
-  background: var(--color-backpack);
+}
+
+.backpack,
+.belt {
+  // Dunkelt das Leder ab: Mehr Prozent heißt dunkler.
+  --shade: color-mix(in srgb, var(--color-background) 30%, transparent);
+  --color-text-muted: var(--color-text-muted-on-image);
+
+  // Die Farbe ist nur zu sehen, bis das Bild geladen ist.
+  background-color: var(--color-leather);
+  background-image:
+    linear-gradient(var(--shade), var(--shade)), url('/images/Nahtloser-Ledersack-Boden.jpg');
+}
+
+// Dunkler als der Gürtel, weil die Karten im Rucksack nicht wirken.
+.backpack {
+  --shade: color-mix(in srgb, var(--color-background) 50%, transparent);
 }
 
 .portrait {
   flex: none;
+  align-self: center;
+  width: 12rem;
   aspect-ratio: 1;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -90,8 +132,9 @@ h2 {
   }
 }
 
+// Basis 0: Die Länge der Liste bestimmt die Höhe der Zeile nicht mit.
 app-final-values {
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
 }
 
@@ -107,6 +150,19 @@ app-final-values {
 
 [data-place] {
   --area-columns: 1;
+  // Gleicht aus, dass das dunkle Steinbild die Farbe beim Einfärben abdunkelt. Höher heißt heller.
+  --brightness: 1.85;
+  --color-text-muted: var(--color-text-muted-on-image);
+
+  // overlay färbt den Stein ein: Die Farbe bleibt, das Bild liefert nur Hell und Dunkel.
+  background-color: color(
+    from var(--color-body-area) srgb calc(r * var(--brightness)) calc(g * var(--brightness))
+      calc(b * var(--brightness))
+  );
+  background-image: url('/images/Nahtloser-Stein-Kachel.jpg');
+  background-blend-mode: overlay;
+  // Verkleinert, damit in den schmalen Bereichen genug vom Muster zu sehen ist.
+  background-size: 30rem;
 }
 
 [data-place='head'] {
@@ -123,20 +179,25 @@ app-final-values {
   grid-template-rows: subgrid;
 }
 
+// Verschobene Ausschnitte, damit nicht alle Bereiche dasselbe Muster zeigen
 [data-place='left-hand'] {
   grid-column: 1;
+  background-position: -6rem -10rem;
 }
 
 [data-place='clothes'] {
   grid-column: 2;
+  background-position: -12rem -18rem;
 }
 
 [data-place='right-hand'] {
   grid-column: 3;
+  background-position: -18rem -4rem;
 }
 
 [data-place='shoes'] {
   grid-area: 4 / 2;
+  background-position: -24rem -14rem;
   margin-top: var(--gap);
 }
 
@@ -172,16 +233,22 @@ app-final-values {
 
   .portrait {
     order: 1;
-    align-self: center;
     width: 10rem;
   }
 
   .properties {
+    --area-justify: normal;
+
     order: 2;
   }
 
   app-final-values {
+    flex: none;
     order: 3;
+  }
+
+  app-resize-handle {
+    display: none;
   }
 
   .body {

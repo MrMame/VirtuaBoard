@@ -70,6 +70,30 @@ describe('FeaturePageLayout', () => {
     expect(isMenuVisible()).toBe(false);
   });
 
+  it('bietet den Griff für die Breite nur am ausgeklappten Menü auf breiten Bildschirmen', async () => {
+    await renderPage('demo');
+    expect(element.querySelector('app-resize-handle')).not.toBeNull();
+    await toggleMenu();
+    expect(element.querySelector('app-resize-handle')).toBeNull();
+
+    isNarrow.set(true);
+    await fixture.whenStable();
+    await toggleMenu();
+    expect(isMenuVisible()).toBe(true);
+    expect(element.querySelector('app-resize-handle')).toBeNull();
+  });
+
+  it('übernimmt die gemerkte Breite auf jeder Seite, aber nicht schmal', async () => {
+    localStorage.setItem('virtuaboard.side-menu-width', '400');
+    for (const id of ['demo', 'karten']) {
+      await renderPage(id);
+      expect(menuStyleWidth()).toBe('400px');
+    }
+    isNarrow.set(true);
+    await fixture.whenStable();
+    expect(menuStyleWidth()).toBe('');
+  });
+
   it('behält Eingaben im eingeklappten Menü', async () => {
     await renderPage('demo');
     element.querySelector('input')!.value = 'Notiz';
@@ -140,6 +164,10 @@ describe('FeaturePageLayout', () => {
       .querySelector('input')!
       .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await fixture.whenStable();
+  }
+
+  function menuStyleWidth(): string {
+    return element.querySelector<HTMLElement>('.side-menu')!.style.width;
   }
 
   function isMenuVisible(): boolean {

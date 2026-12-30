@@ -16,7 +16,11 @@
       </li>
     }
     @for (slot of emptySlots(); track slot) {
-      <li class="empty-slot" aria-hidden="true"></li>
+      <li class="empty-slot" aria-hidden="true">
+        @if (slotIcon(); as icon) {
+          <app-icon [class.mirrored]="view().place === 'left-hand'" [name]="icon" />
+        }
+      </li>
     }
   </ul>
 } @else {

@@ -39,6 +39,16 @@ describe('CharacterPageStorage', () => {
     expect(storage.loadHiddenSections().size).toBe(0);
   });
 
+  it('merkt sich die Breite der Profilspalte und vergisst sie beim Zurücksetzen', () => {
+    expect(storage.loadProfileWidth()).toBeUndefined();
+    storage.saveProfileWidth(320);
+    expect(storage.loadProfileWidth()).toBe(320);
+    storage.saveProfileWidth(undefined);
+    expect(storage.loadProfileWidth()).toBeUndefined();
+    localStorage.setItem('virtuaboard.characters.profile-width', 'breit');
+    expect(storage.loadProfileWidth()).toBeUndefined();
+  });
+
   it('ignoriert unbekannte Bereiche', () => {
     localStorage.setItem('virtuaboard.characters.hidden-sections-v2', 'belt,karte');
     expect(storage.loadHiddenSections()).toEqual(new Set(['belt']));

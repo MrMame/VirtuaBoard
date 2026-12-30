@@ -10,13 +10,20 @@
       />
     }
     @if (!hiddenSections().has('profile')) {
-      <div class="profile">
+      <div #profile class="profile" [style.flex-basis.px]="profileWidth()">
         <div class="portrait">
           @if (character().picture; as picture) {
             <img [alt]="'Porträt von ' + character().name" [src]="picture" />
           }
         </div>
         <app-final-values [attributes]="attributes()" [highlighted]="highlighted()" />
+        <app-resize-handle
+          label="Breite der endgültigen Werte"
+          [target]="profile"
+          [minWidth]="192"
+          [(width)]="profileWidth"
+          (committed)="storage.saveProfileWidth($event)"
+        />
       </div>
     }
     <div class="body">

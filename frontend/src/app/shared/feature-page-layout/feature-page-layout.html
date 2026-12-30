@@ -6,11 +6,21 @@
     tabindex="-1"
     aria-labelledby="side-menu-title"
     [hidden]="!expanded()"
+    [style.width.px]="isNarrow() ? undefined : menuWidth()"
     (keydown.escape)="closeOverlay()"
   >
     <h1 id="side-menu-title">{{ page.title }}</h1>
     <ng-container [ngTemplateOutlet]="menu.template" />
   </aside>
+  @if (expanded() && !isNarrow()) {
+    <app-resize-handle
+      label="Breite des Seitenmenüs"
+      [target]="menuPanel"
+      [minWidth]="192"
+      [(width)]="menuWidth"
+      (committed)="storage.saveWidth($event)"
+    />
+  }
   <button
     #rail
     type="button"

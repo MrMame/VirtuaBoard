@@ -64,6 +64,14 @@ test.describe('breiter Bildschirm', () => {
       expect(side.top).toBeCloseTo(areas.Kopf.top, 0);
     }
 
+    const property = await box(
+      page.getByRole('group', { name: 'Eigenschaften' }).locator('app-card-tile').first(),
+    );
+    expect(property.left - areas.Eigenschaften.left).toBeCloseTo(
+      areas.Eigenschaften.right - property.right,
+      0,
+    );
+
     expect(areas.Gürtel.top).toBeGreaterThanOrEqual(areas.Schuhe.bottom);
     expect(areas.Gürtel.left).toBeCloseTo(areas.Eigenschaften.left, 0);
     expect(areas.Gürtel.right).toBeCloseTo(areas.Rucksack.right, 0);
@@ -75,7 +83,12 @@ test.describe('breiter Bildschirm', () => {
     const lefts = await leftEdges(backpackCards);
     expect(lefts[1]).toBeGreaterThan(lefts[0]);
     expect(lefts[2]).toBe(lefts[0]);
-    expect(await background(page, 'Rucksack')).not.toBe(await background(page, 'Gürtel'));
+    expect(await background(page, 'Rucksack')).toBe(await background(page, 'Gürtel'));
+    expect(await background(page, 'Rucksack')).not.toBe(await background(page, 'Eigenschaften'));
+    expect(await background(page, 'Kopf')).not.toBe(await background(page, 'Eigenschaften'));
+    for (const name of ['Linke Hand', 'Rechte Hand', 'Kleidung', 'Schuhe']) {
+      expect(await background(page, name)).toBe(await background(page, 'Kopf'));
+    }
     expect(await horizontalOverflow(page)).toBe(0);
 
     // Mit mehr Platz bekommt der Rucksack eine weitere Kartenspalte.
@@ -111,6 +124,58 @@ test.describe('breiter Bildschirm', () => {
     await expect(belt).toBeVisible();
     expect(await box(belt)).toEqual(beltBox);
     expect(await mainVerticalOverflow(page)).toBe(0);
+  });
+
+  test('macht die Endwerte so breit, dass nichts umbricht, solange Platz ist', async ({
+    page,
+    pocketbase,
+  }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    // Volle Liste, damit auch die Bildlaufleiste Platz braucht
+    pocketbase.cards[0].attributes = Array.from({ length: 40 }, (_, index) => ({
+      name: `Widerstand gegen magische Angriffe ${index}`,
+      value: index,
+    }));
+    await openCharacter(page);
+    const values = page.locator('app-final-values');
+    expect((await box(values)).width).toBeGreaterThan(192);
+    expect(await countWrappedRows(values)).toBe(0);
+    expect((await box(page.locator('.portrait'))).width).toBeCloseTo(192, 0);
+
+    // Bei Platzmangel werden zuerst die Werte schmaler, die Seite scrollt nicht.
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.locator('.rail').click();
+    await expect(page.locator('.side-menu')).toBeHidden();
+    await toggle(page, 'Eigenschaften');
+    await expect(page.getByRole('group', { name: 'Eigenschaften' })).toBeVisible();
+    expect(await mainOverflow(page)).toBe(0);
+    expect(await countWrappedRows(values)).toBeGreaterThan(0);
+  });
+
+  test('ändert die Breite der Endwerte am Griff und merkt sie sich', async ({ page }) => {
+    await openCharacter(page);
+    const values = page.locator('app-final-values');
+    const handle = page.getByRole('separator', { name: 'Breite der endgültigen Werte' });
+    const before = await widthOf(values);
+    await dragHandle(page, handle, 60);
+    await expect.poll(() => widthOf(values)).toBeCloseTo(before + 60, 0);
+    await page.reload();
+    await expect(values).toBeVisible();
+    expect(await widthOf(values)).toBeCloseTo(before + 60, 0);
+
+    // Weiter als der Platz reicht: Der Rucksack behält seine Mindestbreite.
+    await dragHandle(page, handle, 700);
+    await expect.poll(() => widthOf(values)).toBeGreaterThan(before + 60);
+    expect(await mainOverflow(page)).toBe(0);
+    const widest = await widthOf(values);
+    await handle.press('ArrowLeft');
+    await expect.poll(() => widthOf(values)).toBeCloseTo(widest - 16, 0);
+
+    await handle.dblclick();
+    await expect.poll(() => widthOf(values)).toBeCloseTo(before, 0);
+    await page.reload();
+    await expect(values).toBeVisible();
+    expect(await widthOf(values)).toBeCloseTo(before, 0);
   });
 
   test('beginnt die Karten der mittleren Reihe auch bei umbrechender Beschriftung gleich hoch', async ({
@@ -200,6 +265,27 @@ test.describe('breiter Bildschirm', () => {
       }
       await button.click();
       await expect(parts).toHaveCount(allParts.length);
+    }
+  });
+
+  test('zeigt auf freien Körperslots mittig ein Symbol aus einer vorhandenen Datei', async ({
+    page,
+    pocketbase,
+  }) => {
+    pocketbase.assignments = [];
+    await openCharacter(page);
+    const slots = page.locator('.body .empty-slot');
+    await expect(slots).toHaveCount(5);
+    for (const slot of await slots.all()) {
+      const image = slot.locator('.image');
+      const [outer, inner] = [await box(slot), await box(image)];
+      expect(inner.left - outer.left).toBeCloseTo(outer.right - inner.right, 0);
+      expect(inner.top - outer.top).toBeCloseTo(outer.bottom - inner.bottom, 0);
+      const type = await image.evaluate(async (element) => {
+        const [, url] = getComputedStyle(element).maskImage.match(/url\("(.+)"\)/);
+        return (await fetch(url)).headers.get('content-type');
+      });
+      expect(type).toContain('image/svg+xml');
     }
   });
 
@@ -438,6 +524,7 @@ test.describe('schmaler Bildschirm', () => {
     await page.goto('/');
     await expect(page.getByText('Wähle einen Charakter')).toBeVisible();
     await page.getByRole('button', { name: 'Charaktere anzeigen' }).click();
+    await expect(page.locator('.side-menu')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.side-menu button').first()).toBeFocused();
     await selectCharacter(page);
@@ -471,6 +558,7 @@ test.describe('schmaler Bildschirm', () => {
       expect(boxes[index].top).toBeGreaterThanOrEqual(boxes[index - 1].bottom);
     }
     expectCross(areas);
+    await expect(page.getByRole('separator')).toBeHidden();
     // Das Kreuz steht mittig: links und rechts bleibt gleich viel Platz.
     const body = await box(page.locator('.body'));
     const freeLeft = areas['Linke Hand'].left - body.left;
@@ -547,6 +635,25 @@ function areaBoxes(page) {
 
 function mainOverflow(page) {
   return page.locator('main').evaluate((element) => element.scrollWidth - element.clientWidth);
+}
+
+async function widthOf(element) {
+  return (await box(element)).width;
+}
+
+// Einzeilige Werte sind 32 px hoch.
+function countWrappedRows(values) {
+  return values
+    .locator('dl > div')
+    .evaluateAll((rows) => rows.filter((row) => row.clientHeight > 40).length);
+}
+
+async function dragHandle(page, handle, distance) {
+  const { left, top } = await box(handle);
+  await page.mouse.move(left + 6, top + 100);
+  await page.mouse.down();
+  await page.mouse.move(left + 6 + distance, top + 100, { steps: 5 });
+  await page.mouse.up();
 }
 
 function mainVerticalOverflow(page) {

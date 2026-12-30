@@ -17,7 +17,7 @@ test.describe('breiter Bildschirm', () => {
   test('ordnet alle Bereiche an und füllt das Fenster', async ({ page }) => {
     const navigation = await page.locator('app-navigation').boundingBox();
     const areas = [];
-    for (const selector of ['.side-menu', '.rail', '.toolbar', 'main']) {
+    for (const selector of ['.side-menu', 'app-resize-handle', '.rail', '.toolbar', 'main']) {
       areas.push(await page.locator(selector).boundingBox());
     }
     expect(navigation).toMatchObject({ x: 0, y: 0, width: 1280 });
@@ -58,7 +58,8 @@ test.describe('breiter Bildschirm', () => {
     const menu = page.locator('.side-menu');
     const rail = page.locator('.rail');
     const expandedWidth = (await page.locator('main').boundingBox()).width;
-    const menuWidth = (await menu.boundingBox()).width;
+    // Mit dem Menü verschwindet auch sein Griff.
+    const menuWidth = (await rail.boundingBox()).x;
 
     // Klick ganz unten: Die ganze Leiste ist klickbar, nicht nur das Symbol.
     await rail.click({ position: { x: 5, y: 300 } });
@@ -82,10 +83,38 @@ test.describe('breiter Bildschirm', () => {
     await expect(menu).toBeVisible();
   });
 
+  test('ändert die Breite des Seitenmenüs am Griff und merkt sie sich', async ({ page }) => {
+    const menu = page.locator('.side-menu');
+    const handle = page.getByRole('separator', { name: 'Breite des Seitenmenüs' });
+    const before = await widthOf(menu);
+    const mainBefore = await widthOf(page.locator('main'));
+    await dragHandle(page, handle, 100);
+    await expect.poll(() => widthOf(menu)).toBeCloseTo(before + 100, 0);
+    expect(await widthOf(page.locator('main'))).toBeCloseTo(mainBefore - 100, 0);
+    await page.reload();
+    await expect(menu).toBeVisible();
+    expect(await widthOf(menu)).toBeCloseTo(before + 100, 0);
+
+    // Einklappen verwirft die Breite nicht.
+    await page.locator('.rail').click();
+    await expect(handle).toBeHidden();
+    await page.locator('.rail').click();
+    await expect.poll(() => widthOf(menu)).toBeCloseTo(before + 100, 0);
+
+    await dragHandle(page, handle, 700);
+    await expect.poll(() => widthOf(menu)).toBeCloseTo(640, 0);
+    await dragHandle(page, handle, -630);
+    await expect.poll(() => widthOf(menu)).toBeCloseTo(192, 0);
+    expect(await pageOverflow(page)).toEqual({ x: 0, y: 0 });
+
+    await handle.dblclick();
+    await expect.poll(() => widthOf(menu)).toBeCloseTo(before, 0);
+  });
+
   test('gibt den Platz ausgeblendeter Leisten an den Anzeigebereich', async ({ page }) => {
     // Keine Seite verzichtet bisher auf die Leisten. Dass sie dann entfallen, prüft der Unit-Test.
     await page
-      .locator('.side-menu, .rail, .toolbar')
+      .locator('.side-menu, app-resize-handle, .rail, .toolbar')
       .evaluateAll((all) => all.forEach((element) => element.remove()));
     expect(await page.locator('main').boundingBox()).toMatchObject({ x: 0, width: 1280 });
   });
@@ -126,6 +155,7 @@ test.describe('schmaler Bildschirm', () => {
 
     await rail.click();
     await expect(menu).toBeVisible();
+    await expect(page.getByRole('separator')).toHaveCount(0);
     expect(await page.locator('main').boundingBox()).toEqual(before);
     const menuBox = await menu.boundingBox();
     const railBox = await rail.boundingBox();
@@ -153,6 +183,18 @@ test.describe('schmaler Bildschirm', () => {
     expect(await pageOverflow(page)).toEqual({ x: 0, y: 0 });
   });
 });
+
+async function widthOf(element) {
+  return (await element.boundingBox()).width;
+}
+
+async function dragHandle(page, handle, distance) {
+  const { x, y } = await handle.boundingBox();
+  await page.mouse.move(x + 6, y + 100);
+  await page.mouse.down();
+  await page.mouse.move(x + 6 + distance, y + 100, { steps: 5 });
+  await page.mouse.up();
+}
 
 function pageOverflow(page) {
   return page.evaluate(() => {

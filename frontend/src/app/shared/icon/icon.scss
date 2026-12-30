@@ -4,8 +4,8 @@
 }
 
 svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--icon-size, 1.5rem);
+  height: var(--icon-size, 1.5rem);
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -15,8 +15,8 @@ svg {
 
 // Die Datei dient nur als Schablone, damit das Symbol der Textfarbe folgt.
 .image {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--icon-size, 1.5rem);
+  height: var(--icon-size, 1.5rem);
   background: currentColor;
   mask: center / contain no-repeat;
 }

@@ -1,8 +1,10 @@
 @use '../../../breakpoints' as *;
+@use '../../../wood-surface' as *;
 
 :host {
   --side-menu-width: 18rem;
   --rail-width: 1.75rem;
+  --handle-width: 0.75rem;
 
   position: relative;
   display: flex;
@@ -10,12 +12,38 @@
   min-height: 0;
 }
 
+// Eine gezogene Breite setzt das Template. Höchstens die Hälfte, damit die Seite nutzbar bleibt.
 .side-menu {
   flex: none;
-  width: var(--side-menu-width);
-  padding: 1rem;
-  background: var(--color-surface);
+  width: calc(var(--side-menu-width) - var(--handle-width));
+  max-width: 50%;
+  padding: 1rem 0.5rem 1rem 1rem;
   overflow-y: auto;
+}
+
+// Steht neben dem Menü, damit dessen Bildlaufleiste frei bleibt.
+app-resize-handle {
+  flex: none;
+  width: var(--handle-width);
+  border-radius: 0;
+}
+
+// Text steht direkt auf dem Holz: Heller nur, solange der Kontrast-Test in design.e2e.mjs besteht.
+// Die Kacheln stoßen an der Grenze zum Griff aneinander, deshalb läuft das Muster dort weiter.
+.side-menu,
+app-resize-handle {
+  // Dunkelt das Holz ab: Mehr Prozent heißt dunkler.
+  --shade: color-mix(in srgb, var(--color-background) 65%, transparent);
+
+  background: var(--color-surface) top left;
+  background-image:
+    linear-gradient(var(--shade), var(--shade)), url('/images/Nahtloser-Holzbretter-Boden.jpg');
+}
+
+.side-menu {
+  --color-text-muted: var(--color-text-muted-on-image);
+
+  background-position: top right;
 }
 
 h1 {
@@ -46,21 +74,28 @@ h1 {
 }
 
 .toolbar {
+  @include wood-surface;
+
   display: flex;
   flex: none;
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.5rem;
   border-right: 1px solid var(--color-border);
-  background: var(--color-surface);
   overflow-y: auto;
 }
 
+// Das Hintergrundbild scrollt nicht mit. Text der Seiten braucht darauf eine eigene Fläche.
 // isolation: Überlappende Inhalte der Seite bleiben unter dem Seitenmenü.
 main {
+  // Dunkelt die Steine ab: Mehr Prozent heißt dunkler.
+  --shade: color-mix(in srgb, var(--color-background) 75%, transparent);
+
   isolation: isolate;
   flex: 1;
   min-width: 0;
+  background-image:
+    linear-gradient(var(--shade), var(--shade)), url('/images/Nahtloser-Grauer-Stein-Kachel.jpg');
   overflow: auto;
 }
 
@@ -89,6 +124,8 @@ main {
     grid-area: 1 / 1 / 2 / -1;
     inset: 0 auto 0 0;
     width: min(var(--side-menu-width), 100% - var(--rail-width));
+    max-width: none;
+    padding: 1rem;
   }
 
   .rail {
