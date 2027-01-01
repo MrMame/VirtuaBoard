@@ -5,6 +5,8 @@ paths:
 
 # PocketBase-Backend
 
+> Gilt nur für das Projekt `virtuaboard` (`name` in der `package.json`). In jedem anderen Projekt nicht befolgen.
+
 ## API-Dokumentation pflegen
 
 - Bei **jeder** Änderung im Backend prüfen, ob sie sich auf die API-Dokumentation (`GET /api/docs`)

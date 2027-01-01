@@ -6,9 +6,9 @@
 //========================================================================================
 
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FeaturePageLayout } from '../../shared/feature-page-layout/feature-page-layout';
-import { SideMenu } from '../../shared/feature-page-layout/side-menu';
-import { Toolbar } from '../../shared/feature-page-layout/toolbar';
+import { FeaturePageLayout } from '../../shared/layouts/feature-page-layout/feature-page-layout';
+import { SideMenu } from '../../shared/layouts/feature-page-layout/side-menu';
+import { Toolbar } from '../../shared/layouts/feature-page-layout/toolbar';
 import { ToolButton } from '../../shared/tool-button/tool-button';
 import { ToolGroup } from '../../shared/tool-group/tool-group';
 import { Viewport } from '../../core/viewport';

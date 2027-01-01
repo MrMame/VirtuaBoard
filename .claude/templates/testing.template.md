@@ -1,5 +1,7 @@
 # Tests
 
+> Gilt nur für das Projekt `<projektname>` (`name` in der `package.json`). In jedem anderen Projekt nicht befolgen.
+
 ## Tests erstellen
 
 - Jede neue Logik hat Tests. Sie entstehen in derselben Aufgabe wie der Code und gehören in
@@ -8,19 +10,21 @@
   Stellen im Abschlussbericht begründen.
 - Test-Werkzeug und Ablage je Bereich:
 
-| Bereich          | Werkzeug      | Ablage                       |
-| ---------------- | ------------- | ---------------------------- |
-| `<ordner>/`      | <Werkzeug>    | <Dateimuster und Ort>        |
-| `.claude/hooks/` | `node --test` | `*.test.mjs` neben der Datei |
+| Bereich           | Werkzeug      | Ablage                       |
+| ----------------- | ------------- | ---------------------------- |
+| `<ordner>/`       | <Werkzeug>    | <Dateimuster und Ort>        |
+| `.claude/hooks/`  | `node --test` | `*.test.mjs` neben der Datei |
+| `.claude/skills/` | `node --test` | `*.test.mjs` neben der Datei |
 
 ## Tests ausführen
 
 - Nach jeder abgeschlossenen Änderung die Tests des betroffenen Bereichs:
 
-| Bereich          | Befehl                      |
-| ---------------- | --------------------------- |
-| `<ordner>/`      | `<Befehl>`                  |
-| `.claude/hooks/` | `npm run test:claude:hooks` |
+| Bereich           | Befehl                       |
+| ----------------- | ---------------------------- |
+| `<ordner>/`       | `<Befehl>`                   |
+| `.claude/hooks/`  | `npm run test:claude:hooks`  |
+| `.claude/skills/` | `npm run test:claude:skills` |
 
 - Am Ende eines Feature Requests: `npm run test` (alle Tests) und `npm run build`.
 - Der Git-Hook `pre-push` führt `npm run test` und `npm run build` aus, `pre-commit` nur Prettier und

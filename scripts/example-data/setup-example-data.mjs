@@ -96,7 +96,8 @@ async function describeDeletion(api, url) {
 }
 
 async function createBackup(api) {
-  const timestamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
+  // Mit Millisekunden, damit zwei Sicherungen in derselben Sekunde verschiedene Namen haben.
+  const timestamp = new Date().toISOString().replace(/\D/g, "").slice(0, 17);
   const name = `vor-beispieldaten-${timestamp}.zip`;
   try {
     await api.send("POST", "/api/backups", { name });

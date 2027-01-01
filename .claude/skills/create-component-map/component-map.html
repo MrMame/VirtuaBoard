@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Komponenten-Landkarte</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f4f6f8, #14181d);
+        --panel: light-dark(#ffffff, #1d232a);
+        --text: light-dark(#1b232c, #e6ebf0);
+        --muted: light-dark(#55626f, #a3afbb);
+        --line: light-dark(#b9c3cd, #46525e);
+        --own: light-dark(#1f5fa8, #82b8f5);
+        --own-bg: light-dark(#e8f1fb, #1d3045);
+        --shared: light-dark(#8a4b08, #f0b46c);
+        --shared-bg: light-dark(#fdf1e2, #3a2c1b);
+        --service: light-dark(#276738, #86cf9a);
+        --service-bg: light-dark(#e7f5ea, #1c3525);
+        --mark: light-dark(#c21d6b, #ff7db8);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1700px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.6rem;
+      }
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      h3 {
+        margin: 1rem 0 0.25rem;
+        font-size: 0.95rem;
+      }
+      p {
+        margin: 0.25rem 0;
+      }
+      code {
+        font:
+          0.9em ui-monospace,
+          Consolas,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--own);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .unused {
+        color: var(--mark);
+        font-weight: 600;
+      }
+      #links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin: 0.75rem 0 1.25rem;
+        padding: 0;
+        list-style: none;
+      }
+      .swatch {
+        display: inline-block;
+        width: 0.9rem;
+        height: 0.9rem;
+        margin-right: 0.35rem;
+        border: 2px solid var(--tone);
+        border-radius: 3px;
+        background: var(--tone-bg);
+        vertical-align: -0.1rem;
+      }
+      .own {
+        --tone: var(--own);
+        --tone-bg: var(--own-bg);
+      }
+      .shared {
+        --tone: var(--shared);
+        --tone-bg: var(--shared-bg);
+      }
+      .service {
+        --tone: var(--service);
+        --tone-bg: var(--service-bg);
+      }
+      .maps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 27rem;
+        grid-template-rows: auto 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+      .panel {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      /* Seitenaufbau */
+      .zone {
+        min-width: 0;
+        padding: 0.3rem;
+        border: 2px solid var(--tone);
+        border-radius: 5px;
+        background: var(--tone-bg);
+        cursor: pointer;
+      }
+      .tag {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--tone);
+        font: 600 0.8rem/1.3 system-ui;
+        text-align: left;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+      .zone small {
+        display: block;
+        color: var(--text);
+        font-size: 0.75rem;
+        line-height: 1.25;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .sketch {
+        min-width: 950px;
+      }
+      .columns {
+        display: grid;
+        gap: 0.3rem;
+        margin-top: 0.3rem;
+      }
+      .columns > .stack {
+        margin-top: 0;
+      }
+      .thin {
+        padding: 0.3rem 0;
+      }
+      .thin .tag {
+        width: 100%;
+        text-align: center;
+      }
+      .stack {
+        display: grid;
+        gap: 0.3rem;
+        align-content: start;
+        margin-top: 0.3rem;
+      }
+      .plain {
+        padding: 0.5rem 0.3rem;
+        border: 1px dashed var(--line);
+        border-radius: 5px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        text-align: center;
+      }
+      .dialog {
+        width: 60%;
+        margin: 0.35rem auto 0;
+        border-style: dashed;
+      }
+
+      /* Baum */
+      .tree,
+      .tree ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tree ul {
+        margin-left: 0.8rem;
+      }
+      .tree ul > li {
+        position: relative;
+        padding-left: 1rem;
+      }
+      .tree ul > li::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0.8rem;
+        height: 1.2rem;
+        border: solid var(--line);
+        border-width: 0 0 2px 2px;
+      }
+      .tree ul > li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border-left: 2px solid var(--line);
+      }
+      .node {
+        margin: 0.25rem 0;
+        padding: 0.25rem 0.5rem;
+        border: 2px solid var(--tone);
+        border-radius: 5px;
+        background: var(--tone-bg);
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .node b {
+        color: var(--tone);
+        overflow-wrap: anywhere;
+      }
+      .node small {
+        display: block;
+        font-size: 0.78rem;
+      }
+      .is-hover {
+        box-shadow: 0 0 0 3px var(--mark);
+      }
+      .is-selected {
+        outline: 3px solid var(--mark);
+        outline-offset: 1px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mark);
+        outline-offset: 2px;
+      }
+
+      /* Details */
+      .tree-panel {
+        grid-area: 1 / 2 / span 2;
+      }
+      #details ul {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+
+      /* Datenfluss */
+      .flows {
+        margin-top: 1rem;
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.8rem;
+        margin: 0.25rem 0 1rem;
+        padding: 0;
+        list-style: none;
+      }
+      .flow li {
+        position: relative;
+        max-width: 100%;
+        padding: 0.3rem 0.6rem;
+        border: 2px solid var(--tone, var(--line));
+        border-radius: 5px;
+        background: var(--tone-bg, transparent);
+      }
+      .flow li:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        top: calc(50% - 0.75rem);
+        right: -1.5rem;
+        color: var(--muted);
+      }
+      .flow small {
+        display: block;
+        color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td code {
+        overflow-wrap: normal;
+      }
+      th,
+      td {
+        padding: 0.4rem 0.75rem 0.4rem 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      @media (max-width: 1480px) {
+        body {
+          padding: 0.75rem;
+        }
+        .maps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tree-panel {
+          grid-area: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav id="links" aria-label="Weitere Landkarten"></nav>
+      <h1 id="title"></h1>
+      <p class="muted">
+        Stand: <span id="date"></span>. Die Karte aktualisiert sich nicht
+        automatisch.
+      </p>
+      <p>
+        Jede Nummer steht für eine Komponente. Kommt sie mehrfach vor, wird die
+        Komponente an mehreren Stellen verwendet. Ein Klick zeigt die
+        Einzelheiten.
+      </p>
+      <ul class="legend">
+        <li class="own">
+          <span class="swatch"></span><span id="own-label"></span>
+        </li>
+        <li class="shared"><span class="swatch"></span>gemeinsam genutzt</li>
+        <li class="service">
+          <span class="swatch"></span>Service oder Funktion
+        </li>
+        <li>×n = mehrfach vorhanden</li>
+      </ul>
+    </header>
+
+    <div class="maps">
+      <section class="panel" aria-labelledby="sketch-title">
+        <h2 id="sketch-title">Wo auf der Seite? (breite Ansicht)</h2>
+        <div class="scroll">
+          <div class="sketch">
+            <!-- Seitenaufbau: Anfang -->
+            <div class="zone" data-component="ExamplePage">
+              <div
+                class="columns"
+                style="grid-template-columns: 1fr 1.8rem 3fr"
+              >
+                <div class="zone" data-component="ExampleList">
+                  <small>Seitenmenü</small>
+                </div>
+                <div
+                  class="zone thin"
+                  data-component="ExampleHandle"
+                  data-short
+                ></div>
+                <div class="plain">kein eigener Baustein</div>
+              </div>
+            </div>
+            <!-- Seitenaufbau: Ende -->
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tree-panel" aria-labelledby="tree-title">
+        <h2 id="tree-title">Wer verwendet wen?</h2>
+        <ul id="tree" class="tree"></ul>
+      </section>
+
+      <section id="details" class="panel" aria-live="polite"></section>
+    </div>
+
+    <section class="panel flows">
+      <h2>Wie fließen Daten und Ereignisse?</h2>
+      <div id="flows"></div>
+    </section>
+
+    <section class="panel flows">
+      <h2>Services und weitere Bausteine</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Baustein</th>
+              <th>Aufgabe</th>
+              <th>Verwendet von</th>
+            </tr>
+          </thead>
+          <tbody id="parts"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Daten der Karte. Aufbau siehe SKILL.md. -->
+    <script type="application/json" id="map-data">
+      {
+        "level": "feature",
+        "title": "Seite „Beispiel“",
+        "ownLabel": "nur für „Beispiel“",
+        "date": "2000-01-01",
+        "sourcePath": "../../src",
+        "folder": "app/features/example",
+        "links": [
+          {
+            "label": "Karte der gesamten App",
+            "href": "app-component-map.html"
+          }
+        ],
+        "components": {
+          "ExamplePage": {
+            "files": [
+              "app/features/example/example-page.ts",
+              "app/features/example/example-page.html"
+            ],
+            "route": "example",
+            "purpose": "Die Seite selbst.",
+            "services": ["ExampleData"]
+          },
+          "ExampleList": {
+            "files": ["app/features/example/example-list.ts"],
+            "purpose": "Liste zur Auswahl.",
+            "inputs": ["entries"],
+            "outputs": [
+              {
+                "name": "selected",
+                "note": "ID des Eintrags"
+              }
+            ],
+            "usedBy": ["ExamplePage"]
+          },
+          "ExampleHandle": {
+            "files": ["app/shared/example-handle.ts"],
+            "shared": true,
+            "purpose": "Griff zum Ändern der Breite.",
+            "usedBy": [
+              {
+                "name": "ExamplePage",
+                "note": "Breite der Liste"
+              }
+            ]
+          }
+        },
+        "tree": {
+          "name": "ExamplePage",
+          "note": "die Seite",
+          "children": [
+            {
+              "name": "ExampleList",
+              "note": "im Seitenmenü"
+            },
+            {
+              "name": "ExampleHandle",
+              "note": "Breite der Liste"
+            }
+          ]
+        },
+        "flows": [
+          {
+            "title": "Daten laden",
+            "steps": [
+              {
+                "name": "Backend",
+                "note": "Datenquelle",
+                "external": true
+              },
+              {
+                "name": "ExampleData",
+                "note": "hält den Stand"
+              },
+              {
+                "name": "ExamplePage",
+                "note": "zeigt ihn an"
+              }
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "name": "ExampleData",
+            "files": ["app/features/example/example-data.ts"],
+            "purpose": "lädt die Einträge",
+            "usedBy": ["ExamplePage"]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Ab hier für alle Karten gleich. -->
+    <script>
+      const map = JSON.parse(document.getElementById("map-data").textContent);
+      const { components, parts = [] } = map;
+      const names = Object.keys(components);
+      const byId = (id) => document.getElementById(id);
+      const numbered = (name) => `${names.indexOf(name) + 1} ${name}`;
+      const kindOf = (name) => (components[name].shared ? "shared" : "own");
+
+      function element(tag, text, className) {
+        const result = document.createElement(tag);
+        if (text) result.textContent = text;
+        if (className) result.className = className;
+        return result;
+      }
+
+      function link(text, href) {
+        const result = element("a", text);
+        result.href = href;
+        return result;
+      }
+
+      function describe(entry) {
+        if (typeof entry === "string") return entry;
+        return entry.note ? `${entry.name}: ${entry.note}` : entry.name;
+      }
+
+      function buildNode({ name, note, children = [] }) {
+        const item = element("li");
+        const button = element("button", "", `node ${kindOf(name)}`);
+        button.type = "button";
+        button.dataset.component = name;
+        button.append(element("b", numbered(name)), element("small", note));
+        item.append(button);
+        if (components[name].map) {
+          item.append(" ", link("Detailkarte", components[name].map));
+        }
+        if (children.length > 0) {
+          const list = element("ul");
+          list.append(...children.map(buildNode));
+          item.append(list);
+        }
+        return item;
+      }
+
+      function buildFlow({ title, steps }) {
+        const list = element("ol", "", "flow");
+        for (const { name, note, external } of steps) {
+          const known = Boolean(components[name]);
+          const kind = known ? kindOf(name) : external ? "" : "service";
+          const item = element("li", name, kind);
+          if (known) item.dataset.component = name;
+          item.append(element("small", note));
+          list.append(item);
+        }
+        return [element("h3", title), list];
+      }
+
+      function buildPart({ name, purpose, usedBy = [] }) {
+        const row = element("tr");
+        const title = element("td");
+        title.append(element("code", name));
+        row.append(
+          title,
+          element("td", purpose),
+          usedBy.length > 0
+            ? element("td", usedBy.map(describe).join(", "))
+            : element("td", "nicht verwendet", "unused"),
+        );
+        return row;
+      }
+
+      function prepareZone(zone) {
+        const name = zone.dataset.component;
+        const short = "short" in zone.dataset;
+        const tag = element("button", numbered(name), "tag");
+        tag.type = "button";
+        if (short) {
+          tag.textContent = names.indexOf(name) + 1;
+          tag.title = name;
+          tag.setAttribute("aria-label", numbered(name));
+        }
+        zone.classList.add(kindOf(name));
+        zone.prepend(tag);
+      }
+
+      function mark(className, name) {
+        for (const target of document.querySelectorAll("[data-component]")) {
+          target.classList.toggle(className, target.dataset.component === name);
+        }
+      }
+
+      function showDetails(name) {
+        const entry = components[name];
+        const files = element("p");
+        for (const file of entry.files) {
+          const target = link("", `${map.sourcePath}/${file}`);
+          target.append(element("code", file.split("/").pop()));
+          files.append(target, " ");
+        }
+        const panel = byId("details");
+        panel.replaceChildren(
+          element("h2", numbered(name)),
+          element(
+            "p",
+            entry.shared ? "gemeinsam genutzt" : map.ownLabel,
+            "muted",
+          ),
+          element("p", entry.purpose),
+        );
+        if (entry.map) panel.append(link("Detailkarte öffnen", entry.map));
+        panel.append(element("h3", "Dateien"), files);
+        const route =
+          entry.route === undefined ? [] : [`Route „/${entry.route}“`];
+        const groups = {
+          "Verwendet von": [...(entry.usedBy ?? []), ...route],
+          "Inputs (Daten hinein)": entry.inputs,
+          "Outputs (Ereignisse heraus)": entry.outputs,
+          Services: entry.services,
+        };
+        for (const [title, entries = []] of Object.entries(groups)) {
+          if (entries.length === 0) continue;
+          const list = element("ul");
+          list.append(...entries.map((item) => element("li", describe(item))));
+          panel.append(element("h3", title), list);
+        }
+        mark("is-selected", name);
+      }
+
+      document.title = `Komponenten-Landkarte: ${map.title}`;
+      byId("title").textContent = document.title;
+      byId("date").textContent = map.date.split("-").reverse().join(".");
+      byId("own-label").textContent = map.ownLabel;
+      byId("links").append(
+        ...(map.links ?? []).map(({ label, href }) => link(label, href)),
+      );
+      byId("tree").append(buildNode(map.tree));
+      byId("flows").append(...map.flows.flatMap(buildFlow));
+      byId("parts").append(...parts.map(buildPart));
+      document.querySelectorAll(".zone").forEach(prepareZone);
+
+      const findName = (event) =>
+        event.target.closest?.("[data-component]")?.dataset.component;
+      for (const type of ["mouseover", "focusin"]) {
+        document.addEventListener(type, (event) =>
+          mark("is-hover", findName(event)),
+        );
+      }
+      document.addEventListener("focusout", () => mark("is-hover"));
+      document.documentElement.addEventListener("mouseleave", () =>
+        mark("is-hover"),
+      );
+      document.addEventListener("click", (event) => {
+        const name = findName(event);
+        if (!name) return;
+        showDetails(name);
+        byId("details").scrollIntoView({ block: "nearest" });
+      });
+      showDetails(map.tree.name);
+    </script>
+  </body>
+</html>

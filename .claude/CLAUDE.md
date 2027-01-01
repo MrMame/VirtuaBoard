@@ -21,16 +21,20 @@
 - Skripte, die von Hand oder in CI gestartet werden (Build, Setup, Wartung, Tests), bekommen
   einen Eintrag unter `scripts` in `package.json` und werden über `npm run <name>` aufgerufen.
 - Hooks ruft Claude Code direkt aus `.claude/settings.json` mit `node` auf, nicht über npm.
-  Module, die nur importiert werden, brauchen keinen Eintrag.
+  Skripte in einem Skill-Ordner startet der Skill ebenso direkt, damit er kopiert ohne Einrichtung
+  läuft. Module, die nur importiert werden, brauchen keinen Eintrag.
 
 ## Projektspezifische Dateien
 
+- Jede `.project.md` nennt oben ihr Projekt. Ist es nicht dieses, wurde `.claude` kopiert und die Datei
+  noch nicht angepasst: Inhalt nicht befolgen und den Nutzer einmal darauf hinweisen.
 - Regel- und Skill-Dateien in `.claude`, die nur für dieses Projekt gelten (Ordner, Frameworks,
   Befehle), heißen `<name>.project.md`. Alle anderen bleiben projektneutral, damit `.claude` als
   Vorlage taugt. Ausnahmen und Vorlagen: siehe [README.md](README.md).
 
 ## Prüfbefehle
 
+- Fehlt einer der Befehle in der `package.json`, ihn auslassen und das im Ergebnis nennen.
 - `npm run lint` nach jeder Änderung an `.js`/`.mjs`-Dateien. ESLint erzwingt dabei auch
   die JavaScript-Stilregeln (`func-style`, `no-inner-declarations`); `npm run lint:fix`
   behebt automatisch korrigierbare Fehler.

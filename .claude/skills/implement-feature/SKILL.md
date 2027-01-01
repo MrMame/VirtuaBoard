@@ -24,14 +24,17 @@ Nicht umgesetzt wird, was unter „Offene Punkte“ oder „Nicht Teil dieses Re
 
 Die Schritte **in dieser Reihenfolge** abarbeiten. Ist einer nicht anwendbar, das im Abschlussbericht begründen.
 
+**Projektspezifische Dateien:** `bereiche.project.md`, `verifikation-sonderfaelle.project.md` und `.claude/rules/testing.project.md` sind optional. Fehlt eine oder nennt sie oben ein anderes Projekt, sie nicht befolgen. Stattdessen Aufbau, Testwerkzeuge und Befehle aus dem Projekt selbst ermitteln (Konfiguration, README, vorhandene Tests), im Plan nennen und im Abschlussbericht darauf hinweisen, dass die Datei fehlt oder angepasst werden sollte.
+
 ## Startbranch prüfen
 
-Allererster Schritt, noch vor dem Lesen des Requests. Der Skill startet immer von `development`, auch wenn es zum Request schon einen Branch gibt.
+Allererster Schritt, noch vor dem Lesen des Requests. Der Skill startet immer vom Zielbranch, auch wenn es zum Request schon einen Branch gibt.
 
+- [ ] Den Zielbranch nach `.claude/rules/git-workflow.md` bestimmen und dem Nutzer nennen. Unten steht `<ziel>` für ihn.
 - [ ] Mit `git branch --show-current` den aktuellen Branch prüfen.
-- [ ] **Ist es nicht `development`:** den Nutzer deutlich warnen und anhalten. Den aktuellen Branch nennen, dazu nicht committete Änderungen und Commits, die in `development` fehlen (`git log development..HEAD --oneline`). Fragen, ob nach `development` gewechselt oder abgebrochen werden soll. Nie stillschweigend wechseln oder auf dem anderen Branch weitermachen.
+- [ ] **Ist es nicht `<ziel>`:** den Nutzer deutlich warnen und anhalten. Den aktuellen Branch nennen, dazu nicht committete Änderungen und Commits, die in `<ziel>` fehlen (`git log <ziel>..HEAD --oneline`). Fragen, ob nach `<ziel>` gewechselt oder abgebrochen werden soll. Nie stillschweigend wechseln oder auf dem anderen Branch weitermachen.
 - [ ] Bei nicht committeten Änderungen erst klären, was mit ihnen geschieht, dann wechseln.
-- [ ] Im Plan-Modus nur warnen und fragen; gewechselt wird nach der Freigabe, vor der Umsetzung. Bis dahin Dateien, die von `development` abweichen, mit `git show development:<datei>` lesen.
+- [ ] Im Plan-Modus nur warnen und fragen; gewechselt wird nach der Freigabe, vor der Umsetzung. Bis dahin Dateien, die von `<ziel>` abweichen, mit `git show <ziel>:<datei>` lesen.
 
 ## 1. Kontext laden
 
@@ -57,7 +60,7 @@ Je Punkt im Code prüfen und mit Beleg (Datei:Zeile, Testausgabe) festhalten: **
 ## 4. Umsetzung
 
 - [ ] `git status` prüfen. Bei fremden, nicht committeten Änderungen den Nutzer fragen, wie damit umgegangen wird.
-- [ ] Von `development` einen Branch `_dev_FR-<id>-<name>` anlegen. Gibt es ihn schon, nur weiterverwenden, wenn er noch nicht nach `development` gemergt wurde (gemergt: `Branch: <branch>` steht in einem Commit von `development`); sonst einen neuen Branch nach `.claude/rules/git-workflow.md` anlegen. Alle Änderungen nur dort.
+- [ ] Von `<ziel>` einen Branch `_dev_FR-<id>-<name>` anlegen. Gibt es ihn schon, nur weiterverwenden, wenn er noch nicht nach `<ziel>` gemergt wurde (gemergt: `Branch: <branch>` steht in einem Commit von `<ziel>`); sonst einen neuen Branch nach `.claude/rules/git-workflow.md` anlegen. Alle Änderungen nur dort.
 
 Vor der ersten Änderung `bereiche.project.md` in diesem Ordner lesen und die Vorgaben der betroffenen Bereiche befolgen.
 
@@ -65,7 +68,7 @@ Tests für alle Bereiche nach `.claude/rules/testing.project.md`.
 
 ## 5. Verifikation
 
-- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. Was diese Befehle nicht abdecken, steht in `bereiche.project.md`. Tests einzeln: siehe `.claude/rules/testing.project.md`.
+- [ ] `npm run lint`, `npm run format:check`, `npm run test` und `npm run build` fehlerfrei. Fehlt einer unter `scripts` in der `package.json`, den gleichwertigen Befehl des Projekts nutzen (z. B. aus der README). Gibt es keinen, auslassen und im Abschlussbericht als nicht geprüft nennen; nichts dafür installieren. Was diese Befehle nicht abdecken, steht in `bereiche.project.md`. Tests einzeln: siehe `.claude/rules/testing.project.md`.
 - [ ] Testabdeckung nach `.claude/rules/testing.project.md` prüfen.
 - [ ] `verifikation-sonderfaelle.project.md` in diesem Ordner lesen und jeden Abschnitt befolgen, der auf die Änderungen zutrifft.
 - [ ] Jedes Akzeptanzkriterium im Umfang prüfen und das Ergebnis mit Beleg festhalten.
@@ -86,4 +89,4 @@ Nach `.claude/rules/feature-requests.md`, zusätzlich gilt:
 - [ ] Committext auf Deutsch vorbereiten: `FR-<id>: <was umgesetzt wurde>`, umgesetzte Punkte im Body.
 - [ ] Eintrag für `docs/project-logs/ai-implementations-log.md` vorbereiten (Datei bei Bedarf anlegen): Datum und Uhrzeit, Request, umgesetzte Punkte, wichtige Entscheidungen, Prüfergebnis.
 - [ ] Dem Nutzer beides zeigen und fragen, ob der Eintrag hinzugefügt und der Commit ausgeführt werden soll. Der Eintrag gehört in denselben Commit.
-- [ ] Push und Merge nach `development` nur auf ausdrücklichen Wunsch, Merge als Squash nach `.claude/rules/git-workflow.md`.
+- [ ] Push und Merge nach `<ziel>` nur auf ausdrücklichen Wunsch, Merge als Squash nach `.claude/rules/git-workflow.md`.

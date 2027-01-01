@@ -1,5 +1,7 @@
 # Verifikation: Sonderfälle
 
+> Gilt nur für das Projekt `virtuaboard` (`name` in der `package.json`). In jedem anderen Projekt nicht befolgen.
+
 Ergänzt Schritt 5 von `SKILL.md`. Nur den zutreffenden Abschnitt abarbeiten.
 
 ## Migrationen und PocketBase-Hooks

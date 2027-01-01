@@ -191,7 +191,7 @@ describe("Beispieldaten anlegen", { skip }, () => {
     ]);
     await assert.rejects(
       run({ dataDir, answer: "ja\n" }),
-      /unvollständig.*Sicherung vor-beispieldaten-\d{14}\.zip/s,
+      /unvollständig.*Sicherung vor-beispieldaten-\d{17}\.zip/s,
     );
   });
 

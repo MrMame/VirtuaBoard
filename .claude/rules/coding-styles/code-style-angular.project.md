@@ -3,6 +3,8 @@ paths:
   - "frontend/src/**/*.{ts,html,scss}"
 ---
 
+> Gilt nur für das Projekt `virtuaboard` (`name` in der `package.json`). In jedem anderen Projekt nicht befolgen.
+
 # General Guidelines
 
 - Tests: see [testing.project.md](../testing.project.md).

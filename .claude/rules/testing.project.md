@@ -1,5 +1,7 @@
 # Tests
 
+> Gilt nur für das Projekt `virtuaboard` (`name` in der `package.json`). In jedem anderen Projekt nicht befolgen.
+
 ## Tests erstellen
 
 - Jede neue Logik hat Tests. Sie entstehen in derselben Aufgabe wie der Code und gehören in
@@ -16,6 +18,7 @@
 | `backend/`         | `node --test`                       | `backend/tests/*.test.mjs`   |
 | `scripts/`         | `node --test`                       | `*.test.mjs` neben der Datei |
 | `.claude/hooks/`   | `node --test`                       | `*.test.mjs` neben der Datei |
+| `.claude/skills/`  | `node --test`                       | `*.test.mjs` neben der Datei |
 
 - `test:backend` startet `backend/tests/test_backend_main.mjs`, das alle `*.test.mjs` im Ordner selbst
   findet. `test:server` nennt seine Testdatei einzeln: neue Dateien dort eintragen.
@@ -36,6 +39,7 @@
 | `backend/`         | `npm run test:backend`                      |
 | `scripts/`         | `npm run test:scripts`                      |
 | `.claude/hooks/`   | `npm run test:claude:hooks`                 |
+| `.claude/skills/`  | `npm run test:claude:skills`                |
 
 - Am Ende eines Feature Requests: `npm run test` (alle Tests) und `npm run build`. Typfehler im
   Frontend zeigt der Build.

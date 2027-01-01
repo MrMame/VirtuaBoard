@@ -7,7 +7,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { Viewport } from '../../core/viewport';
+import { Viewport } from '../../../core/viewport';
 import { FeaturePageLayout } from './feature-page-layout';
 import { SideMenu } from './side-menu';
 import { Toolbar } from './toolbar';

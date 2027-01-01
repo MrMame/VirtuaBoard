@@ -99,6 +99,7 @@ test.describe('breiter Bildschirm', () => {
     await page.locator('.rail').click();
     await expect(handle).toBeHidden();
     await page.locator('.rail').click();
+    await expect(menu).toBeVisible();
     await expect.poll(() => widthOf(menu)).toBeCloseTo(before + 100, 0);
 
     await dragHandle(page, handle, 700);

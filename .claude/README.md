@@ -27,6 +27,14 @@ das als Kontext. Fehlt Prettier, passt die Hauptversion nicht zu `package.json` 
 Prettier-Konfiguration, wird nicht formatiert, sondern einmal pro Sitzung ein Hinweis angezeigt.
 Gemeinsame Helfer beider Hooks liegen in `hooks/lib/`.
 
+### SKILL:Create-Component-Map
+
+`/create-component-map <feature>` oder `/create-component-map app` erstellt oder aktualisiert eine
+grafische Landkarte der Komponenten unter `docs/architecture/`. **Keine Einrichtung nötig:** Der Ordner
+`skills/create-component-map/` funktioniert auch einzeln kopiert, ohne npm-Pakete und ohne Eintrag in
+`package.json`. Der Skill findet Angular-Projekte über `angular.json` und vergleicht die Karte per
+Skript mit dem Code. In Projekten ohne Angular entfällt nur dieser automatische Vergleich.
+
 ### Vorlagen
 
 `templates/` enthält die Konfigurationsdateien, die Hooks und Prüfbefehle im Zielprojekt erwarten:
@@ -44,7 +52,7 @@ Feature Requests.
 
 Ausnahmen: Diese Dateien enthalten einzelne projektabhängige Angaben, behalten aber ihren Namen.
 `CLAUDE.md`, `settings.json` und `SKILL.md` erwartet Claude Code genau so; `rules/git-workflow.md`
-gilt für alle Projekte mit denselben Branchnamen. Was dort anzupassen ist, steht in Schritt 8 der
+ermittelt den Zielbranch selbst, legt aber die Namen der Dev-Branches fest. Was dort anzupassen ist, steht in Schritt 8 der
 Installationsanleitung.
 
 # Installationsanleitung - .claude in ein neues Projekt übernehmen
@@ -52,6 +60,10 @@ Installationsanleitung.
 Der Ordner `.claude` enthält nur relative Pfade (Hooks über `$CLAUDE_PROJECT_DIR`) und kann
 komplett kopiert werden. Voraussetzung ist Node.js ab Version 20. Die Hooks suchen `package.json`,
 ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
+
+**Sofort nach Schritt 1 nutzbar:** alle Skills. Sie ermitteln Zielbranch, Befehle und Aufbau selbst und
+ignorieren `.project.md`-Dateien eines anderen Projekts. Die weiteren Schritte sind empfohlen: Sie schalten
+Lint, Formatierung und Tests ein und geben Claude die Vorgaben des neuen Projekts.
 
 **Ablauf:**
 
@@ -65,14 +77,15 @@ ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
      "lint": "eslint .",
      "lint:fix": "eslint . --fix",
      "test:claude:hooks": "node --test .claude/hooks",
+     "test:claude:skills": "node --test .claude/skills",
      "format": "prettier --write .",
      "format:check": "prettier --check ."
    }
    ```
 
    Der Skill `implement-feature` ruft außerdem `npm run test` (alle Tests, einschließlich
-   `test:claude:hooks`) und `npm run build` auf. Beide passend zum Projekt anlegen; gibt es keinen
-   Build, den Befehl aus `SKILL.md` und `rules/testing.project.md` streichen.
+   `test:claude:hooks` und `test:claude:skills`) und `npm run build` auf. Beide passend zum Projekt
+   anlegen. Fehlende Befehle lässt der Skill aus und nennt sie im Abschlussbericht.
 
 4. **ESLint und Prettier installieren**, sonst melden die Hooks „… ist im Projekt nicht
    eingerichtet“:
@@ -101,7 +114,8 @@ ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
    ```
 
 7. **Alle `*.project.md` bearbeiten.** Mit Vorlage: Datei durch die Vorlage ersetzen (Name bleibt
-   `.project.md`) und `<…>` ausfüllen. Ohne Vorlage: anpassen oder löschen.
+   `.project.md`) und `<…>` ausfüllen. Ohne Vorlage: anpassen oder löschen. In jeder Datei oben den
+   Projektnamen eintragen; solange dort ein anderer steht, befolgt Claude sie nicht.
 
    | Datei                                                           | Vorgehen                                          |
    | --------------------------------------------------------------- | ------------------------------------------------- |
@@ -117,14 +131,14 @@ ESLint und Prettier nur im Projektverzeichnis, nicht in Unterordnern.
      Angular-Projekte sinnvoll.
    - `CLAUDE.md` erlaubt Hilfsskripte nur in Node.js (`.mjs`). In Projekten mit anderer Sprache den
      Abschnitt „Skripte“ anpassen.
-   - `rules/git-workflow.md` und `skills/implement-feature/SKILL.md` nennen den Zielbranch
-     `development` und das Namensschema `_dev_FR-<id>-<name>`. Den Branch `development` anlegen oder
-     die Namen anpassen.
+   - `rules/git-workflow.md`: Der Zielbranch ist `development`, sonst der Standardbranch. Soll es ein
+     anderer sein, dort anpassen. Dev-Branches heißen `_dev_FR-<id>-<name>` (auch in
+     `skills/implement-feature/SKILL.md`).
 
 9. **Git-Hooks (optional):** `pre-commit` und `pre-push` liegen außerhalb von `.claude`. Dafür
    `.husky/pre-commit`, `.husky/pre-push` und `scripts/git-hooks/` mitkopieren,
    `npm install --save-dev husky` ausführen und das Script `"prepare": "husky"` ergänzen. Ohne
    Git-Hooks den Punkt dazu in `rules/testing.project.md` streichen.
 
-Kontrolle: `npm run test:claude:hooks`, `npm run lint` und `npm run format:check` müssen fehlerfrei
+Kontrolle: `npm run test:claude:hooks`, `npm run test:claude:skills`, `npm run lint` und `npm run format:check` müssen fehlerfrei
 durchlaufen.

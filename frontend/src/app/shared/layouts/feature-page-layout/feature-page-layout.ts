@@ -21,11 +21,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { FeaturePage } from '../../core/feature-page';
-import { SideMenuStorage } from '../../core/side-menu-storage';
-import { Viewport } from '../../core/viewport';
-import { Icon } from '../icon/icon';
-import { ResizeHandle } from '../resize-handle/resize-handle';
+import { FeaturePage } from '../../../core/feature-page';
+import { SideMenuStorage } from '../../../core/side-menu-storage';
+import { Viewport } from '../../../core/viewport';
+import { Icon } from '../../icon/icon';
+import { ResizeHandle } from '../../resize-handle/resize-handle';
 import { SideMenu } from './side-menu';
 import { Toolbar } from './toolbar';
 
