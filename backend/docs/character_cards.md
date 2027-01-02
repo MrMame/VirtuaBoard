@@ -92,3 +92,16 @@ dieser Karten. Kartentypen und Bereiche sind für alle lesbar.
 
 Beide Bedingungen müssen am selben Charakter erfüllt sein. Deshalb verwenden die Regeln `?=` statt `=`,
 wenn sie über mehrere Zuordnungen prüfen.
+
+### Live-Ereignisse beim Freigeben und Verbergen
+
+Beides betrifft `is_visible` und `is_template`. Spieler erhalten zum Topic `character_catalogue/*`:
+
+| Änderung  | Ereignis | Quelle                                    |
+| --------- | -------- | ----------------------------------------- |
+| Freigeben | `update` | PocketBase                                |
+| Verbergen | `delete` | Hook `character_visibility.pb.js`, nur ID |
+
+PocketBase selbst meldet das Verbergen nicht, weil Spieler den Charakter dann nicht mehr lesen dürfen.
+Angemeldete erhalten in beiden Fällen `update`. Für Porträt, Zuordnungen, Karten und Bilder gibt es kein
+eigenes Ereignis, ein Client muss sie nach einem Ereignis zum Charakter selbst neu laden.

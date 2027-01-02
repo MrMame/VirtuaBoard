@@ -112,7 +112,7 @@ Körperbereiche liegen übersichtlich als Kreuz daneben.
 - Kartendaten für Gold anlegen. Bekannte Folge: Ohne Karte, die das Attribut „Gold“ setzt, ist der Inhalt des
   Geldbeutels auf der Seite nicht zu sehen.
 - Live-Aktualisierung beim Freigeben und Verbergen:
-  [FR-006-live-visibility-updates.md](../FR-006-live-visibility-updates.md)
+  [FR-006-live-visibility-updates.md](FR-006-live-visibility-updates.md)
 - Im Interview verworfen:
   - „Eigenschaften“ immer anzeigen: braucht zu viel Breite
   - „Eigenschaften“ ganz entfernen: Wunden und Fähigkeiten wären nicht mehr einsehbar

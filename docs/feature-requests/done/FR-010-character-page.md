@@ -162,7 +162,7 @@ etwas im Backend, ändert sich die Ansicht sofort mit.
 - Karten oder Charaktere bearbeiten und die Anmeldung des Dungeonmasters
 - Berechnung der Endwerte: [FR-003-attribute-calculation.md](FR-003-attribute-calculation.md)
 - Sofortiges Erscheinen und Verschwinden beim Freigeben und Verbergen:
-  [FR-006-live-visibility-updates.md](../FR-006-live-visibility-updates.md)
+  [FR-006-live-visibility-updates.md](FR-006-live-visibility-updates.md)
 - Im Interview verworfen:
   - Feste Kennung je Bereich im Backend: Zuordnung über den Namen reicht. Bekannte Folge: Ein umbenannter Bereich
     verliert seinen Platz und gegebenenfalls seinen Knopf.

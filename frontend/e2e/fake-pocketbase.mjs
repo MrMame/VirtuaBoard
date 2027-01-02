@@ -110,11 +110,11 @@ class FakePocketBase {
   }
 
   // Meldet eine Änderung wie PocketBase an die Abonnenten der Collection.
-  async notify(collection) {
-    await this.page.evaluate((topic) => {
-      const data = JSON.stringify({ action: 'update' });
-      window.liveStream.dispatchEvent(new MessageEvent(topic, { data }));
-    }, `${collection}/*`);
+  async notify(collection, action = 'update') {
+    await this.page.evaluate(
+      ([topic, data]) => window.liveStream.dispatchEvent(new MessageEvent(topic, { data })),
+      [`${collection}/*`, JSON.stringify({ action })],
+    );
   }
 
   async goOffline() {

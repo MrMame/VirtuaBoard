@@ -131,6 +131,17 @@ describe('CharacterData', () => {
     expect(data.characters()).toEqual([elfe]);
   });
 
+  it('zeigt einen wieder freigegebenen Charakter ohne Hervorhebung', async () => {
+    await startWithZwerg();
+    api.loadCharacters.mockResolvedValue([elfe]);
+    await change([]);
+    api.loadCharacters.mockResolvedValue([elfe, zwerg]);
+    await change([helmet, potion]);
+    expect(data.selected()).toEqual(zwerg);
+    expect(data.cards()).toEqual([helmet, potion]);
+    expect(data.highlighted().size).toBe(0);
+  });
+
   it('behält bei einem Abbruch die Werte und lädt nach dem Verbinden neu', async () => {
     await startWithZwerg();
     live.disconnected();

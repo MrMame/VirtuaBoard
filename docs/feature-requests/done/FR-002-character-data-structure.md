@@ -108,7 +108,7 @@ an beliebig vielen Charakteren verwendet werden.
 ## Offene Punkte
 
 - **Live-Aktualisierung bei Freigabe:** seit 2026-12-27 ein eigener Request, siehe
-  [FR-006-live-visibility-updates.md](../FR-006-live-visibility-updates.md).
+  [FR-006-live-visibility-updates.md](FR-006-live-visibility-updates.md).
 
 ## Nicht Teil dieses Requests
 

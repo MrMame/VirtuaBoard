@@ -8,6 +8,7 @@ und serverseitigen Hooks. Installation und Start beschreibt die [README im Haupt
 - **Kartenkatalog:** Karten mit Typ, Bildern, Attributen und Attributänderungen. Ein Hook lehnt fehlerhafte
   Attribute ab. Siehe [docs/card_catalogue.md](docs/card_catalogue.md).
 - **Charaktere:** Name, Porträt, Beschreibung und Schlagwörter. Spieler sehen nur freigegebene Charaktere.
+  Verbirgt der Dungeonmaster einen, meldet ein Hook ihnen das live als Löschen.
 - **Karten am Charakter:** Karten liegen in Bereichen mit begrenzten Slots und lassen sich über eigene
   Endpunkte anlegen, ablegen und verschieben. Siehe [docs/character_cards.md](docs/character_cards.md).
 - **Vorlagen:** Aus einem Charakter entstehen Kopien mit allen Karten. Siehe
@@ -51,6 +52,7 @@ backend/
     card_catalogue.pb.js        prüft Karten beim Speichern
     character_cards.pb.js       Endpunkte für Karten am Charakter, prüft Bereiche beim Speichern
     character_templates.pb.js   Endpunkt zum Kopieren von Vorlagen
+    character_visibility.pb.js  meldet Spielern live, wenn ein Charakter verborgen wird
     lib/                        Logik der Hooks
       access-rules.js           ordnet Zugriffsregeln ein (offen, Anmeldung, Superuser)
       api-docs.js               sammelt Collections, Routen und Schemas für /api/docs
@@ -58,6 +60,7 @@ backend/
       card-format.js            prüft attributes und attributes_modifiers
       character-cards.js        Karten anlegen, ablegen, verschieben
       character-templates.js    Charaktere aus Vorlagen erstellen
+      character-visibility.js   schickt das Ereignis an alle Verbindungen ohne Anmeldung
       openapi-collections.js    beschreibt Datensatz-Endpunkte und Anmeldung
       openapi-document.js       baut das OpenAPI-Dokument zusammen
       openapi-fields.js         übersetzt Felder in OpenAPI-Schemas
@@ -100,7 +103,7 @@ backend/
     character-catalogue-api.test.mjs    Charaktere, Porträts und Leserechte über die API
     character-templates-api.test.mjs    Kopien aus Vorlagen über die API
     openapi-fields.test.mjs     Übersetzung der Feldtypen
-    realtime-api.test.mjs       Live-Ereignisse für Spieler ohne Anmeldung
+    realtime-api.test.mjs       Live-Ereignisse für Spieler, auch beim Verbergen und Freigeben
     request-schema.test.mjs     Prüfung der Eingaben
     route-scanner.test.mjs      Suche nach routerAdd
     svg-pictures-api.test.mjs   SVG-Bilder über die API, Rückweg der Migration

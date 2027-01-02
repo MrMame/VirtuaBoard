@@ -159,6 +159,8 @@ export class CharacterData {
 
   private highlightChanges(previous: CharacterSnapshot | null, next: CharacterSnapshot): void {
     if (previous?.characterId !== next.characterId) return;
+    // Ein wieder freigegebener Charakter ist als Ganzes neu, nicht jede seiner Karten.
+    if (!previous.characters.some(({ id }) => id === next.characterId)) return;
     const keys = findChanges(previous.cards, next.cards);
     if (keys.length === 0) return;
     const run = this.lastRun;

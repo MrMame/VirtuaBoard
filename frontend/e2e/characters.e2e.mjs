@@ -491,6 +491,34 @@ test.describe('Live-Aktualisierung', () => {
     await expect(page.getByText('Wähle einen Charakter')).toBeVisible();
   });
 
+  test('entfernt einen verborgenen Charakter und zeigt ihn nach dem Freigeben vollständig', async ({
+    page,
+    pocketbase,
+  }) => {
+    const { characters, assignments } = pocketbase;
+    const names = page.locator('.side-menu li');
+    const dialog = page.getByRole('dialog', { name: 'Helm' });
+    await page.getByRole('button', { name: 'Helm' }).click();
+    await expect(dialog).toBeVisible();
+
+    pocketbase.characters = characters.filter((entry) => entry.id !== 'zwerg');
+    pocketbase.assignments = [];
+    await pocketbase.notify('character_catalogue', 'delete');
+    await expect(page.getByText('Wähle einen Charakter')).toBeVisible();
+    await expect(names).toHaveText(['Goblin 2', 'Goblin 10']);
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.portrait, app-card-tile')).toHaveCount(0);
+
+    Object.assign(pocketbase, { characters, assignments });
+    await pocketbase.notify('character_catalogue');
+    await expect(names).toHaveText(['Goblin 2', 'Goblin 10', 'Zwerg']);
+    const portrait = page.getByRole('img', { name: 'Porträt von Zwerg' });
+    await expect.poll(() => portrait.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByRole('group', { name: 'Kopf' })).toContainText('Helm');
+    const potion = page.getByRole('button', { name: 'Trank' }).locator('img');
+    await expect.poll(() => potion.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  });
+
   test('behält bei einem Abbruch die Werte und holt Änderungen nach', async ({
     page,
     pocketbase,

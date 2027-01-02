@@ -123,3 +123,12 @@
 - **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Skript, Wiederherstellung und die Seite „Charaktere“
   zusätzlich in einer Projektkopie mit Wegwerf-Datenbank geprüft.
 - **Offen:** nicht geprüft sind Linux und macOS
+
+## 2027-01-02 01:06 – FR-006: Live-Aktualisierung beim Freigeben und Verbergen
+
+- **Umgesetzt:** alle 3 Punkte unter „Anforderungen“
+- **Entscheidungen:** PocketBase meldet Spielern das Verbergen nicht, deshalb schickt ein Hook ihnen ein
+  `delete`-Ereignis nur mit der ID. Ein wieder freigegebener Charakter erscheint ohne Hervorhebung.
+- **Prüfung:** Lint, Format, Tests und Build fehlerfrei. Die Seite zusätzlich gegen ein echtes PocketBase
+  mit Wegwerf-Datenbank geprüft.
+- **Offen:** nicht geprüft sind echte Handys und Tablets und das Umschalten in der Admin-Oberfläche
